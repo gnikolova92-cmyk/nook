@@ -19,7 +19,7 @@ In debug builds, the Focus tab has a **Demo speed** switch so each minute lasts 
 
 The project uses the bundle ID `com.gabby.maplesnook` (widgets: `com.gabby.maplesnook.widgets`) and the App Group `group.com.gabby.maplesnook`.
 
-1. Select the **MaplesNook** target, then open **Signing & Capabilities** and choose your team under **Team**. Do the same for **MaplesNookWidgets**.
+1. Signing uses team `6A9S9J8CGX` with automatic signing. Make sure Xcode is signed in to that team's Apple ID in **Xcode → Settings → Accounts**.
 2. Plug in your iPhone, select it at the top of the window and press **Run**.
 
 ### TestFlight

@@ -2,6 +2,10 @@
 # does not open. Requires XcodeGen: brew install xcodegen, then run
 # "xcodegen generate" in this folder.
 name: MaplesNook
+settings:
+  base:
+    DEVELOPMENT_TEAM: 6A9S9J8CGX
+    CODE_SIGN_STYLE: Automatic
 options:
   deploymentTarget:
     iOS: "17.0"
