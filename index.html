@@ -1,4 +1,4 @@
-<title>Miso's Nook</title>
+<title>Nook Companions</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gaegu:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
@@ -9,6 +9,7 @@
   --accent:#6B4BA8; --accent-ink:#FFFFFF; --accent-soft:#ECE6F8; --honey:#F2B544; --leaf:#5C9E69; --pink:#F19AAB;
   --wall:#DCE3F6; --wall-dot:#CAD3EE; --floor:#D3A880; --floor-line:#BE926B; --wood:#93664A; --sky:#BFE2F6;
   --cat:#F0A35E; --cat-stripe:#D27D38; --cat-belly:#FCE6CC; --rug:#BBA6E6;
+  --panda:#CF5B2C; --panda-dark:#5B2B1E; --panda-white:#FFF5E8; --hog:#8C6649; --hog-dark:#664833; --hog-face:#F3DDBB;
   --f-display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-hand:"Gaegu", "Comic Sans MS", cursive;
@@ -17,12 +18,14 @@
   --bg:#14131D; --ink:#ECEAF7; --muted:#A39FBD; --surface:#1F1C2C; --surface2:#29263B; --line:#37334F;
   --accent:#B49DF2; --accent-ink:#1C1531; --accent-soft:#2F2850; --honey:#F5C35F; --leaf:#5A9A66; --pink:#E58C9E;
   --wall:#2C2F4E; --wall-dot:#353A5E; --floor:#5B4335; --floor-line:#4B362A; --wood:#7B5339; --sky:#1B2452;
-  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E; color-scheme:dark}}
+  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E;
+  --panda:#C9582D; --panda-dark:#3E1E15; --panda-white:#F3E3CF; --hog:#86624A; --hog-dark:#5A3F2D; --hog-face:#E9CFA9; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#14131D; --ink:#ECEAF7; --muted:#A39FBD; --surface:#1F1C2C; --surface2:#29263B; --line:#37334F;
   --accent:#B49DF2; --accent-ink:#1C1531; --accent-soft:#2F2850; --honey:#F5C35F; --leaf:#5A9A66; --pink:#E58C9E;
   --wall:#2C2F4E; --wall-dot:#353A5E; --floor:#5B4335; --floor-line:#4B362A; --wood:#7B5339; --sky:#1B2452;
-  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E; color-scheme:dark}
+  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E;
+  --panda:#C9582D; --panda-dark:#3E1E15; --panda-white:#F3E3CF; --hog:#86624A; --hog-dark:#5A3F2D; --hog-face:#E9CFA9; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -153,6 +156,16 @@ button{cursor:pointer}
 .mark.next{background:var(--surface2); color:var(--muted)}
 .reset{align-self:flex-start; border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 12px; font-weight:700; font-size:13px}
 
+/* ---------- Companion picker ---------- */
+.compare{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.comp{border:2px solid var(--line); background:var(--surface); border-radius:16px; padding:6px 4px 8px; display:flex; flex-direction:column; align-items:center; gap:0; font-weight:800; font-size:14px; min-width:0; line-height:1.2}
+.comp svg{width:100%; max-width:88px; height:auto; aspect-ratio:1}
+.comp small{font-weight:600; font-size:11px; color:var(--muted)}
+.comp[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.verdict{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; font-size:14px}
+.verdict .pc{display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline}
+.verdict .pc b{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+
 /* ---------- Scene art ---------- */
 #scene .off{display:none}
 #scene .night{display:none}
@@ -199,17 +212,17 @@ button{cursor:pointer}
 </style>
 
 <div class="stage">
-  <section class="phone" aria-label="Miso's Nook app prototype">
+  <section class="phone" aria-label="Nook app prototype">
     <header class="top">
-      <div class="brand">Nook<small>Focus with Miso</small></div>
+      <div class="brand">Nook<small>Focus with <span class="cname">Maple</span></small></div>
       <div class="pills">
         <span class="pill" id="streakPill" title="Focus streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" style="fill:var(--honey)"/></svg><span id="streakNum">4</span></span>
-        <span class="pill" id="treatPill" title="Treats"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="12" rx="7" ry="5" style="fill:var(--cat)"/><path d="M16 12l5-4v8z" style="fill:var(--cat)"/><circle cx="7" cy="11" r="1.2" style="fill:var(--ink)"/></svg><span id="treatNum">0</span></span>
+        <span class="pill" id="treatPill" title="Treats"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" style="fill:var(--honey)"/><circle cx="9" cy="10" r="1.4" style="fill:var(--wood)"/><circle cx="14.5" cy="9" r="1.2" style="fill:var(--wood)"/><circle cx="13" cy="15" r="1.4" style="fill:var(--wood)"/></svg><span id="treatNum">0</span></span>
       </div>
     </header>
 
     <div class="scene-wrap">
-      <svg id="scene" class="mode-idle" viewBox="0 0 360 250" role="img" aria-label="Miso the cat sitting on a cushion in a cozy room">
+      <svg id="scene" class="mode-idle" viewBox="0 0 360 250" role="img" aria-label="Your companion sitting on a cushion in a cozy room">
         <defs>
           <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" style="fill:var(--wall-dot)"/></pattern>
           <radialGradient id="glowG"><stop offset="0" style="stop-color:var(--honey); stop-opacity:.6"/><stop offset="1" style="stop-color:var(--honey); stop-opacity:0"/></radialGradient>
@@ -295,38 +308,12 @@ button{cursor:pointer}
 
         <g transform="translate(180 222)">
           <g id="catInner">
-            <g class="cat-body">
-              <path class="tail" d="M26 -6 C60 -6 62 -42 44 -50" style="stroke:var(--cat)" stroke-width="9" stroke-linecap="round" fill="none"/>
-              <ellipse cx="0" cy="-24" rx="32" ry="28" style="fill:var(--cat)"/>
-              <ellipse cx="0" cy="-16" rx="16" ry="18" style="fill:var(--cat-belly)"/>
-              <path d="M-29 -32 q7 2 9 9 M-30 -20 q6 1 8 7 M29 -32 q-7 2 -9 9 M30 -20 q-6 1 -8 7" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round" fill="none"/>
-              <ellipse cx="-12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/>
-              <ellipse cx="12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/>
-              <g class="head">
-                <polygon points="-24,-70 -19,-96 -4,-84" style="fill:var(--cat)"/>
-                <polygon points="24,-70 19,-96 4,-84" style="fill:var(--cat)"/>
-                <polygon points="-19,-76 -17,-90 -9,-83" style="fill:var(--pink)"/>
-                <polygon points="19,-76 17,-90 9,-83" style="fill:var(--pink)"/>
-                <circle cx="0" cy="-62" r="26" style="fill:var(--cat)"/>
-                <path d="M-7 -87 l2 8 M0 -88 v9 M7 -87 l-2 8" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="-15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/>
-                <circle cx="15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/>
-                <g class="eyes-open" style="fill:var(--ink)">
-                  <ellipse cx="-10" cy="-63" rx="3.4" ry="4.4"/><ellipse cx="10" cy="-63" rx="3.4" ry="4.4"/>
-                  <circle cx="-9" cy="-65" r="1.2" style="fill:var(--surface)"/><circle cx="11" cy="-65" r="1.2" style="fill:var(--surface)"/>
-                </g>
-                <g class="eyes-focus" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-14 -62 q4 3 8 0"/><path d="M6 -62 q4 3 8 0"/></g>
-                <g class="eyes-happy" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-14 -61 q4 -6 8 0"/><path d="M6 -61 q4 -6 8 0"/></g>
-                <path d="M-3 -56 H3 L0 -52 Z" style="fill:var(--pink)"/>
-                <path d="M0 -52 q-3 4 -6 2 M0 -52 q3 4 6 2" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                <path d="M-14 -55 H-32 M-14 -52 L-30 -47 M14 -55 H32 M14 -52 L30 -47" style="stroke:var(--ink); opacity:.35" stroke-width="1.2"/>
-              </g>
-              <g class="book">
-                <path d="M-22 -24 L0 -20 L22 -24 V-2 L0 2 L-22 -2 Z" style="fill:var(--surface); stroke:var(--accent)" stroke-width="2" stroke-linejoin="round"/>
-                <line x1="0" y1="-20" x2="0" y2="2" style="stroke:var(--accent)" stroke-width="2"/>
-                <path d="M-17 -17 H-5 M-17 -12 H-5 M-17 -7 H-8 M5 -17 H17 M5 -12 H17 M5 -7 H13" style="stroke:var(--line)" stroke-width="1.6"/>
-                <ellipse cx="-14" cy="0" rx="7" ry="4.5" style="fill:var(--cat-belly)"/><ellipse cx="14" cy="0" rx="7" ry="4.5" style="fill:var(--cat-belly)"/>
-              </g>
+            <g id="companion"></g>
+            <g class="book">
+              <path d="M-22 -24 L0 -20 L22 -24 V-2 L0 2 L-22 -2 Z" style="fill:var(--surface); stroke:var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="0" y1="-20" x2="0" y2="2" style="stroke:var(--accent)" stroke-width="2"/>
+              <path d="M-17 -17 H-5 M-17 -12 H-5 M-17 -7 H-8 M5 -17 H17 M5 -12 H17 M5 -7 H13" style="stroke:var(--line)" stroke-width="1.6"/>
+              <ellipse cx="-14" cy="0" rx="7" ry="4.5" style="fill:var(--paw)"/><ellipse cx="14" cy="0" rx="7" ry="4.5" style="fill:var(--paw)"/>
             </g>
             <g class="hearts" style="fill:var(--pink)">
               <path d="M-38 -96 c-4 -6 -12 0 0 8 c12 -8 4 -14 0 -8z"/>
@@ -355,7 +342,7 @@ button{cursor:pointer}
             <div class="durs" id="durChips" role="group" aria-label="Session length"></div>
             <label class="toggle" for="demoToggle"><input type="checkbox" id="demoToggle">Demo speed</label>
           </div>
-          <button class="primary" id="startBtn" type="button">Start focusing with Miso</button>
+          <button class="primary" id="startBtn" type="button">Start focusing with <span class="cname">Maple</span></button>
         </div>
 
         <!-- FOCUS: running -->
@@ -378,13 +365,15 @@ button{cursor:pointer}
             <button class="secondary" type="button" id="driftBtn">I drifted off</button>
             <button class="secondary" type="button" id="endBtn">End</button>
           </div>
-          <p class="fine" id="driftNote">Drifting off is normal. Tap the button and Miso helps you back in, with no penalty.</p>
+          <p class="fine" id="driftNote">Drifting off is normal. Tap the button and <span class="cname">Maple</span> helps you back in, with no penalty.</p>
         </div>
       </div>
 
       <!-- ROOM -->
       <div id="view-room" class="viewgroup" hidden style="flex-direction:column; gap:12px">
-        <div class="row"><span class="eyebrow">Decorate Miso's nook</span><span class="fine">Earn treats by finishing rounds</span></div>
+        <span class="eyebrow">Your companion</span>
+        <div class="compare" id="compareRoom"></div>
+        <div class="row"><span class="eyebrow">Decorate the nook</span><span class="fine">Earn treats by finishing rounds</span></div>
         <div class="items" id="items"></div>
       </div>
 
@@ -405,7 +394,7 @@ button{cursor:pointer}
         </div>
         <div class="card">
           <span class="eyebrow">Gentle streak</span>
-          <p class="note">Missed a day? Miso keeps your streak with a cozy pass. You get one each week. <b id="passNote">1 left this week.</b></p>
+          <p class="note">Missed a day? <span class="cname">Maple</span> keeps your streak with a cozy pass. You get one each week. <b id="passNote">1 left this week.</b></p>
         </div>
       </div>
     </main>
@@ -419,8 +408,8 @@ button{cursor:pointer}
     <div class="sheet" id="sheet" hidden>
       <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
         <span class="eyebrow" id="sheetEyebrow">Round complete</span>
-        <h2 id="sheetTitle">You and Miso did 25 minutes!</h2>
-        <div class="earn"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="12" rx="7" ry="5" style="fill:var(--cat)"/><path d="M16 12l5-4v8z" style="fill:var(--cat)"/><circle cx="7" cy="11" r="1.2" style="fill:var(--ink)"/></svg><span id="earnText">+25 treats</span></div>
+        <h2 id="sheetTitle">Round complete!</h2>
+        <div class="earn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" style="fill:var(--honey)"/><circle cx="9" cy="10" r="1.4" style="fill:var(--wood)"/><circle cx="14.5" cy="9" r="1.2" style="fill:var(--wood)"/><circle cx="13" cy="15" r="1.4" style="fill:var(--wood)"/></svg><span id="earnText">+25 treats</span></div>
         <div class="found" id="foundText"></div>
         <button class="primary" type="button" id="breakStartBtn">Take a 5-minute break</button>
         <div class="btnrow">
@@ -432,19 +421,22 @@ button{cursor:pointer}
   </section>
 
   <aside class="notes">
-    <h1>Miso's Nook</h1>
-    <p>A clickable prototype of a cozy focus timer. Miso sits with you while you work, you earn treats for finished rounds, and you spend them decorating the room. Turn on Demo speed to make each minute last one second.</p>
+    <h1>Nook</h1>
+    <p>A clickable prototype of a cozy focus timer. Your companion sits with you while you work, you earn treats for finished rounds, and you spend them decorating the room. Turn on Demo speed to make each minute last one second.</p>
+    <h3>Compare companions</h3>
+    <div class="compare" id="compareAside"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
     <h3>What it does differently</h3>
     <ul>
       <li><span class="mark">1</span><div><b>Tiny steps</b><span>Big tasks get broken into small first moves, and the timer shows only the current one.</span></div></li>
       <li><span class="mark">2</span><div><b>No-guilt drifting</b><span>"I drifted off" gets a kind nudge back to the step instead of a failed session.</span></div></li>
       <li><span class="mark">3</span><div><b>Gentle streaks</b><span>A weekly cozy pass keeps one missed day from wiping out your progress.</span></div></li>
-      <li><span class="mark">4</span><div><b>A companion with moods</b><span>Miso reads while you focus, naps during breaks and celebrates when you finish.</span></div></li>
+      <li><span class="mark">4</span><div><b>A companion with moods</b><span>Your companion reads while you focus, naps during breaks and celebrates when you finish.</span></div></li>
     </ul>
     <h3>Next to build</h3>
     <ul>
-      <li><span class="mark next">+</span><div><b>Focus with a friend</b><span>Share a room and see each other's cats focusing live.</span></div></li>
-      <li><span class="mark next">+</span><div><b>Lock Screen timer and Apple Watch</b><span>A Live Activity with Miso in the Dynamic Island.</span></div></li>
+      <li><span class="mark next">+</span><div><b>Focus with a friend</b><span>Share a room and see each other's companions focusing live.</span></div></li>
+      <li><span class="mark next">+</span><div><b>Lock Screen timer and Apple Watch</b><span>A Live Activity with your companion in the Dynamic Island.</span></div></li>
       <li><span class="mark next">+</span><div><b>More companions and rooms</b><span>Seasonal rooms and new animals sold as paid packs.</span></div></li>
     </ul>
     <button class="reset" type="button" id="resetBtn">Reset prototype</button>
@@ -458,9 +450,9 @@ const TAGS = {Study:'--accent', Work:'--honey', Chores:'--leaf', Creative:'--pin
 const DURS = [5,15,25,45];
 const ITEMS = [
   {id:'rug', name:'Lavender rug', cost:40, desc:'Soft spot for paws.', color:'--rug'},
-  {id:'yarn', name:'Yarn ball', cost:30, desc:'Miso swears it is for knitting.', color:'--pink'},
+  {id:'yarn', name:'Yarn ball', cost:30, desc:'Strictly for knitting. Probably.', color:'--pink'},
   {id:'plant', name:'Leafy plant', cost:60, desc:'Sways a little when you focus.', color:'--leaf'},
-  {id:'art', name:'Fish painting', cost:80, desc:'Miso\'s favorite artist.', color:'--cat'},
+  {id:'art', name:'Fish painting', cost:80, desc:'A little art for the wall.', color:'--cat'},
   {id:'lamp', name:'Warm floor lamp', cost:90, desc:'A glow for late sessions.', color:'--honey'},
   {id:'shelf', name:'Little bookshelf', cost:120, desc:'Holds every book you finish.', color:'--wood'},
   {id:'lights', name:'String lights', cost:150, desc:'Twinkles all day long.', color:'--honey'},
@@ -480,14 +472,88 @@ const LINES = {
   rest:['Stretch, sip some water. I\'m napping.','Zzz... wake me when break is over.'],
   buy:['Ooh, a {n}! It\'s perfect.','A {n}? For me? Thank you!']
 };
-const FINDS = ['Miso found a shiny button under the cushion.','Miso found a lost feather.','Miso found half a cracker. Don\'t ask where.','Miso found a tiny paper star.'];
-const DEFAULTS = {treats:85, owned:{window:1, rug:1}, hidden:{}, sessions:[], task:'Finish history essay intro', tag:'Study', dur:25, demo:true, steps:null, streak:4, passes:1};
+const ORDER = ['panda','hedgehog','cat'];
+function spikes(cx,cy,r,n,len,off){
+  const pts=[];
+  for(let i=0;i<2*n;i++){ const a=i*Math.PI/n+(off||0), rr=i%2?r:r+len; pts.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1)); }
+  return pts.join(' ');
+}
+function eyes(y,dx){
+  dx = dx || 10;
+  return `<g class="eyes-open" style="fill:var(--ink)"><ellipse cx="${-dx}" cy="${y}" rx="3.4" ry="4.4"/><ellipse cx="${dx}" cy="${y}" rx="3.4" ry="4.4"/><circle cx="${-dx+1}" cy="${y-2}" r="1.2" style="fill:var(--surface)"/><circle cx="${dx+1}" cy="${y-2}" r="1.2" style="fill:var(--surface)"/></g>
+  <g class="eyes-focus" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M${-dx-4} ${y+1} q4 3 8 0"/><path d="M${dx-4} ${y+1} q4 3 8 0"/></g>
+  <g class="eyes-happy" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M${-dx-4} ${y+2} q4 -6 8 0"/><path d="M${dx-4} ${y+2} q4 -6 8 0"/></g>`;
+}
+const COMP = {
+  panda:{name:'Maple', kind:'Red panda', paw:'--panda-dark',
+    find:['Maple found a crunchy bamboo leaf.','Maple found a ripe berry.','Maple found a smooth acorn.'],
+    good:'Rare in focus apps, so the App Store screenshots and the app icon stand out. Warm colors, and the striped tail is great to animate.',
+    watch:'Some people don\'t know red pandas well, and the face markings take care to draw clearly at small sizes.',
+    svg:()=>`<g class="cat-body">
+      <g class="tail"><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda)" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda-dark)" stroke-width="16" stroke-dasharray="7 9" stroke-dashoffset="-6" fill="none"/></g>
+      <ellipse cx="0" cy="-24" rx="31" ry="27" style="fill:var(--panda)"/>
+      <ellipse cx="0" cy="-14" rx="18" ry="16" style="fill:var(--panda-dark)"/>
+      <ellipse cx="-12" cy="2" rx="9" ry="5" style="fill:var(--panda-dark)"/><ellipse cx="12" cy="2" rx="9" ry="5" style="fill:var(--panda-dark)"/>
+      <g class="head">
+        <path d="M-27 -66 Q-30 -95 -7 -84 Z" style="fill:var(--panda)"/><path d="M27 -66 Q30 -95 7 -84 Z" style="fill:var(--panda)"/>
+        <path d="M-23 -71 Q-25 -88 -11 -83 Z" style="fill:var(--panda-white)"/><path d="M23 -71 Q25 -88 11 -83 Z" style="fill:var(--panda-white)"/>
+        <ellipse cx="0" cy="-61" rx="28" ry="24" style="fill:var(--panda)"/>
+        <ellipse cx="-16" cy="-51" rx="9.5" ry="7.5" style="fill:var(--panda-white)"/><ellipse cx="16" cy="-51" rx="9.5" ry="7.5" style="fill:var(--panda-white)"/>
+        <ellipse cx="0" cy="-49" rx="9" ry="7" style="fill:var(--panda-white)"/>
+        <ellipse cx="-10" cy="-74" rx="4.5" ry="3" style="fill:var(--panda-white)"/><ellipse cx="10" cy="-74" rx="4.5" ry="3" style="fill:var(--panda-white)"/>
+        <path d="M-10 -58 q-1 5 -5 9 M10 -58 q1 5 5 9" style="stroke:var(--panda-dark)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        ${eyes(-63)}
+        <ellipse cx="0" cy="-53" rx="4" ry="3" style="fill:var(--ink)"/>
+        <path d="M0 -50 q-3 4 -6 2 M0 -50 q3 4 6 2" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </g></g>`},
+  hedgehog:{name:'Pip', kind:'Hedgehog', paw:'--hog-dark',
+    find:['Pip found a ripe blackberry.','Pip found a soft leaf for the bed.','Pip found a tiny mushroom.'],
+    good:'Small, shy and gentle, which fits a calm, no-guilt app for ADHD. Curling into a ball for breaks could be a signature move.',
+    watch:'The round spiky shape is harder to read as a tiny app icon, and it is less cuddly than fluffy animals.',
+    svg:()=>`<g class="cat-body">
+      <polygon points="${spikes(0,-40,36,24,10,0)}" style="fill:var(--hog-dark)"/>
+      <polygon points="${spikes(0,-41,31,22,9,0.07)}" style="fill:var(--hog)"/>
+      <ellipse cx="0" cy="-18" rx="21" ry="19" style="fill:var(--hog-face)"/>
+      <ellipse cx="-10" cy="1" rx="7" ry="4" style="fill:var(--hog-dark)"/><ellipse cx="10" cy="1" rx="7" ry="4" style="fill:var(--hog-dark)"/>
+      <g class="head">
+        <circle cx="-18" cy="-66" r="6.5" style="fill:var(--hog-face)"/><circle cx="18" cy="-66" r="6.5" style="fill:var(--hog-face)"/>
+        <circle cx="-18" cy="-66" r="3" style="fill:var(--pink)"/><circle cx="18" cy="-66" r="3" style="fill:var(--pink)"/>
+        <ellipse cx="0" cy="-54" rx="21" ry="18" style="fill:var(--hog-face)"/>
+        <circle cx="-13" cy="-47" r="4" style="fill:var(--pink); opacity:.55"/><circle cx="13" cy="-47" r="4" style="fill:var(--pink); opacity:.55"/>
+        ${eyes(-57,8)}
+        <ellipse cx="0" cy="-47" rx="3.8" ry="3.2" style="fill:var(--ink)"/>
+        <path d="M0 -44 q-3 3 -5 1 M0 -44 q3 3 5 1" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </g></g>`},
+  cat:{name:'Miso', kind:'Cat', paw:'--cat-belly',
+    find:['Miso found a shiny button under the cushion.','Miso found a lost feather.','Miso found a tiny paper star.'],
+    good:'The most popular pet. Everyone gets it right away, and people already search for cat apps.',
+    watch:'The category is full of cats, so Miso would be compared to Cat On Chair right away and is harder to stand out.',
+    svg:()=>`<g class="cat-body">
+      <path class="tail" d="M26 -6 C60 -6 62 -42 44 -50" style="stroke:var(--cat)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <ellipse cx="0" cy="-24" rx="32" ry="28" style="fill:var(--cat)"/>
+      <ellipse cx="0" cy="-16" rx="16" ry="18" style="fill:var(--cat-belly)"/>
+      <path d="M-29 -32 q7 2 9 9 M-30 -20 q6 1 8 7 M29 -32 q-7 2 -9 9 M30 -20 q-6 1 -8 7" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="-12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/><ellipse cx="12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/>
+      <g class="head">
+        <polygon points="-24,-70 -19,-96 -4,-84" style="fill:var(--cat)"/><polygon points="24,-70 19,-96 4,-84" style="fill:var(--cat)"/>
+        <polygon points="-19,-76 -17,-90 -9,-83" style="fill:var(--pink)"/><polygon points="19,-76 17,-90 9,-83" style="fill:var(--pink)"/>
+        <circle cx="0" cy="-62" r="26" style="fill:var(--cat)"/>
+        <path d="M-7 -87 l2 8 M0 -88 v9 M7 -87 l-2 8" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="-15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/><circle cx="15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/>
+        ${eyes(-63)}
+        <path d="M-3 -56 H3 L0 -52 Z" style="fill:var(--pink)"/>
+        <path d="M0 -52 q-3 4 -6 2 M0 -52 q3 4 6 2" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M-14 -55 H-32 M-14 -52 L-30 -47 M14 -55 H32 M14 -52 L30 -47" style="stroke:var(--ink); opacity:.35" stroke-width="1.2"/>
+      </g></g>`}
+};
+const DEFAULTS = {companion:'panda', treats:85, owned:{window:1, rug:1}, hidden:{}, sessions:[], task:'Finish history essay intro', tag:'Study', dur:25, demo:true, steps:null, streak:4, passes:1};
 
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 const pick = a => a[Math.floor(Math.random()*a.length)];
 let S = clone(DEFAULTS);
 try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(clone(DEFAULTS), JSON.parse(raw)); }catch(e){}
+if(!COMP[S.companion]) S.companion = 'panda';
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 function makeSteps(task, tag){
@@ -650,9 +716,9 @@ function finish(){
   setMode('happy'); say(pick(LINES.happy));
   setTimeout(() => { if(mode==='happy') setMode('idle'); }, 2400);
   $('sheetEyebrow').textContent = 'Round complete · ' + S.tag;
-  $('sheetTitle').textContent = 'You and Miso focused for ' + r.mins + ' minutes!';
+  $('sheetTitle').textContent = 'You and ' + COMP[S.companion].name + ' focused for ' + r.mins + ' minutes!';
   $('earnText').textContent = '+' + earned + ' treats';
-  $('foundText').textContent = pick(FINDS) + ' (+' + find + ' bonus)' + (r.drifts ? ' You came back ' + r.drifts + (r.drifts===1?' time':' times') + ' after drifting. That counts.' : '');
+  $('foundText').textContent = pick(COMP[S.companion].find) + ' (+' + find + ' bonus)' + (r.drifts ? ' You came back ' + r.drifts + (r.drifts===1?' time':' times') + ' after drifting. That counts.' : '');
   $('sheet').hidden = false;
   $('breakStartBtn').focus();
 }
@@ -703,7 +769,24 @@ $('resetBtn').addEventListener('click', () => {
   renderAll(); showView('focus');
 });
 
-function renderAll(){ renderTop(); renderRoom(); renderSetup(); }
+function renderCompanion(){
+  const c = COMP[S.companion];
+  $('companion').innerHTML = c.svg();
+  $('catInner').style.setProperty('--paw', 'var(' + c.paw + ')');
+  document.querySelectorAll('.cname').forEach(el => el.textContent = c.name);
+  scene.setAttribute('aria-label', c.name + ' the ' + c.kind.toLowerCase() + ' sitting on a cushion in a cozy room');
+  const cards = ORDER.map(k => `<button type="button" class="comp" data-comp="${k}" aria-pressed="${k===S.companion}"><svg viewBox="-66 -122 132 132" aria-hidden="true">${COMP[k].svg()}</svg>${COMP[k].name}<small>${COMP[k].kind}</small></button>`).join('');
+  $('compareAside').innerHTML = cards; $('compareRoom').innerHTML = cards;
+  $('verdict').innerHTML = `<b>${c.name} the ${c.kind.toLowerCase()}</b><div class="pc"><b>Good</b><span>${c.good}</span><b>Watch</b><span>${c.watch}</span></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-comp]'); if(!b || b.dataset.comp === S.companion) return;
+  S.companion = b.dataset.comp; save(); renderCompanion();
+  const c = COMP[S.companion];
+  if(!run){ setMode('happy'); setTimeout(() => { if(mode==='happy') setMode('idle'); }, 1600); }
+  say('Hi, I\'m ' + c.name + '! Want to focus together?');
+});
+function renderAll(){ renderTop(); renderCompanion(); renderRoom(); renderSetup(); }
 renderAll();
 setInterval(() => { if(!run && mode==='idle' && $('sheet').hidden) say(pick(LINES.idle)); }, 14000);
 })();

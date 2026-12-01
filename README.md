@@ -1,6 +1,6 @@
-# Miso's Nook
+# Nook
 
-A cozy focus-timer app prototype. Miso the cat keeps you company while you work. Finished rounds earn treats, and you spend them decorating Miso's room.
+A cozy focus-timer app prototype. A companion keeps you company while you work. Finished rounds earn treats, and you spend them decorating its room. The prototype lets you compare three companions: Maple the red panda, Pip the hedgehog and Miso the cat.
 
 ## Try it
 
