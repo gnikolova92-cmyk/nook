@@ -1,0 +1,710 @@
+<title>Miso's Nook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gaegu:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Layout: a phone-sized app on the left, prototype notes beside it; stacks on narrow screens */
+:root{
+  --bg:#E9ECF8; --ink:#29243F; --muted:#6B6688; --surface:#FFFFFF; --surface2:#F3F2FB; --line:#E1DEF1;
+  --accent:#6B4BA8; --accent-ink:#FFFFFF; --accent-soft:#ECE6F8; --honey:#F2B544; --leaf:#5C9E69; --pink:#F19AAB;
+  --wall:#DCE3F6; --wall-dot:#CAD3EE; --floor:#D3A880; --floor-line:#BE926B; --wood:#93664A; --sky:#BFE2F6;
+  --cat:#F0A35E; --cat-stripe:#D27D38; --cat-belly:#FCE6CC; --rug:#BBA6E6;
+  --f-display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand:"Gaegu", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14131D; --ink:#ECEAF7; --muted:#A39FBD; --surface:#1F1C2C; --surface2:#29263B; --line:#37334F;
+  --accent:#B49DF2; --accent-ink:#1C1531; --accent-soft:#2F2850; --honey:#F5C35F; --leaf:#5A9A66; --pink:#E58C9E;
+  --wall:#2C2F4E; --wall-dot:#353A5E; --floor:#5B4335; --floor-line:#4B362A; --wood:#7B5339; --sky:#1B2452;
+  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14131D; --ink:#ECEAF7; --muted:#A39FBD; --surface:#1F1C2C; --surface2:#29263B; --line:#37334F;
+  --accent:#B49DF2; --accent-ink:#1C1531; --accent-soft:#2F2850; --honey:#F5C35F; --leaf:#5A9A66; --pink:#E58C9E;
+  --wall:#2C2F4E; --wall-dot:#353A5E; --floor:#5B4335; --floor-line:#4B362A; --wood:#7B5339; --sky:#1B2452;
+  --cat:#E59852; --cat-stripe:#B6682B; --cat-belly:#F2D3B0; --rug:#5D4D8E; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:24px}
+button,input{font:inherit; color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+.stage{display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; max-width:1000px; margin:0 auto}
+
+/* ---------- Phone ---------- */
+.phone{position:relative; width:min(100%, 392px); height:min(820px, calc(100dvh - 48px)); min-height:660px;
+  display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:34px; overflow:hidden;
+  box-shadow:0 24px 60px -24px rgba(40,30,80,.35)}
+.top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 18px 10px}
+.brand{font-family:var(--f-display); font-weight:800; font-size:24px; letter-spacing:-.01em; line-height:1}
+.brand small{display:block; font-family:var(--f-body); font-weight:600; font-size:11px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:3px}
+.pills{display:flex; gap:6px}
+.pill{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:var(--surface2); font-weight:700; font-size:13px; font-variant-numeric:tabular-nums}
+.pill svg{width:16px; height:16px}
+.pill.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+.scene-wrap{position:relative; flex:none; margin:0 12px; border-radius:22px; overflow:hidden; aspect-ratio:360/250; max-width:100%}
+#scene{display:block; width:100%; height:100%}
+.bubble{position:absolute; top:10px; right:10px; max-width:56%; padding:6px 12px 7px; background:var(--surface); color:var(--ink);
+  border-radius:16px 16px 4px 16px; font-family:var(--f-hand); font-size:18px; line-height:1.15; box-shadow:0 4px 14px -6px rgba(0,0,0,.3);
+  transition:opacity .25s, transform .25s}
+.bubble.fade{opacity:0; transform:translateY(-4px)}
+
+.panel{flex:1; min-height:0; overflow-y:auto; padding:14px 16px 18px; display:flex; flex-direction:column; gap:14px}
+.eyebrow{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.card{background:var(--surface2); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:10px}
+.task-input{width:100%; border:2px solid transparent; background:var(--surface); border-radius:12px; padding:9px 12px; font-weight:700; font-size:16px}
+.task-input:focus{border-color:var(--accent); outline:none}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px}
+.chip .dot{width:8px; height:8px; border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--ink)}
+.ghost{align-self:flex-start; border:0; background:none; color:var(--accent); font-weight:700; padding:2px 0; display:inline-flex; gap:6px; align-items:center}
+.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
+.steps li{display:flex; gap:10px; align-items:flex-start; padding:6px 8px; border-radius:10px; font-size:14px}
+.steps li.current{background:var(--surface); font-weight:700}
+.steps li.done span{text-decoration:line-through; color:var(--muted)}
+.steps input{margin-top:3px; accent-color:var(--accent); width:16px; height:16px; flex:none}
+.fine{font-size:12px; color:var(--muted); margin:0}
+
+.row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.durs{display:flex; gap:6px}
+.dur{border:1.5px solid var(--line); background:var(--surface); border-radius:12px; padding:6px 0; width:52px; font-weight:800; font-family:var(--f-display); font-size:17px; line-height:1.1}
+.dur small{display:block; font-family:var(--f-body); font-size:10px; font-weight:600; color:var(--muted)}
+.dur[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.toggle{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:600}
+.toggle input{accent-color:var(--accent); width:16px; height:16px}
+
+.primary{border:0; background:var(--accent); color:var(--accent-ink); border-radius:16px; padding:14px 18px; font-family:var(--f-display); font-weight:700; font-size:19px; line-height:1.1; width:100%;
+  box-shadow:0 4px 0 0 color-mix(in srgb, var(--accent) 60%, var(--ink)); transition:transform .1s, box-shadow .1s}
+.primary:active{transform:translateY(3px); box-shadow:0 1px 0 0 color-mix(in srgb, var(--accent) 60%, var(--ink))}
+.secondary{border:1.5px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 14px; font-weight:700; font-size:14px; flex:1}
+
+/* running */
+.timer{display:flex; flex-direction:column; align-items:center; gap:4px}
+.ring{position:relative; width:168px; height:168px}
+.ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.ring .time{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--f-display); font-weight:800; font-size:40px; line-height:1; font-variant-numeric:tabular-nums}
+.ring .time small{font-family:var(--f-body); font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:4px}
+.nowstep{background:var(--surface2); border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:12px}
+.nowstep div{flex:1; min-width:0}
+.nowstep b{display:block; font-size:15px}
+.nowstep button{flex:none; border:0; background:var(--leaf); color:var(--surface); border-radius:12px; padding:8px 12px; font-weight:700; font-size:13px}
+.btnrow{display:flex; gap:8px}
+
+/* room + journey */
+.items{display:flex; flex-direction:column; gap:8px}
+.item{display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--surface2); border-radius:14px}
+.item .sw{width:34px; height:34px; border-radius:10px; flex:none; display:grid; place-items:center}
+.item .sw svg{width:22px; height:22px}
+.item div{flex:1; min-width:0}
+.item b{display:block; font-size:14px}
+.item span{font-size:12px; color:var(--muted)}
+.item button{flex:none; border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 10px; font-weight:700; font-size:13px; min-width:84px; font-variant-numeric:tabular-nums}
+.item button.buy{border-color:var(--accent); color:var(--accent)}
+.item button:disabled{opacity:.45; cursor:not-allowed}
+.item button.on{background:var(--accent-soft); border-color:var(--accent)}
+
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.tile{background:var(--surface2); border-radius:14px; padding:10px 12px}
+.tile b{display:block; font-family:var(--f-display); font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums}
+.tile span{font-size:12px; color:var(--muted); font-weight:600}
+.bars{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; align-items:end; height:130px; padding-top:16px}
+.bar{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%}
+.bar i{display:block; width:100%; max-width:28px; border-radius:8px 8px 4px 4px; background:var(--rug); min-height:3px}
+.bar.today i{background:var(--accent)}
+.bar em{font-style:normal; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--muted)}
+.bar span{font-size:11px; color:var(--muted); font-weight:600}
+.bar.today span{color:var(--ink); font-weight:800}
+.tagrow{display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600}
+.tagrow .track{flex:1; height:8px; border-radius:6px; background:var(--surface); overflow:hidden}
+.tagrow .track i{display:block; height:100%; border-radius:6px}
+.tagrow .lbl{width:64px} .tagrow .num{width:52px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+.note{font-family:var(--f-hand); font-size:19px; line-height:1.2; margin:0}
+
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); padding:6px 8px 10px; background:var(--surface)}
+.tab{border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:12px; font-weight:700; color:var(--muted); padding:6px 0; border-radius:12px}
+.tab svg{width:24px; height:24px}
+.tab[aria-selected="true"]{color:var(--accent)}
+
+/* sheet */
+.sheet{position:absolute; inset:0; background:rgba(20,16,40,.4); display:flex; align-items:flex-end; z-index:5}
+.sheet-card{width:100%; background:var(--surface); border-radius:26px 26px 0 0; padding:22px 20px 24px; display:flex; flex-direction:column; gap:12px; animation:rise .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rise{from{transform:translateY(100%)}}
+.sheet h2{font-family:var(--f-display); font-size:28px; line-height:1.05; margin:0; text-wrap:balance}
+.earn{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:800; font-size:22px}
+.earn svg{width:30px; height:30px}
+.found{background:var(--surface2); border-radius:14px; padding:10px 12px; font-size:14px}
+
+/* ---------- Notes beside the phone ---------- */
+.notes{flex:1 1 300px; max-width:440px; min-width:0; padding-top:12px; display:flex; flex-direction:column; gap:18px}
+.notes h1{font-family:var(--f-display); font-weight:800; font-size:clamp(30px,5vw,40px); line-height:1; margin:0; letter-spacing:-.015em; text-wrap:balance}
+.notes p{margin:0; color:var(--muted); max-width:60ch}
+.notes h3{margin:0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.notes ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+.notes li{display:grid; grid-template-columns:22px 1fr; gap:8px; font-size:14px}
+.notes li b{display:block}
+.notes li span{color:var(--muted)}
+.mark{width:22px; height:22px; border-radius:7px; display:grid; place-items:center; font-weight:800; font-size:12px; background:var(--accent-soft); color:var(--accent)}
+.mark.next{background:var(--surface2); color:var(--muted)}
+.reset{align-self:flex-start; border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 12px; font-weight:700; font-size:13px}
+
+/* ---------- Scene art ---------- */
+#scene .off{display:none}
+#scene .night{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #scene .night{display:inline} :root:not([data-theme="light"]) #scene .day{display:none}}
+:root[data-theme="dark"] #scene .night{display:inline}
+:root[data-theme="dark"] #scene .day{display:none}
+.cat-body{transform-box:fill-box; transform-origin:50% 100%; animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025,.975)}}
+.tail{transform-box:fill-box; transform-origin:0% 100%; animation:wag 3s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+.eyes-open{transform-box:fill-box; transform-origin:center; animation:blink 5.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.head{transition:transform .4s}
+.eyes-focus,.eyes-happy,.book,.hearts,.zzz{display:none}
+.mode-focus .eyes-open,.mode-happy .eyes-open,.mode-rest .eyes-open{display:none}
+.mode-focus .eyes-focus,.mode-focus .book{display:inline}
+.mode-focus .head{transform:translateY(4px)}
+.mode-happy .eyes-happy,.mode-happy .hearts{display:inline}
+.mode-happy #catInner{animation:hop .55s ease 3}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.mode-rest .eyes-focus,.mode-rest .zzz{display:inline}
+.mode-rest .cat-body{animation-duration:5.5s}
+.mode-rest .tail{animation:none}
+.hearts path{animation:float 1.6s ease-out infinite}
+.hearts path:nth-child(2){animation-delay:.5s}
+@keyframes float{from{transform:translateY(8px); opacity:0}30%{opacity:1}to{transform:translateY(-14px); opacity:0}}
+.zzz text{font-family:var(--f-hand); font-weight:700; animation:float 2.4s ease-out infinite}
+.zzz text:nth-child(2){animation-delay:.8s} .zzz text:nth-child(3){animation-delay:1.6s}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+.bulb:nth-child(odd){animation-delay:1.2s}
+@keyframes twinkle{50%{opacity:.45}}
+.leaves{transform-box:fill-box; transform-origin:50% 100%; animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+.glow{animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.75}}
+.pop{animation:popin .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes popin{from{transform:translateY(-10px); opacity:0}}
+
+@media (max-width:480px){
+  body{padding-block:12px}
+  .phone{border-radius:24px; height:min(780px, calc(100dvh - 24px)); min-height:620px}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
+</style>
+
+<div class="stage">
+  <section class="phone" aria-label="Miso's Nook app prototype">
+    <header class="top">
+      <div class="brand">Nook<small>Focus with Miso</small></div>
+      <div class="pills">
+        <span class="pill" id="streakPill" title="Focus streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" style="fill:var(--honey)"/></svg><span id="streakNum">4</span></span>
+        <span class="pill" id="treatPill" title="Treats"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="12" rx="7" ry="5" style="fill:var(--cat)"/><path d="M16 12l5-4v8z" style="fill:var(--cat)"/><circle cx="7" cy="11" r="1.2" style="fill:var(--ink)"/></svg><span id="treatNum">0</span></span>
+      </div>
+    </header>
+
+    <div class="scene-wrap">
+      <svg id="scene" class="mode-idle" viewBox="0 0 360 250" role="img" aria-label="Miso the cat sitting on a cushion in a cozy room">
+        <defs>
+          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" style="fill:var(--wall-dot)"/></pattern>
+          <radialGradient id="glowG"><stop offset="0" style="stop-color:var(--honey); stop-opacity:.6"/><stop offset="1" style="stop-color:var(--honey); stop-opacity:0"/></radialGradient>
+        </defs>
+        <rect width="360" height="186" style="fill:var(--wall)"/>
+        <rect width="360" height="186" fill="url(#dots)"/>
+        <rect y="184" width="360" height="66" style="fill:var(--floor)"/>
+        <g style="stroke:var(--floor-line)" stroke-width="1.5">
+          <line x1="0" y1="206" x2="360" y2="206"/><line x1="0" y1="229" x2="360" y2="229"/>
+          <line x1="70" y1="184" x2="70" y2="206"/><line x1="230" y1="184" x2="230" y2="206"/><line x1="140" y1="206" x2="140" y2="229"/><line x1="300" y1="206" x2="300" y2="229"/><line x1="40" y1="229" x2="40" y2="250"/><line x1="250" y1="229" x2="250" y2="250"/>
+        </g>
+        <rect y="180" width="360" height="6" style="fill:var(--wood); opacity:.55"/>
+
+        <g id="i-lights">
+          <path d="M0 12 Q90 42 180 16 T360 12" style="stroke:var(--ink); opacity:.35" stroke-width="1.5" fill="none"/>
+          <g style="fill:var(--honey)">
+            <circle class="bulb" cx="22" cy="20" r="4"/><circle class="bulb" cx="58" cy="28" r="4"/><circle class="bulb" cx="96" cy="30" r="4"/><circle class="bulb" cx="134" cy="25" r="4"/><circle class="bulb" cx="170" cy="18" r="4"/>
+            <circle class="bulb" cx="206" cy="12" r="4"/><circle class="bulb" cx="244" cy="10" r="4"/><circle class="bulb" cx="282" cy="14" r="4"/><circle class="bulb" cx="320" cy="20" r="4"/><circle class="bulb" cx="350" cy="16" r="4"/>
+          </g>
+        </g>
+
+        <g id="i-window">
+          <rect x="34" y="40" width="96" height="84" rx="6" style="fill:var(--wood)"/>
+          <rect x="40" y="46" width="84" height="72" style="fill:var(--sky)"/>
+          <g class="day"><circle cx="104" cy="64" r="10" style="fill:var(--honey)"/><ellipse cx="62" cy="78" rx="14" ry="6" style="fill:var(--surface); opacity:.85"/><ellipse cx="72" cy="74" rx="9" ry="6" style="fill:var(--surface); opacity:.85"/></g>
+          <g class="night"><circle cx="100" cy="64" r="10" style="fill:var(--honey)"/><circle cx="106" cy="60" r="9" style="fill:var(--sky)"/><g style="fill:var(--honey)"><circle cx="56" cy="62" r="1.4"/><circle cx="70" cy="90" r="1.2"/><circle cx="110" cy="98" r="1.4"/><circle cx="58" cy="104" r="1"/></g></g>
+          <line x1="82" y1="46" x2="82" y2="118" style="stroke:var(--wood)" stroke-width="3"/>
+          <line x1="40" y1="82" x2="124" y2="82" style="stroke:var(--wood)" stroke-width="3"/>
+          <rect x="28" y="122" width="108" height="6" rx="2" style="fill:var(--wood)"/>
+        </g>
+
+        <g id="i-art">
+          <rect x="246" y="44" width="58" height="46" rx="3" style="fill:var(--wood)"/>
+          <rect x="251" y="49" width="48" height="36" style="fill:var(--surface2)"/>
+          <ellipse cx="272" cy="67" rx="11" ry="7" style="fill:var(--cat)"/>
+          <path d="M282 67 L291 60 L291 74 Z" style="fill:var(--cat)"/>
+          <circle cx="266" cy="65" r="1.4" style="fill:var(--ink)"/>
+          <circle cx="258" cy="56" r="2" style="fill:var(--sky)"/><circle cx="262" cy="52" r="1.4" style="fill:var(--sky)"/>
+        </g>
+
+        <g id="i-shelf">
+          <rect x="214" y="122" width="108" height="6" rx="2" style="fill:var(--wood)"/>
+          <rect x="222" y="98" width="9" height="24" rx="1.5" style="fill:var(--accent)"/>
+          <rect x="232" y="102" width="8" height="20" rx="1.5" style="fill:var(--honey)"/>
+          <rect x="241" y="96" width="10" height="26" rx="1.5" style="fill:var(--leaf)"/>
+          <rect x="252" y="104" width="8" height="18" rx="1.5" style="fill:var(--pink)" transform="rotate(12 256 122)"/>
+          <path d="M292 122 h18 l-2 -12 h-14 z" style="fill:var(--rug)"/>
+          <ellipse cx="301" cy="106" rx="7" ry="9" style="fill:var(--leaf)"/>
+        </g>
+
+        <g id="i-lamp">
+          <circle class="glow" cx="324" cy="96" r="74" fill="url(#glowG)"/>
+          <line x1="324" y1="98" x2="324" y2="234" style="stroke:var(--ink); opacity:.7" stroke-width="3"/>
+          <ellipse cx="324" cy="236" rx="14" ry="4" style="fill:var(--ink); opacity:.7"/>
+          <path d="M306 100 H342 L334 74 H314 Z" style="fill:var(--honey)"/>
+        </g>
+
+        <g id="i-plant">
+          <g class="leaves" style="fill:var(--leaf)">
+            <ellipse cx="24" cy="190" rx="8" ry="18" transform="rotate(-32 24 190)"/>
+            <ellipse cx="44" cy="186" rx="8" ry="19" transform="rotate(28 44 186)"/>
+            <ellipse cx="34" cy="178" rx="7" ry="20"/>
+            <ellipse cx="16" cy="204" rx="6" ry="13" transform="rotate(-60 16 204)"/>
+          </g>
+          <path d="M18 206 H50 L46 238 H22 Z" style="fill:var(--accent)"/>
+          <rect x="16" y="204" width="36" height="6" rx="2" style="fill:var(--accent)"/>
+        </g>
+
+        <g id="i-rug">
+          <ellipse cx="180" cy="230" rx="122" ry="17" style="fill:var(--rug)"/>
+          <ellipse cx="180" cy="230" rx="108" ry="12" style="stroke:var(--surface); opacity:.55" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+        </g>
+
+        <g id="i-yarn">
+          <path d="M292 238 q10 8 22 2 t18 4" style="stroke:var(--pink)" stroke-width="2" fill="none"/>
+          <circle cx="284" cy="232" r="11" style="fill:var(--pink)"/>
+          <path d="M276 226 q8 4 14 14 M278 236 q6 -10 14 -12 M281 222 q-2 10 4 20" style="stroke:var(--surface); opacity:.6" stroke-width="1.5" fill="none"/>
+        </g>
+
+        <!-- cushion -->
+        <ellipse cx="180" cy="224" rx="48" ry="12" style="fill:var(--accent)"/>
+        <ellipse cx="180" cy="219" rx="43" ry="9" style="fill:var(--surface); opacity:.18"/>
+
+        <g transform="translate(180 222)">
+          <g id="catInner">
+            <g class="cat-body">
+              <path class="tail" d="M26 -6 C60 -6 62 -42 44 -50" style="stroke:var(--cat)" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <ellipse cx="0" cy="-24" rx="32" ry="28" style="fill:var(--cat)"/>
+              <ellipse cx="0" cy="-16" rx="16" ry="18" style="fill:var(--cat-belly)"/>
+              <path d="M-29 -32 q7 2 9 9 M-30 -20 q6 1 8 7 M29 -32 q-7 2 -9 9 M30 -20 q-6 1 -8 7" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <ellipse cx="-12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/>
+              <ellipse cx="12" cy="2" rx="9" ry="5" style="fill:var(--cat-belly)"/>
+              <g class="head">
+                <polygon points="-24,-70 -19,-96 -4,-84" style="fill:var(--cat)"/>
+                <polygon points="24,-70 19,-96 4,-84" style="fill:var(--cat)"/>
+                <polygon points="-19,-76 -17,-90 -9,-83" style="fill:var(--pink)"/>
+                <polygon points="19,-76 17,-90 9,-83" style="fill:var(--pink)"/>
+                <circle cx="0" cy="-62" r="26" style="fill:var(--cat)"/>
+                <path d="M-7 -87 l2 8 M0 -88 v9 M7 -87 l-2 8" style="stroke:var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="-15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/>
+                <circle cx="15" cy="-53" r="4.5" style="fill:var(--pink); opacity:.55"/>
+                <g class="eyes-open" style="fill:var(--ink)">
+                  <ellipse cx="-10" cy="-63" rx="3.4" ry="4.4"/><ellipse cx="10" cy="-63" rx="3.4" ry="4.4"/>
+                  <circle cx="-9" cy="-65" r="1.2" style="fill:var(--surface)"/><circle cx="11" cy="-65" r="1.2" style="fill:var(--surface)"/>
+                </g>
+                <g class="eyes-focus" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-14 -62 q4 3 8 0"/><path d="M6 -62 q4 3 8 0"/></g>
+                <g class="eyes-happy" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-14 -61 q4 -6 8 0"/><path d="M6 -61 q4 -6 8 0"/></g>
+                <path d="M-3 -56 H3 L0 -52 Z" style="fill:var(--pink)"/>
+                <path d="M0 -52 q-3 4 -6 2 M0 -52 q3 4 6 2" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <path d="M-14 -55 H-32 M-14 -52 L-30 -47 M14 -55 H32 M14 -52 L30 -47" style="stroke:var(--ink); opacity:.35" stroke-width="1.2"/>
+              </g>
+              <g class="book">
+                <path d="M-22 -24 L0 -20 L22 -24 V-2 L0 2 L-22 -2 Z" style="fill:var(--surface); stroke:var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="0" y1="-20" x2="0" y2="2" style="stroke:var(--accent)" stroke-width="2"/>
+                <path d="M-17 -17 H-5 M-17 -12 H-5 M-17 -7 H-8 M5 -17 H17 M5 -12 H17 M5 -7 H13" style="stroke:var(--line)" stroke-width="1.6"/>
+                <ellipse cx="-14" cy="0" rx="7" ry="4.5" style="fill:var(--cat-belly)"/><ellipse cx="14" cy="0" rx="7" ry="4.5" style="fill:var(--cat-belly)"/>
+              </g>
+            </g>
+            <g class="hearts" style="fill:var(--pink)">
+              <path d="M-38 -96 c-4 -6 -12 0 0 8 c12 -8 4 -14 0 -8z"/>
+              <path d="M38 -104 c-4 -6 -12 0 0 8 c12 -8 4 -14 0 -8z"/>
+            </g>
+            <g class="zzz" style="fill:var(--muted)"><text x="26" y="-92" font-size="16">z</text><text x="36" y="-104" font-size="20">z</text><text x="48" y="-118" font-size="24">Z</text></g>
+          </g>
+        </g>
+      </svg>
+      <div class="bubble" id="bubble" aria-live="polite">Hi! Pick one small thing and I'll sit with you.</div>
+    </div>
+
+    <main class="panel" id="panel">
+      <!-- FOCUS: setup -->
+      <div id="view-focus" class="viewgroup">
+        <div id="setup" style="display:flex; flex-direction:column; gap:14px">
+          <div class="card">
+            <label for="taskInput" class="eyebrow">What are we working on?</label>
+            <input id="taskInput" class="task-input" autocomplete="off">
+            <div class="chips" id="tagChips" role="group" aria-label="Focus tag"></div>
+            <button class="ghost" id="breakBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6" style="stroke:var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>Break it into tiny steps</button>
+            <ol class="steps" id="steps"></ol>
+            <p class="fine">Prototype: steps come from simple templates. The real app would use AI to fit them to your task.</p>
+          </div>
+          <div class="row">
+            <div class="durs" id="durChips" role="group" aria-label="Session length"></div>
+            <label class="toggle" for="demoToggle"><input type="checkbox" id="demoToggle">Demo speed</label>
+          </div>
+          <button class="primary" id="startBtn" type="button">Start focusing with Miso</button>
+        </div>
+
+        <!-- FOCUS: running -->
+        <div id="running" hidden style="flex-direction:column; gap:14px">
+          <div class="timer">
+            <div class="ring">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="70" style="stroke:var(--surface2)" stroke-width="12" fill="none"/>
+                <circle id="ringArc" cx="80" cy="80" r="70" style="stroke:var(--accent)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="0"/>
+              </svg>
+              <div class="time"><span id="timeText">25:00</span><small id="timeLabel">Focusing</small></div>
+            </div>
+          </div>
+          <div class="nowstep" id="nowStep">
+            <div><span class="eyebrow">Right now, just this</span><b id="nowStepText"></b></div>
+            <button type="button" id="stepDoneBtn">Done</button>
+          </div>
+          <div class="btnrow">
+            <button class="secondary" type="button" id="pauseBtn">Pause</button>
+            <button class="secondary" type="button" id="driftBtn">I drifted off</button>
+            <button class="secondary" type="button" id="endBtn">End</button>
+          </div>
+          <p class="fine" id="driftNote">Drifting off is normal. Tap the button and Miso helps you back in, with no penalty.</p>
+        </div>
+      </div>
+
+      <!-- ROOM -->
+      <div id="view-room" class="viewgroup" hidden style="flex-direction:column; gap:12px">
+        <div class="row"><span class="eyebrow">Decorate Miso's nook</span><span class="fine">Earn treats by finishing rounds</span></div>
+        <div class="items" id="items"></div>
+      </div>
+
+      <!-- JOURNEY -->
+      <div id="view-journey" class="viewgroup" hidden style="flex-direction:column; gap:14px">
+        <div class="tiles">
+          <div class="tile"><b id="tMin">0</b><span>min today</span></div>
+          <div class="tile"><b id="tRounds">0</b><span>rounds today</span></div>
+          <div class="tile"><b id="tStreak">4</b><span>day streak</span></div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="eyebrow">This week</span><span class="fine">Earlier days are sample data</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Where your focus went</span>
+          <div id="tagBars" style="display:flex; flex-direction:column; gap:8px"></div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Gentle streak</span>
+          <p class="note">Missed a day? Miso keeps your streak with a cozy pass. You get one each week. <b id="passNote">1 left this week.</b></p>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-view="focus" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" style="stroke:currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M10 2h4" style="stroke:currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Focus</button>
+      <button class="tab" role="tab" data-view="room" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" style="stroke:currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="M9 21v-6h6v6" style="stroke:currentColor" stroke-width="2" fill="none"/></svg>Room</button>
+      <button class="tab" role="tab" data-view="journey" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" style="stroke:currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Journey</button>
+    </nav>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <span class="eyebrow" id="sheetEyebrow">Round complete</span>
+        <h2 id="sheetTitle">You and Miso did 25 minutes!</h2>
+        <div class="earn"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="12" rx="7" ry="5" style="fill:var(--cat)"/><path d="M16 12l5-4v8z" style="fill:var(--cat)"/><circle cx="7" cy="11" r="1.2" style="fill:var(--ink)"/></svg><span id="earnText">+25 treats</span></div>
+        <div class="found" id="foundText"></div>
+        <button class="primary" type="button" id="breakStartBtn">Take a 5-minute break</button>
+        <div class="btnrow">
+          <button class="secondary" type="button" id="againBtn">Another round</button>
+          <button class="secondary" type="button" id="toRoomBtn">Spend treats</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notes">
+    <h1>Miso's Nook</h1>
+    <p>A clickable prototype of a cozy focus timer. Miso sits with you while you work, you earn treats for finished rounds, and you spend them decorating the room. Turn on Demo speed to make each minute last one second.</p>
+    <h3>What it does differently</h3>
+    <ul>
+      <li><span class="mark">1</span><div><b>Tiny steps</b><span>Big tasks get broken into small first moves, and the timer shows only the current one.</span></div></li>
+      <li><span class="mark">2</span><div><b>No-guilt drifting</b><span>"I drifted off" gets a kind nudge back to the step instead of a failed session.</span></div></li>
+      <li><span class="mark">3</span><div><b>Gentle streaks</b><span>A weekly cozy pass keeps one missed day from wiping out your progress.</span></div></li>
+      <li><span class="mark">4</span><div><b>A companion with moods</b><span>Miso reads while you focus, naps during breaks and celebrates when you finish.</span></div></li>
+    </ul>
+    <h3>Next to build</h3>
+    <ul>
+      <li><span class="mark next">+</span><div><b>Focus with a friend</b><span>Share a room and see each other's cats focusing live.</span></div></li>
+      <li><span class="mark next">+</span><div><b>Lock Screen timer and Apple Watch</b><span>A Live Activity with Miso in the Dynamic Island.</span></div></li>
+      <li><span class="mark next">+</span><div><b>More companions and rooms</b><span>Seasonal rooms and new animals sold as paid packs.</span></div></li>
+    </ul>
+    <button class="reset" type="button" id="resetBtn">Reset prototype</button>
+  </aside>
+</div>
+
+<script>
+(function(){
+const KEY = 'misos-nook-v1';
+const TAGS = {Study:'--accent', Work:'--honey', Chores:'--leaf', Creative:'--pink'};
+const DURS = [5,15,25,45];
+const ITEMS = [
+  {id:'rug', name:'Lavender rug', cost:40, desc:'Soft spot for paws.', color:'--rug'},
+  {id:'yarn', name:'Yarn ball', cost:30, desc:'Miso swears it is for knitting.', color:'--pink'},
+  {id:'plant', name:'Leafy plant', cost:60, desc:'Sways a little when you focus.', color:'--leaf'},
+  {id:'art', name:'Fish painting', cost:80, desc:'Miso\'s favorite artist.', color:'--cat'},
+  {id:'lamp', name:'Warm floor lamp', cost:90, desc:'A glow for late sessions.', color:'--honey'},
+  {id:'shelf', name:'Little bookshelf', cost:120, desc:'Holds every book you finish.', color:'--wood'},
+  {id:'lights', name:'String lights', cost:150, desc:'Twinkles all day long.', color:'--honey'},
+  {id:'window', name:'Sunny window', cost:0, desc:'Shows night when your phone is in dark mode.', color:'--sky'}
+];
+const TEMPLATES = {
+  Study:['Open your notes for {x} and find where you stopped','Skim for 5 minutes and mark one key idea','Write 3 bullet points in your own words','Try one practice question','Jot down one question to ask later'],
+  Work:['Open the file for {x}','Write the very first line, even a messy one','Do the smallest next piece','Tidy up and save','Write down what comes next'],
+  Chores:['Grab what you need for {x}','Do just one corner','Put away 5 things','Wipe down one surface','Take out anything to throw away'],
+  Creative:['Set out your tools for {x}','Make a messy 2-minute draft','Pick one part to improve','Keep going on that part','Note one idea for next time']
+};
+const LINES = {
+  idle:['Hi! Pick one small thing and I\'ll sit with you.','I saved you a spot on the cushion.','No rush. One tiny step is plenty.'],
+  focus:['I\'m reading too. We\'ve got this.','Just this step. Nothing else.','Shh... focus buddies.'],
+  drift:['That\'s okay. Brains wander. Back to: {s}','Welcome back! I kept your spot.','No harm done. Next tiny thing: {s}'],
+  happy:['You did it! Treat time!','Look at you go!','That was a good one.'],
+  rest:['Stretch, sip some water. I\'m napping.','Zzz... wake me when break is over.'],
+  buy:['Ooh, a {n}! It\'s perfect.','A {n}? For me? Thank you!']
+};
+const FINDS = ['Miso found a shiny button under the cushion.','Miso found a lost feather.','Miso found half a cracker. Don\'t ask where.','Miso found a tiny paper star.'];
+const DEFAULTS = {treats:85, owned:{window:1, rug:1}, hidden:{}, sessions:[], task:'Finish history essay intro', tag:'Study', dur:25, demo:true, steps:null, streak:4, passes:1};
+
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+let S = clone(DEFAULTS);
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(clone(DEFAULTS), JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function makeSteps(task, tag){
+  const x = (task || 'this').trim().replace(/^(finish|do|start|write|clean|make)\s+/i,'').toLowerCase() || 'this';
+  return TEMPLATES[tag].map(t => ({t:t.replace('{x}', x), done:false}));
+}
+if(!S.steps) S.steps = makeSteps(S.task, S.tag);
+
+let run = null, bubbleTimer = null, mode = 'idle';
+const scene = $('scene');
+
+function setMode(m){ mode = m; scene.setAttribute('class', 'mode-' + m); }
+function say(text){
+  const b = $('bubble'); b.classList.add('fade');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => { b.textContent = text; b.classList.remove('fade'); }, 180);
+}
+function currentStep(){ return S.steps.find(s => !s.done); }
+function bump(id){ const el = $(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+/* ---------- render ---------- */
+function renderTop(){ $('treatNum').textContent = S.treats; $('streakNum').textContent = S.streak; }
+
+function renderRoom(){
+  ITEMS.forEach(it => {
+    const g = $('i-' + it.id); if(!g) return;
+    const show = S.owned[it.id] && !S.hidden[it.id];
+    g.classList.toggle('off', !show);
+  });
+}
+
+function renderSetup(){
+  $('taskInput').value = S.task;
+  $('tagChips').innerHTML = Object.keys(TAGS).map(t =>
+    `<button type="button" class="chip" data-tag="${t}" aria-pressed="${S.tag===t}"><span class="dot" style="background:var(${TAGS[t]})"></span>${t}</button>`).join('');
+  $('durChips').innerHTML = DURS.map(d =>
+    `<button type="button" class="dur" data-dur="${d}" aria-pressed="${S.dur===d}">${d}<small>min</small></button>`).join('');
+  $('demoToggle').checked = !!S.demo;
+  renderSteps();
+}
+function renderSteps(){
+  const cur = currentStep();
+  $('steps').innerHTML = S.steps.map((s,i) =>
+    `<li class="${s.done?'done':''} ${s===cur?'current':''}"><input type="checkbox" id="step${i}" data-i="${i}" ${s.done?'checked':''}><label for="step${i}"><span>${s.t}</span></label></li>`).join('');
+}
+
+function renderItems(){
+  $('items').innerHTML = ITEMS.map(it => {
+    const owned = !!S.owned[it.id];
+    let btn;
+    if(owned){
+      const shown = !S.hidden[it.id];
+      btn = `<button type="button" data-toggle="${it.id}" class="${shown?'on':''}" aria-pressed="${shown}">${shown?'In room':'Stored'}</button>`;
+    } else {
+      btn = `<button type="button" data-buy="${it.id}" class="buy" ${S.treats<it.cost?'disabled':''}>Buy · ${it.cost}</button>`;
+    }
+    return `<div class="item"><span class="sw" style="background:var(${it.color})"></span><div><b>${it.name}</b><span>${it.desc}</span></div>${btn}</div>`;
+  }).join('');
+}
+
+function todayKey(d){ d = d || new Date(); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
+function renderJourney(){
+  const today = S.sessions.filter(s => todayKey(new Date(s.ts)) === todayKey());
+  const mins = today.reduce((a,s) => a + s.min, 0);
+  $('tMin').textContent = mins; $('tRounds').textContent = today.length; $('tStreak').textContent = S.streak;
+  $('passNote').textContent = S.passes + (S.passes===1 ? ' left' : ' left') + ' this week.';
+  const sample = [40,25,0,55,30,45];
+  const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const days = [];
+  for(let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push({name: i===0?'Today':names[d.getDay()], v: i===0?mins:sample[6-i], today:i===0}); }
+  const max = Math.max(60, ...days.map(d => d.v));
+  $('bars').innerHTML = days.map(d => `<div class="bar ${d.today?'today':''}"><em>${d.v||''}</em><i style="height:${Math.max(3, d.v/max*100*0.78)}%"></i><span>${d.name}</span></div>`).join('');
+  const base = {Study:95, Work:70, Chores:20, Creative:10};
+  today.forEach(s => base[s.tag] = (base[s.tag]||0) + s.min);
+  const tmax = Math.max(...Object.values(base));
+  $('tagBars').innerHTML = Object.keys(TAGS).map(t =>
+    `<div class="tagrow"><span class="lbl">${t}</span><span class="track"><i style="width:${base[t]/tmax*100}%; background:var(${TAGS[t]})"></i></span><span class="num">${base[t]} min</span></div>`).join('');
+}
+
+/* ---------- tabs ---------- */
+function showView(v){
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view===v)));
+  ['focus','room','journey'].forEach(n => { const el = $('view-'+n); el.hidden = n!==v; if(n!==v) el.style.display=''; else el.style.display='flex'; });
+  if(v==='room') renderItems();
+  if(v==='journey') renderJourney();
+  $('panel').scrollTop = 0;
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
+$('view-focus').style.display = 'flex'; $('view-focus').style.flexDirection = 'column';
+
+/* ---------- setup events ---------- */
+$('taskInput').addEventListener('input', e => { S.task = e.target.value; save(); });
+$('tagChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-tag]'); if(!b) return;
+  S.tag = b.dataset.tag; save(); renderSetup();
+});
+$('durChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-dur]'); if(!b) return;
+  S.dur = +b.dataset.dur; save(); renderSetup();
+});
+$('demoToggle').addEventListener('change', e => { S.demo = e.target.checked; save(); });
+$('breakBtn').addEventListener('click', () => {
+  S.steps = makeSteps(S.task, S.tag); save(); renderSteps();
+  say('Smaller bites. Just step one for now.');
+});
+$('steps').addEventListener('change', e => {
+  const i = +e.target.dataset.i; if(isNaN(i)) return;
+  S.steps[i].done = e.target.checked; save(); renderSteps();
+});
+
+/* ---------- timer ---------- */
+const CIRC = 439.8;
+function startRun(kind){
+  const mins = kind==='break' ? 5 : S.dur;
+  const total = mins * (S.demo ? 1 : 60);
+  run = {kind, mins, total, endAt: Date.now() + total*1000, paused:false, left: total, drifts:0};
+  $('setup').style.display = 'none'; $('running').hidden = false; $('running').style.display = 'flex';
+  $('sheet').hidden = true;
+  $('nowStep').style.display = kind==='break' ? 'none' : 'flex';
+  $('driftBtn').style.display = kind==='break' ? 'none' : '';
+  $('driftNote').style.display = kind==='break' ? 'none' : '';
+  $('timeLabel').textContent = kind==='break' ? 'Break' : 'Focusing';
+  $('pauseBtn').textContent = 'Pause';
+  $('ringArc').style.stroke = kind==='break' ? 'var(--leaf)' : 'var(--accent)';
+  if(kind==='break'){ setMode('rest'); say(pick(LINES.rest)); }
+  else { setMode('focus'); say(pick(LINES.focus)); }
+  renderNowStep(); tick();
+}
+function renderNowStep(){
+  const s = currentStep();
+  $('nowStepText').textContent = s ? s.t : 'All steps done. Keep going or pick a bonus task.';
+  $('stepDoneBtn').style.display = s ? '' : 'none';
+}
+function fmt(sec){ sec = Math.ceil(sec); const m = Math.floor(sec/60), s = sec%60; return m + ':' + String(s).padStart(2,'0'); }
+function tick(){
+  if(!run) return;
+  const left = run.paused ? run.left : Math.max(0, (run.endAt - Date.now())/1000);
+  // in demo mode show "minutes" as seconds scaled up so it reads like a real timer
+  const shown = S.demo ? left*60 : left;
+  $('timeText').textContent = fmt(shown);
+  $('ringArc').setAttribute('stroke-dashoffset', String(CIRC * (1 - left/run.total)));
+  if(left <= 0) finish();
+}
+setInterval(tick, 200);
+
+function stopRun(){
+  run = null;
+  $('running').hidden = true; $('running').style.display = 'none';
+  $('setup').style.display = 'flex';
+  renderSteps();
+}
+function finish(){
+  const r = run; stopRun();
+  if(r.kind === 'break'){ setMode('idle'); say('Break\'s over. Ready when you are.'); return; }
+  const find = Math.floor(Math.random()*6)+3;
+  const earned = r.mins + find;
+  S.treats += earned;
+  S.sessions.push({min:r.mins, tag:S.tag, ts:Date.now()});
+  save(); renderTop(); bump('treatPill');
+  setMode('happy'); say(pick(LINES.happy));
+  setTimeout(() => { if(mode==='happy') setMode('idle'); }, 2400);
+  $('sheetEyebrow').textContent = 'Round complete · ' + S.tag;
+  $('sheetTitle').textContent = 'You and Miso focused for ' + r.mins + ' minutes!';
+  $('earnText').textContent = '+' + earned + ' treats';
+  $('foundText').textContent = pick(FINDS) + ' (+' + find + ' bonus)' + (r.drifts ? ' You came back ' + r.drifts + (r.drifts===1?' time':' times') + ' after drifting. That counts.' : '');
+  $('sheet').hidden = false;
+  $('breakStartBtn').focus();
+}
+$('startBtn').addEventListener('click', () => { if(!S.task.trim()){ S.task = 'Something small'; renderSetup(); } startRun('focus'); });
+$('pauseBtn').addEventListener('click', () => {
+  if(!run) return;
+  if(run.paused){ run.paused = false; run.endAt = Date.now() + run.left*1000; $('pauseBtn').textContent = 'Pause'; setMode(run.kind==='break'?'rest':'focus'); say('Okay, back to it.'); }
+  else { run.left = Math.max(0,(run.endAt-Date.now())/1000); run.paused = true; $('pauseBtn').textContent = 'Resume'; setMode('idle'); say('Paused. I\'ll wait right here.'); }
+});
+$('driftBtn').addEventListener('click', () => {
+  if(!run) return; run.drifts++;
+  const s = currentStep();
+  say(pick(LINES.drift).replace('{s}', s ? s.t.toLowerCase() : 'the next thing'));
+});
+$('endBtn').addEventListener('click', () => { stopRun(); setMode('idle'); say('That\'s fine. Every minute counted.'); });
+$('stepDoneBtn').addEventListener('click', () => {
+  const s = currentStep(); if(!s) return;
+  s.done = true; save(); renderNowStep();
+  setMode('happy'); say(currentStep() ? 'Nice! Next tiny step.' : 'Every step done!');
+  setTimeout(() => { if(run && mode==='happy') setMode('focus'); }, 1400);
+});
+$('breakStartBtn').addEventListener('click', () => startRun('break'));
+$('againBtn').addEventListener('click', () => { $('sheet').hidden = true; startRun('focus'); });
+$('toRoomBtn').addEventListener('click', () => { $('sheet').hidden = true; showView('room'); });
+
+/* ---------- room events ---------- */
+$('items').addEventListener('click', e => {
+  const buy = e.target.closest('[data-buy]'), tog = e.target.closest('[data-toggle]');
+  if(buy){
+    const it = ITEMS.find(i => i.id === buy.dataset.buy);
+    if(S.treats < it.cost) return;
+    S.treats -= it.cost; S.owned[it.id] = 1; delete S.hidden[it.id];
+    save(); renderTop(); renderRoom(); renderItems(); bump('treatPill');
+    const g = $('i-'+it.id); g.classList.remove('pop'); void g.getBBox(); g.classList.add('pop');
+    if(!run){ setMode('happy'); setTimeout(() => { if(mode==='happy') setMode('idle'); }, 1800); }
+    say(pick(LINES.buy).replace('{n}', it.name.toLowerCase()));
+  } else if(tog){
+    const id = tog.dataset.toggle;
+    if(S.hidden[id]) delete S.hidden[id]; else S.hidden[id] = 1;
+    save(); renderRoom(); renderItems();
+  }
+});
+
+$('resetBtn').addEventListener('click', () => {
+  if(run) stopRun();
+  S = clone(DEFAULTS); S.steps = makeSteps(S.task, S.tag); save();
+  $('sheet').hidden = true; setMode('idle'); say(LINES.idle[0]);
+  renderAll(); showView('focus');
+});
+
+function renderAll(){ renderTop(); renderRoom(); renderSetup(); }
+renderAll();
+setInterval(() => { if(!run && mode==='idle' && $('sheet').hidden) say(pick(LINES.idle)); }, 14000);
+})();
+</script>
