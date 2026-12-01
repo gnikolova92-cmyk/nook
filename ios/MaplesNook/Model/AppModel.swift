@@ -90,7 +90,23 @@ final class AppModel {
     @ObservationIgnored private var moodReset: Task<Void, Never>?
     private static let storeKey = "maples-nook.state.v1"
 
+    /// UI tests launch the app with `-uiTesting`: fresh state, demo speed, no permission prompt.
+    static var isUITesting: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-uiTesting")
+        #else
+        return false
+        #endif
+    }
+
     init() {
+        if Self.isUITesting {
+            UserDefaults.standard.removeObject(forKey: Self.storeKey)
+            var fresh = SavedState()
+            fresh.demoSpeed = true
+            state = fresh
+            return
+        }
         if let data = UserDefaults.standard.data(forKey: Self.storeKey),
            let saved = try? JSONDecoder().decode(SavedState.self, from: data) {
             state = saved
@@ -117,7 +133,7 @@ final class AppModel {
     func finishIntro() {
         state.introSeen = true
         tab = .focus
-        Notifier.requestPermission()
+        if !Self.isUITesting { Notifier.requestPermission() }
         say(Lines.idle[0])
     }
 

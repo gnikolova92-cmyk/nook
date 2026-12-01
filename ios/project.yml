@@ -26,3 +26,24 @@ targets:
         CURRENT_PROJECT_VERSION: 1
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
+  MaplesNookUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MaplesNookUITests]
+    dependencies:
+      - target: MaplesNook
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.maplesnook.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_TARGET_NAME: MaplesNook
+schemes:
+  MaplesNook:
+    build:
+      targets:
+        MaplesNook: all
+    test:
+      targets:
+        - MaplesNookUITests
