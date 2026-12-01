@@ -1,4 +1,4 @@
-<title>Nook Companions</title>
+<title>Maple's Nook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gaegu:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
@@ -166,6 +166,44 @@ button{cursor:pointer}
 .verdict .pc{display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:baseline}
 .verdict .pc b{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
 
+/* ---------- Maple as hero ---------- */
+.brandwrap{display:flex; align-items:center; gap:10px; min-width:0}
+.appicon{display:inline-block; overflow:hidden; background:var(--accent); flex:none}
+.appicon svg{display:block; width:100%; height:100%}
+.appicon.sm{width:36px; height:36px; border-radius:10px}
+.appicon.lg{width:96px; height:96px; border-radius:22px; box-shadow:0 12px 26px -12px rgba(70,30,90,.55)}
+.meet{display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:16px}
+.meet > div{flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:8px}
+.meet h2{font-family:var(--f-display); font-weight:800; font-size:28px; line-height:1; margin:0}
+.traits{display:flex; flex-wrap:wrap; gap:6px}
+.trait{font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--ink)}
+.friends{display:flex; flex-direction:column; gap:8px}
+.friend{display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:8px 12px}
+.friend div{flex:1; min-width:0}
+.friend b{display:block; font-size:14px}
+.friend span{font-size:12px; color:var(--muted)}
+.friend button{border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 10px; font-weight:700; font-size:13px; min-width:84px}
+.friend button[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent)}
+.sw.mini, .item .sw.mini{width:44px; height:44px; background:var(--surface2); border-radius:12px; overflow:hidden; flex:none}
+.sw.mini svg, .item .sw.mini svg{width:44px; height:44px; display:block}
+.item .sw.mini{background:var(--surface)}
+.tagpill{flex:none; font-size:12px; font-weight:800; padding:7px 10px; border-radius:10px; background:var(--accent-soft); color:var(--accent); min-width:84px; text-align:center}
+.intro-card{align-items:center; text-align:center}
+.intro-card p{margin:0; color:var(--muted); max-width:34ch}
+.intro-maple{width:180px; height:auto; max-width:100%}
+
+/* Maple's own moves */
+.tail-wrap,.bamboo{display:none}
+.mode-focus .tail-out,.mode-rest .tail-out{display:none}
+.mode-focus .tail-wrap,.mode-rest .tail-wrap{display:inline}
+.mode-rest .bamboo{display:inline}
+.comp-panda.mode-rest .eyes-focus,.comp-panda.mode-rest .zzz{display:none}
+.comp-panda.mode-rest .eyes-happy{display:inline}
+.comp-panda.mode-rest .head{animation:munch .6s ease-in-out infinite}
+@keyframes munch{50%{transform:translateY(2px)}}
+.ear-twitch{transform-box:fill-box; transform-origin:100% 100%; animation:twitch 7s ease-in-out infinite}
+@keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}94%{transform:rotate(0)}96%{transform:rotate(-9deg)}}
+
 /* ---------- Scene art ---------- */
 #scene .off{display:none}
 #scene .night{display:none}
@@ -212,9 +250,9 @@ button{cursor:pointer}
 </style>
 
 <div class="stage">
-  <section class="phone" aria-label="Nook app prototype">
+  <section class="phone" aria-label="Maple's Nook app prototype">
     <header class="top">
-      <div class="brand">Nook<small>Focus with <span class="cname">Maple</span></small></div>
+      <div class="brandwrap"><span class="appicon sm" data-icon></span><div class="brand">Maple's Nook<small>Focus with <span class="cname">Maple</span></small></div></div>
       <div class="pills">
         <span class="pill" id="streakPill" title="Focus streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" style="fill:var(--honey)"/></svg><span id="streakNum">4</span></span>
         <span class="pill" id="treatPill" title="Treats"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" style="fill:var(--honey)"/><circle cx="9" cy="10" r="1.4" style="fill:var(--wood)"/><circle cx="14.5" cy="9" r="1.2" style="fill:var(--wood)"/><circle cx="13" cy="15" r="1.4" style="fill:var(--wood)"/></svg><span id="treatNum">0</span></span>
@@ -281,11 +319,15 @@ button{cursor:pointer}
         </g>
 
         <g id="i-plant">
-          <g class="leaves" style="fill:var(--leaf)">
-            <ellipse cx="24" cy="190" rx="8" ry="18" transform="rotate(-32 24 190)"/>
-            <ellipse cx="44" cy="186" rx="8" ry="19" transform="rotate(28 44 186)"/>
-            <ellipse cx="34" cy="178" rx="7" ry="20"/>
-            <ellipse cx="16" cy="204" rx="6" ry="13" transform="rotate(-60 16 204)"/>
+          <g class="leaves">
+            <rect x="24" y="150" width="5" height="60" rx="2" style="fill:var(--leaf)"/>
+            <rect x="33" y="138" width="5" height="72" rx="2" style="fill:var(--leaf)"/>
+            <rect x="42" y="158" width="5" height="52" rx="2" style="fill:var(--leaf)"/>
+            <path d="M24 172 h5 M24 192 h5 M33 160 h5 M33 184 h5 M42 178 h5 M42 196 h5" style="stroke:var(--surface); opacity:.45" stroke-width="1.5"/>
+            <ellipse cx="18" cy="152" rx="9" ry="3" transform="rotate(-30 18 152)" style="fill:var(--leaf)"/>
+            <ellipse cx="45" cy="140" rx="9" ry="3" transform="rotate(30 45 140)" style="fill:var(--leaf)"/>
+            <ellipse cx="53" cy="160" rx="8" ry="3" transform="rotate(25 53 160)" style="fill:var(--leaf)"/>
+            <ellipse cx="27" cy="136" rx="8" ry="3" transform="rotate(-45 27 136)" style="fill:var(--leaf)"/>
           </g>
           <path d="M18 206 H50 L46 238 H22 Z" style="fill:var(--accent)"/>
           <rect x="16" y="204" width="36" height="6" rx="2" style="fill:var(--accent)"/>
@@ -371,8 +413,8 @@ button{cursor:pointer}
 
       <!-- ROOM -->
       <div id="view-room" class="viewgroup" hidden style="flex-direction:column; gap:12px">
-        <span class="eyebrow">Your companion</span>
-        <div class="compare" id="compareRoom"></div>
+        <span class="eyebrow">Companions</span>
+        <div class="items" id="companions"></div>
         <div class="row"><span class="eyebrow">Decorate the nook</span><span class="fine">Earn treats by finishing rounds</span></div>
         <div class="items" id="items"></div>
       </div>
@@ -405,6 +447,16 @@ button{cursor:pointer}
       <button class="tab" role="tab" data-view="journey" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" style="stroke:currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Journey</button>
     </nav>
 
+    <div class="sheet" id="intro" hidden>
+      <div class="sheet-card intro-card" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+        <svg class="intro-maple mode-idle comp-panda" id="introArt" viewBox="-72 -126 144 136" aria-hidden="true"></svg>
+        <h2 id="introTitle">Hi, I'm Maple!</h2>
+        <p>I'm a red panda, and I'm very good at sitting still. Pick one small thing, and I'll sit with you while you do it.</p>
+        <p>Every round you finish earns treats for our nook.</p>
+        <button class="primary" type="button" id="introGo">Let's focus together</button>
+      </div>
+    </div>
+
     <div class="sheet" id="sheet" hidden>
       <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
         <span class="eyebrow" id="sheetEyebrow">Round complete</span>
@@ -421,11 +473,21 @@ button{cursor:pointer}
   </section>
 
   <aside class="notes">
-    <h1>Nook</h1>
-    <p>A clickable prototype of a cozy focus timer. Your companion sits with you while you work, you earn treats for finished rounds, and you spend them decorating the room. Turn on Demo speed to make each minute last one second.</p>
-    <h3>Compare companions</h3>
-    <div class="compare" id="compareAside"></div>
-    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <h1>Maple's Nook</h1>
+    <p>A clickable prototype of a cozy focus timer starring Maple the red panda. Maple sits with you while you work, you earn treats for finished rounds, and you spend them decorating the nook. Turn on Demo speed to make each minute last one second.</p>
+    <div class="meet">
+      <span class="appicon lg" data-icon title="App icon idea"></span>
+      <div>
+        <span class="eyebrow">Meet the hero</span>
+        <h2>Maple</h2>
+        <p>A red panda who is great at sitting still, just not alone. Maple keeps you company, never judges a wandering mind, and always has bamboo ready for breaks.</p>
+        <div class="traits"><span class="trait">Tail wrap while you focus</span><span class="trait">Bamboo snack on breaks</span><span class="trait">Ear twitch when idle</span><span class="trait">Happy hops when you finish</span></div>
+        <button class="reset" type="button" id="replayIntro">Replay Maple's intro</button>
+      </div>
+    </div>
+    <h3>Companions</h3>
+    <div class="friends" id="friends"></div>
+    <p class="fine">Show previews any companion. In the app, Pip and Miso are friends you unlock with treats.</p>
     <h3>What it does differently</h3>
     <ul>
       <li><span class="mark">1</span><div><b>Tiny steps</b><span>Big tasks get broken into small first moves, and the timer shows only the current one.</span></div></li>
@@ -445,13 +507,13 @@ button{cursor:pointer}
 
 <script>
 (function(){
-const KEY = 'misos-nook-v1';
+const KEY = 'maples-nook-v2';
 const TAGS = {Study:'--accent', Work:'--honey', Chores:'--leaf', Creative:'--pink'};
 const DURS = [5,15,25,45];
 const ITEMS = [
   {id:'rug', name:'Lavender rug', cost:40, desc:'Soft spot for paws.', color:'--rug'},
   {id:'yarn', name:'Yarn ball', cost:30, desc:'Strictly for knitting. Probably.', color:'--pink'},
-  {id:'plant', name:'Leafy plant', cost:60, desc:'Sways a little when you focus.', color:'--leaf'},
+  {id:'plant', name:'Bamboo pot', cost:60, desc:'Maple\'s favorite snack, grown at home.', color:'--leaf'},
   {id:'art', name:'Fish painting', cost:80, desc:'A little art for the wall.', color:'--cat'},
   {id:'lamp', name:'Warm floor lamp', cost:90, desc:'A glow for late sessions.', color:'--honey'},
   {id:'shelf', name:'Little bookshelf', cost:120, desc:'Holds every book you finish.', color:'--wood'},
@@ -485,18 +547,27 @@ function eyes(y,dx){
   <g class="eyes-happy" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M${-dx-4} ${y+2} q4 -6 8 0"/><path d="M${dx-4} ${y+2} q4 -6 8 0"/></g>`;
 }
 const COMP = {
-  panda:{name:'Maple', kind:'Red panda', paw:'--panda-dark',
+  panda:{name:'Maple', kind:'Red panda', paw:'--panda-dark', cost:0,
+    desc:'Your main companion. Tail wrap while you focus, bamboo on breaks.',
+    greet:'Hi again! Ready to focus?',
+    lines:{
+      idle:['Hi, I\'m Maple. Pick one small thing and I\'ll sit with you.','My tail is extra fluffy today. Ready when you are.','Red pandas are experts at sitting still. Let me help.','One tiny step. I\'ll keep the cushion warm.'],
+      focus:['Tail wrapped, book open. We\'ve got this.','Just this step. I\'m right here.','Quiet paws, busy brains.'],
+      rest:['Bamboo break! Stretch and sip some water.','Munch munch... you rest too.'],
+      happy:['You did it! Happy tail wiggles!','Look at us go!','That was a good one. Bamboo for everyone.'],
+      drift:['Wandered off? I do that all the time. Back to: {s}','Welcome back! I kept your spot warm.','No harm done. Next tiny thing: {s}']
+    },
     find:['Maple found a crunchy bamboo leaf.','Maple found a ripe berry.','Maple found a smooth acorn.'],
-    good:'Rare in focus apps, so the App Store screenshots and the app icon stand out. Warm colors, and the striped tail is great to animate.',
-    watch:'Some people don\'t know red pandas well, and the face markings take care to draw clearly at small sizes.',
+    good:'', watch:'',
     svg:()=>`<g class="cat-body">
-      <g class="tail"><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda)" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda-dark)" stroke-width="16" stroke-dasharray="7 9" stroke-dashoffset="-6" fill="none"/></g>
+      <g class="tail tail-out"><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda)" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M24 -8 C62 -4 66 -44 46 -58" style="stroke:var(--panda-dark)" stroke-width="16" stroke-dasharray="7 9" stroke-dashoffset="-6" fill="none"/></g>
       <ellipse cx="0" cy="-24" rx="31" ry="27" style="fill:var(--panda)"/>
       <ellipse cx="0" cy="-14" rx="18" ry="16" style="fill:var(--panda-dark)"/>
       <ellipse cx="-12" cy="2" rx="9" ry="5" style="fill:var(--panda-dark)"/><ellipse cx="12" cy="2" rx="9" ry="5" style="fill:var(--panda-dark)"/>
+      <g class="tail-wrap"><path d="M28 -14 C46 4 16 13 -12 9 C-27 7 -33 -2 -28 -10" style="stroke:var(--panda)" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M28 -14 C46 4 16 13 -12 9 C-27 7 -33 -2 -28 -10" style="stroke:var(--panda-dark)" stroke-width="13" stroke-dasharray="6 8" fill="none"/></g>
       <g class="head">
-        <path d="M-27 -66 Q-30 -95 -7 -84 Z" style="fill:var(--panda)"/><path d="M27 -66 Q30 -95 7 -84 Z" style="fill:var(--panda)"/>
-        <path d="M-23 -71 Q-25 -88 -11 -83 Z" style="fill:var(--panda-white)"/><path d="M23 -71 Q25 -88 11 -83 Z" style="fill:var(--panda-white)"/>
+        <g class="ear-twitch"><path d="M-27 -66 Q-30 -95 -7 -84 Z" style="fill:var(--panda)"/><path d="M-23 -71 Q-25 -88 -11 -83 Z" style="fill:var(--panda-white)"/></g>
+        <path d="M27 -66 Q30 -95 7 -84 Z" style="fill:var(--panda)"/><path d="M23 -71 Q25 -88 11 -83 Z" style="fill:var(--panda-white)"/>
         <ellipse cx="0" cy="-61" rx="28" ry="24" style="fill:var(--panda)"/>
         <ellipse cx="-16" cy="-51" rx="9.5" ry="7.5" style="fill:var(--panda-white)"/><ellipse cx="16" cy="-51" rx="9.5" ry="7.5" style="fill:var(--panda-white)"/>
         <ellipse cx="0" cy="-49" rx="9" ry="7" style="fill:var(--panda-white)"/>
@@ -505,8 +576,16 @@ const COMP = {
         ${eyes(-63)}
         <ellipse cx="0" cy="-53" rx="4" ry="3" style="fill:var(--ink)"/>
         <path d="M0 -50 q-3 4 -6 2 M0 -50 q3 4 6 2" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      </g></g>`},
-  hedgehog:{name:'Pip', kind:'Hedgehog', paw:'--hog-dark',
+      </g>
+      <g class="bamboo">
+        <path d="M8 2 L-20 -50" style="stroke:var(--leaf)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-1 -12 l6 -3 M-8 -26 l6 -3 M-15 -40 l6 -3" style="stroke:var(--panda-dark); opacity:.35" stroke-width="2"/>
+        <ellipse cx="-27" cy="-50" rx="9" ry="3.5" transform="rotate(-30 -27 -50)" style="fill:var(--leaf)"/>
+        <ellipse cx="-22" cy="-59" rx="8" ry="3" transform="rotate(-70 -22 -59)" style="fill:var(--leaf)"/>
+        <ellipse cx="3" cy="-6" rx="8" ry="5" style="fill:var(--panda-dark)"/>
+      </g>
+    </g>`},
+  hedgehog:{name:'Pip', kind:'Hedgehog', paw:'--hog-dark', cost:200, desc:'Shy and gentle. A calm friend for quiet days.', greet:'Hi, I\'m Pip! Thanks for having me in the nook.',
     find:['Pip found a ripe blackberry.','Pip found a soft leaf for the bed.','Pip found a tiny mushroom.'],
     good:'Small, shy and gentle, which fits a calm, no-guilt app for ADHD. Curling into a ball for breaks could be a signature move.',
     watch:'The round spiky shape is harder to read as a tiny app icon, and it is less cuddly than fluffy animals.',
@@ -524,7 +603,7 @@ const COMP = {
         <ellipse cx="0" cy="-47" rx="3.8" ry="3.2" style="fill:var(--ink)"/>
         <path d="M0 -44 q-3 3 -5 1 M0 -44 q3 3 5 1" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
       </g></g>`},
-  cat:{name:'Miso', kind:'Cat', paw:'--cat-belly',
+  cat:{name:'Miso', kind:'Cat', paw:'--cat-belly', cost:300, desc:'A classic cuddly cat who loves the cushion.', greet:'Hi, I\'m Miso! Maple said I could stay.',
     find:['Miso found a shiny button under the cushion.','Miso found a lost feather.','Miso found a tiny paper star.'],
     good:'The most popular pet. Everyone gets it right away, and people already search for cat apps.',
     watch:'The category is full of cats, so Miso would be compared to Cat On Chair right away and is harder to stand out.',
@@ -546,7 +625,7 @@ const COMP = {
         <path d="M-14 -55 H-32 M-14 -52 L-30 -47 M14 -55 H32 M14 -52 L30 -47" style="stroke:var(--ink); opacity:.35" stroke-width="1.2"/>
       </g></g>`}
 };
-const DEFAULTS = {companion:'panda', treats:85, owned:{window:1, rug:1}, hidden:{}, sessions:[], task:'Finish history essay intro', tag:'Study', dur:25, demo:true, steps:null, streak:4, passes:1};
+const DEFAULTS = {companion:'panda', unlocked:{panda:1}, introSeen:false, treats:85, owned:{window:1, rug:1}, hidden:{}, sessions:[], task:'Finish history essay intro', tag:'Study', dur:25, demo:true, steps:null, streak:4, passes:1};
 
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -565,7 +644,8 @@ if(!S.steps) S.steps = makeSteps(S.task, S.tag);
 let run = null, bubbleTimer = null, mode = 'idle';
 const scene = $('scene');
 
-function setMode(m){ mode = m; scene.setAttribute('class', 'mode-' + m); }
+function setMode(m){ mode = m; scene.setAttribute('class', 'mode-' + m + ' comp-' + S.companion); }
+function line(k){ const c = COMP[S.companion]; return pick((c.lines && c.lines[k]) || LINES[k]); }
 function say(text){
   const b = $('bubble'); b.classList.add('fade');
   clearTimeout(bubbleTimer);
@@ -678,8 +758,8 @@ function startRun(kind){
   $('timeLabel').textContent = kind==='break' ? 'Break' : 'Focusing';
   $('pauseBtn').textContent = 'Pause';
   $('ringArc').style.stroke = kind==='break' ? 'var(--leaf)' : 'var(--accent)';
-  if(kind==='break'){ setMode('rest'); say(pick(LINES.rest)); }
-  else { setMode('focus'); say(pick(LINES.focus)); }
+  if(kind==='break'){ setMode('rest'); say(line('rest')); }
+  else { setMode('focus'); say(line('focus')); }
   renderNowStep(); tick();
 }
 function renderNowStep(){
@@ -712,8 +792,8 @@ function finish(){
   const earned = r.mins + find;
   S.treats += earned;
   S.sessions.push({min:r.mins, tag:S.tag, ts:Date.now()});
-  save(); renderTop(); bump('treatPill');
-  setMode('happy'); say(pick(LINES.happy));
+  save(); renderTop(); renderLists(); bump('treatPill');
+  setMode('happy'); say(line('happy'));
   setTimeout(() => { if(mode==='happy') setMode('idle'); }, 2400);
   $('sheetEyebrow').textContent = 'Round complete · ' + S.tag;
   $('sheetTitle').textContent = 'You and ' + COMP[S.companion].name + ' focused for ' + r.mins + ' minutes!';
@@ -731,7 +811,7 @@ $('pauseBtn').addEventListener('click', () => {
 $('driftBtn').addEventListener('click', () => {
   if(!run) return; run.drifts++;
   const s = currentStep();
-  say(pick(LINES.drift).replace('{s}', s ? s.t.toLowerCase() : 'the next thing'));
+  say(line('drift').replace('{s}', s ? s.t.toLowerCase() : 'the next thing'));
 });
 $('endBtn').addEventListener('click', () => { stopRun(); setMode('idle'); say('That\'s fine. Every minute counted.'); });
 $('stepDoneBtn').addEventListener('click', () => {
@@ -751,10 +831,10 @@ $('items').addEventListener('click', e => {
     const it = ITEMS.find(i => i.id === buy.dataset.buy);
     if(S.treats < it.cost) return;
     S.treats -= it.cost; S.owned[it.id] = 1; delete S.hidden[it.id];
-    save(); renderTop(); renderRoom(); renderItems(); bump('treatPill');
+    save(); renderTop(); renderRoom(); renderItems(); renderLists(); bump('treatPill');
     const g = $('i-'+it.id); g.classList.remove('pop'); void g.getBBox(); g.classList.add('pop');
     if(!run){ setMode('happy'); setTimeout(() => { if(mode==='happy') setMode('idle'); }, 1800); }
-    say(pick(LINES.buy).replace('{n}', it.name.toLowerCase()));
+    say(line('buy').replace('{n}', it.name.toLowerCase()));
   } else if(tog){
     const id = tog.dataset.toggle;
     if(S.hidden[id]) delete S.hidden[id]; else S.hidden[id] = 1;
@@ -765,29 +845,62 @@ $('items').addEventListener('click', e => {
 $('resetBtn').addEventListener('click', () => {
   if(run) stopRun();
   S = clone(DEFAULTS); S.steps = makeSteps(S.task, S.tag); save();
-  $('sheet').hidden = true; setMode('idle'); say(LINES.idle[0]);
+  $('sheet').hidden = true; setMode('idle'); say(line('idle'));
   renderAll(); showView('focus');
 });
 
+const ICON = () => `<svg viewBox="0 0 100 100" aria-hidden="true" class="mode-idle"><rect width="100" height="100" style="fill:var(--accent)"/><circle cx="50" cy="46" r="38" style="fill:var(--surface); opacity:.14"/><g transform="translate(50 130) scale(1.32)">${COMP.panda.svg()}</g></svg>`;
+const mini = k => `<span class="sw mini"><svg viewBox="-66 -122 132 132" aria-hidden="true" class="mode-idle">${COMP[k].svg()}</svg></span>`;
 function renderCompanion(){
   const c = COMP[S.companion];
   $('companion').innerHTML = c.svg();
   $('catInner').style.setProperty('--paw', 'var(' + c.paw + ')');
   document.querySelectorAll('.cname').forEach(el => el.textContent = c.name);
   scene.setAttribute('aria-label', c.name + ' the ' + c.kind.toLowerCase() + ' sitting on a cushion in a cozy room');
-  const cards = ORDER.map(k => `<button type="button" class="comp" data-comp="${k}" aria-pressed="${k===S.companion}"><svg viewBox="-66 -122 132 132" aria-hidden="true">${COMP[k].svg()}</svg>${COMP[k].name}<small>${COMP[k].kind}</small></button>`).join('');
-  $('compareAside').innerHTML = cards; $('compareRoom').innerHTML = cards;
-  $('verdict').innerHTML = `<b>${c.name} the ${c.kind.toLowerCase()}</b><div class="pc"><b>Good</b><span>${c.good}</span><b>Watch</b><span>${c.watch}</span></div>`;
+  setMode(mode);
+  renderLists();
+}
+function renderLists(){
+  $('companions').innerHTML = ORDER.map(k => {
+    const o = COMP[k], have = !!S.unlocked[k], sel = k === S.companion;
+    const btn = have ? (sel ? '<span class="tagpill">With you</span>' : `<button type="button" data-choose="${k}">Choose</button>`)
+      : `<button type="button" class="buy" data-unlock="${k}" ${S.treats < o.cost ? 'disabled' : ''}>Unlock · ${o.cost}</button>`;
+    return `<div class="item">${mini(k)}<div><b>${o.name} the ${o.kind.toLowerCase()}</b><span>${sel && !have ? 'Previewing. ' : ''}${o.desc}</span></div>${btn}</div>`;
+  }).join('');
+  $('friends').innerHTML = ORDER.map(k => {
+    const o = COMP[k], sel = k === S.companion;
+    const sub = k === 'panda' ? 'Main companion' : o.kind + ' · unlocks for ' + o.cost + ' treats';
+    return `<div class="friend">${mini(k)}<div><b>${o.name}</b><span>${sub}</span></div><button type="button" data-preview="${k}" aria-pressed="${sel}">${sel ? 'Showing' : 'Show'}</button></div>`;
+  }).join('');
+}
+function switchTo(k, text){
+  S.companion = k; save(); renderCompanion();
+  if(!run){ setMode('happy'); setTimeout(() => { if(mode==='happy') setMode('idle'); }, 1600); }
+  say(text || COMP[k].greet);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-comp]'); if(!b || b.dataset.comp === S.companion) return;
-  S.companion = b.dataset.comp; save(); renderCompanion();
-  const c = COMP[S.companion];
-  if(!run){ setMode('happy'); setTimeout(() => { if(mode==='happy') setMode('idle'); }, 1600); }
-  say('Hi, I\'m ' + c.name + '! Want to focus together?');
+  const ch = e.target.closest('[data-choose]'), un = e.target.closest('[data-unlock]'), pv = e.target.closest('[data-preview]');
+  if(ch) switchTo(ch.dataset.choose);
+  else if(pv){ if(pv.dataset.preview !== S.companion) switchTo(pv.dataset.preview); }
+  else if(un){
+    const k = un.dataset.unlock, o = COMP[k];
+    if(S.treats < o.cost) return;
+    S.treats -= o.cost; S.unlocked[k] = 1; renderTop(); bump('treatPill');
+    switchTo(k, 'Yay! ' + o.name + ' moved into the nook.');
+  }
 });
-function renderAll(){ renderTop(); renderCompanion(); renderRoom(); renderSetup(); }
+function showIntro(){
+  $('introArt').innerHTML = COMP.panda.svg();
+  $('intro').hidden = false; $('introGo').focus();
+}
+$('introGo').addEventListener('click', () => {
+  $('intro').hidden = true; S.introSeen = true; save();
+  if(S.companion !== 'panda') S.companion = 'panda';
+  renderCompanion(); say(line('idle')); $('startBtn').focus();
+});
+$('replayIntro').addEventListener('click', showIntro);
+function renderAll(){ renderTop(); renderCompanion(); renderRoom(); renderSetup(); document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICON()); if(!S.introSeen) showIntro(); }
 renderAll();
-setInterval(() => { if(!run && mode==='idle' && $('sheet').hidden) say(pick(LINES.idle)); }, 14000);
+setInterval(() => { if(!run && mode==='idle' && $('sheet').hidden && $('intro').hidden) say(line('idle')); }, 14000);
 })();
 </script>

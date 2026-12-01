@@ -1,6 +1,6 @@
-# Nook
+# Maple's Nook
 
-A cozy focus-timer app prototype. A companion keeps you company while you work. Finished rounds earn treats, and you spend them decorating its room. The prototype lets you compare three companions: Maple the red panda, Pip the hedgehog and Miso the cat.
+A cozy focus-timer app prototype starring **Maple the red panda**. Maple sits with you while you work. Finished rounds earn treats, and you spend them decorating the nook and unlocking friends.
 
 ## Try it
 
@@ -8,8 +8,10 @@ Open `index.html` in a browser. Tick **Demo speed** so each minute lasts one sec
 
 ## What's in the prototype
 
-- **Focus:** pick a task and a tag, break the task into tiny steps, then run a 5/15/25/45-minute round with pause, "I drifted off" and end.
-- **Room:** buy decorations with treats and show or store them in the room.
+- **Intro:** Maple greets you on first open.
+- **Focus:** pick a task and a tag, break the task into tiny steps, then run a 5/15/25/45-minute round with pause, "I drifted off" and end. Maple wraps its tail and reads along.
+- **Breaks:** Maple snacks on bamboo while you rest.
+- **Room:** buy decorations (bamboo pot, lamp, string lights and more) and unlock friends: Pip the hedgehog (200 treats) and Miso the cat (300 treats).
 - **Journey:** today's minutes and rounds, a weekly chart (earlier days are sample data), focus by tag, and a gentle streak with a weekly "cozy pass".
 
 Progress is saved in the browser's localStorage.
