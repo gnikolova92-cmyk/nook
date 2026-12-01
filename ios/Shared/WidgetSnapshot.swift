@@ -3,7 +3,7 @@ import Foundation
 enum AppGroup {
     /// Shared storage between the app and its widgets. Change this together with
     /// the bundle identifiers and both .entitlements files when you set your own team.
-    static let id = "group.com.example.maplesnook"
+    static let id = "group.com.gabby.maplesnook"
 }
 
 /// The numbers the widgets show. The app saves it whenever they change.

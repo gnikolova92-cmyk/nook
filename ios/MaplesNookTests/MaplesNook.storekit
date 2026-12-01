@@ -15,7 +15,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.example.maplesnook.pip",
+      "productID" : "com.gabby.maplesnook.pip",
       "referenceName" : "Pip the hedgehog",
       "type" : "NonConsumable"
     },
@@ -30,7 +30,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.example.maplesnook.miso",
+      "productID" : "com.gabby.maplesnook.miso",
       "referenceName" : "Miso the cat",
       "type" : "NonConsumable"
     }

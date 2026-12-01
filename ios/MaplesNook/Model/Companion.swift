@@ -35,8 +35,8 @@ enum Companion: String, CaseIterable, Codable, Identifiable {
     var productID: String? {
         switch self {
         case .maple: return nil
-        case .pip: return "com.example.maplesnook.pip"
-        case .miso: return "com.example.maplesnook.miso"
+        case .pip: return "com.gabby.maplesnook.pip"
+        case .miso: return "com.gabby.maplesnook.miso"
         }
     }
 

@@ -17,12 +17,16 @@ In debug builds, the Focus tab has a **Demo speed** switch so each minute lasts 
 
 ### Run it on your own iPhone
 
-1. Select the **MaplesNook** target, then open **Signing & Capabilities**.
-2. Choose your Apple ID under **Team** (a free account works for testing).
-3. Change **Bundle Identifier** from `com.example.maplesnook` to something unique, for example `com.yourname.maplesnook`.
-4. Select the **MaplesNookWidgets** target and do the same: same Team, and a bundle identifier that starts with the app's, for example `com.yourname.maplesnook.widgets`.
-5. Change the App Group `group.com.example.maplesnook` to your own, for example `group.com.yourname.maplesnook`, in three places: `MaplesNook.entitlements`, `MaplesNookWidgets.entitlements` and `AppGroup.id` in `Shared/WidgetSnapshot.swift`.
-6. Plug in your iPhone, select it at the top of the window and press **Run**.
+The project uses the bundle ID `com.gabby.maplesnook` (widgets: `com.gabby.maplesnook.widgets`) and the App Group `group.com.gabby.maplesnook`.
+
+1. Select the **MaplesNook** target, then open **Signing & Capabilities** and choose your team under **Team**. Do the same for **MaplesNookWidgets**.
+2. Plug in your iPhone, select it at the top of the window and press **Run**.
+
+### TestFlight
+
+1. In [App Store Connect](https://appstoreconnect.apple.com), create the app with the bundle ID `com.gabby.maplesnook`.
+2. In Xcode, choose **Product → Archive**, then **Distribute App → App Store Connect → Upload**.
+3. When the build finishes processing in App Store Connect, add yourself as a tester under **TestFlight** and install it with the TestFlight app on your iPhone.
 
 ### If the project doesn't open
 
@@ -43,7 +47,7 @@ Known quirk: on some brand-new simulators, Apple's test App Store doesn't return
 
 To sell them for real:
 
-1. In App Store Connect, create the app, then add two **Non-Consumable** in-app purchases with the product IDs from `Companion.productID` in `MaplesNook/Model/Companion.swift`. Change `com.example.maplesnook` to your own bundle ID in both places, and in `MaplesNook.storekit`.
+1. In App Store Connect, create the app, then add two **Non-Consumable** in-app purchases with the product IDs `com.gabby.maplesnook.pip` and `com.gabby.maplesnook.miso` (from `Companion.productID` in `MaplesNook/Model/Companion.swift`).
 2. Set their prices and add a display name, description and review screenshot for each.
 3. Submit them for review together with the app version that sells them.
 
