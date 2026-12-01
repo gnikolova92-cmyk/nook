@@ -153,7 +153,19 @@ final class FocusRoundUITests: XCTestCase {
         let roomTab = app.tabBars.buttons["Room"].exists ? app.tabBars.buttons["Room"] : app.buttons["Room"].firstMatch
         roomTab.tap()
         let buyPip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Pip")).firstMatch
-        XCTAssertTrue(buyPip.waitForExistence(timeout: 30), "Pip's price did not load")
+        let pipOwned = app.buttons["Choose Pip"]
+        let start = Date()
+        while !buyPip.exists && !pipOwned.exists && Date().timeIntervalSince(start) < 30 {
+            usleep(500_000)
+        }
+        // A purchase from an earlier run lives in Xcode's test App Store, which tests can't clear.
+        if pipOwned.exists {
+            throw XCTSkip("""
+                Pip is already owned from an earlier run. Delete the purchase in Xcode: \
+                Debug → StoreKit → Manage Transactions, then run again.
+                """)
+        }
+        XCTAssertTrue(buyPip.exists, "Pip's price did not load")
         snap(app, "11-shop")
         buyPip.tap()
 

@@ -32,10 +32,25 @@ final class StoreTests: XCTestCase {
         XCTAssertNil(store.product(for: .maple), "Maple is free and has no product")
     }
 
-    func testMapleIsFreeAndFriendsStartLocked() async {
+    func testMapleIsFree() async {
         let store = Store()
         await store.start()
         XCTAssertTrue(store.owns(.maple))
+    }
+
+    func testFriendsStartLocked() async throws {
+        let store = Store()
+        await store.start()
+        // Purchases made by the UI test or by hand live in Xcode's test App Store,
+        // which tests can't clear, so leftovers skip this test instead of failing it.
+        let leftovers = [Companion.pip, .miso].filter { store.owns($0) }
+        if !leftovers.isEmpty {
+            let names = leftovers.map(\.name).joined(separator: " and ")
+            throw XCTSkip("""
+                \(names) \(leftovers.count == 1 ? "is" : "are") already owned from an earlier run. Delete the purchase in Xcode: \
+                Debug → StoreKit → Manage Transactions, then run again.
+                """)
+        }
         XCTAssertFalse(store.owns(.pip))
         XCTAssertFalse(store.owns(.miso))
     }

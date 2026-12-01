@@ -37,6 +37,8 @@ xcodegen generate
 
 Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookTests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run. The UI tests keep an identical copy in `MaplesNookUITests/MaplesNook.storekit`; change both together.
 
+Test purchases can't be undone by the tests themselves: they live in Xcode's test App Store, and only Xcode can delete them. So `testBuyingPipUnlocksIt` passes once, and later runs **skip** it (and `testFriendsStartLocked`) with a message until you delete the purchase in Xcode: run the app (Cmd + R), then **Debug → StoreKit → Manage Transactions…**, select the purchase and delete it.
+
 Known quirk: on some brand-new simulators, Apple's test App Store doesn't return the products to tests, so `testPricesLoadForPipAndMiso` and `testBuyingPipUnlocksIt` fail with "Prices did not load". This is a test-environment issue, not an app bug; the purchase tests pass on the iPhone 17 Pro simulator used during development. If it happens, run the app once from Xcode with **Run** (which uses the scheme's StoreKit file) and buy a friend by hand, or use that simulator.
 
 To sell them for real:
