@@ -4,6 +4,7 @@ import UIKit
 @main
 struct MaplesNookApp: App {
     @State private var model = AppModel()
+    @State private var store = Store()
 
     var body: some Scene {
         WindowGroup {
@@ -11,10 +12,10 @@ struct MaplesNookApp: App {
             if ProcessInfo.processInfo.arguments.contains("-widgetGallery") {
                 WidgetGalleryView()
             } else {
-                RootView().environment(model)
+                RootView().environment(model).environment(store)
             }
             #else
-            RootView().environment(model)
+            RootView().environment(model).environment(store)
             #endif
         }
     }
@@ -22,6 +23,7 @@ struct MaplesNookApp: App {
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @State private var keyboardVisible = false
 
@@ -38,7 +40,7 @@ struct RootView: View {
             if !keyboardVisible {
                 ZStack(alignment: .topTrailing) {
                     RoomScene()
-                    SpeechBubble(text: model.speech)
+                    SpeechBubble(text: model.speech, speaker: model.companion.name)
                         .padding(10)
                 }
                 .animation(.easeInOut(duration: 0.25), value: model.speech)
@@ -86,11 +88,23 @@ struct RootView: View {
             }
         }
         .task {
-            // Maple says something now and then while idle.
+            await store.start()
+        }
+        // If a friend's purchase is refunded, Maple takes the cushion back.
+        .onChange(of: store.purchasedIDs) { keepChosenFriendOwned() }
+        .onChange(of: store.isReady) { keepChosenFriendOwned() }
+        .task {
+            // The companion says something now and then while idle.
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(14))
                 model.chatter()
             }
+        }
+    }
+
+    private func keepChosenFriendOwned() {
+        if store.isReady && !store.owns(model.companion) {
+            model.state.chosenCompanion = nil
         }
     }
 }
@@ -98,4 +112,5 @@ struct RootView: View {
 #Preview {
     RootView()
         .environment(AppModel())
+        .environment(Store())
 }

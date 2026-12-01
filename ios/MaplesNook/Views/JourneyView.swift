@@ -65,7 +65,7 @@ struct JourneyView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow("Gentle streak")
-                    Text("Missed a day? Maple keeps your streak with a cozy pass.")
+                    Text("Missed a day? \(model.companion.name) keeps your streak with a cozy pass.")
                         .font(.hand(17))
                         .foregroundStyle(Theme.ink)
                     Text(streak.passUsed ? "Cozy pass used on this streak." : "Your cozy pass is ready.")

@@ -7,15 +7,10 @@ struct RoomView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Eyebrow("Companions")
-                CompanionRow(name: "Maple the red panda",
-                             blurb: "Your main companion. Tail wrap while you focus, bamboo on breaks.",
-                             status: "With you", unlocked: true)
-                CompanionRow(name: "Pip the hedgehog",
-                             blurb: "Shy and gentle. Moves in with a future update.",
-                             status: "200 treats", unlocked: false)
-                CompanionRow(name: "Miso the cat",
-                             blurb: "A classic cuddly cat. Moves in with a future update.",
-                             status: "300 treats", unlocked: false)
+                ForEach(Companion.allCases) { companion in
+                    CompanionRow(companion: companion)
+                }
+                RestoreRow()
 
                 HStack {
                     Eyebrow("Decorate the nook")
@@ -37,37 +32,114 @@ struct RoomView: View {
 }
 
 private struct CompanionRow: View {
-    let name: String
-    let blurb: String
-    let status: String
-    let unlocked: Bool
+    @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
+    let companion: Companion
 
     var body: some View {
+        let owned = store.owns(companion)
+        let chosen = model.companion == companion
+
         HStack(spacing: 12) {
-            Group {
-                if unlocked {
-                    MapleView(mode: .idle)
-                } else {
-                    Image(systemName: "lock.fill").foregroundStyle(Theme.muted)
+            ZStack(alignment: .bottomTrailing) {
+                CompanionPortrait(companion: companion)
+                    .opacity(owned ? 1 : 0.55)
+                if !owned {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Theme.muted)
+                        .padding(3)
+                        .background(Theme.surface, in: Circle())
                 }
             }
             .frame(width: 44, height: 44)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.ink)
-                Text(blurb).font(.caption).foregroundStyle(Theme.muted)
+                Text("\(companion.name) the \(companion.kind)")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                Text(companion.blurb).font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 0)
-            Text(status)
-                .font(.system(size: 12, weight: .heavy))
-                .foregroundStyle(unlocked ? Theme.accent : Theme.muted)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(unlocked ? Theme.accentSoft : Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            action(owned: owned, chosen: chosen)
+                .font(.system(size: 13, weight: .bold).monospacedDigit())
         }
         .padding(10)
         .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func action(owned: Bool, chosen: Bool) -> some View {
+        if chosen {
+            Text("With you")
+                .foregroundStyle(Theme.accent)
+                .frame(minWidth: 70)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 7)
+                .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .accessibilityLabel("\(companion.name) is with you")
+        } else if owned {
+            Button("Choose") { model.choose(companion) }
+                .foregroundStyle(Theme.ink)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+                .buttonStyle(RowButtonStyle())
+                .accessibilityLabel("Choose \(companion.name)")
+        } else if let product = store.product(for: companion) {
+            Button("Buy · \(product.displayPrice)") { buy() }
+                .foregroundStyle(Theme.accent)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.accent, lineWidth: 1.5))
+                .buttonStyle(RowButtonStyle())
+                .disabled(store.isBusy)
+                .accessibilityLabel("Buy \(companion.name) for \(product.displayPrice)")
+        } else {
+            Text(store.isReady ? "Unavailable" : "Loading…")
+                .foregroundStyle(Theme.muted)
+                .frame(minWidth: 70)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 7)
+        }
+    }
+
+    private func buy() {
+        Task {
+            switch await store.buy(companion) {
+            case .purchased:
+                model.choose(companion)
+            case .pending:
+                model.say("Waiting for approval. \(companion.name) will move in as soon as it's approved.")
+            case .cancelled:
+                break
+            case .failed:
+                model.say("That purchase didn't go through. Please try again in a moment.")
+            }
+        }
+    }
+}
+
+private struct RestoreRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        HStack {
+            Text("Bought friends on another iPhone?")
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+            Spacer()
+            Button("Restore purchases") {
+                Task {
+                    await store.restore()
+                    model.say("All set. Any friends you bought are back in the nook.")
+                }
+            }
+            .font(.system(size: 13, weight: .bold))
+            .foregroundStyle(Theme.accent)
+            .disabled(store.isBusy)
+        }
+        .padding(.horizontal, 4)
     }
 }
 

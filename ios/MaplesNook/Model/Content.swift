@@ -95,38 +95,3 @@ enum Decoration: String, CaseIterable, Codable, Identifiable {
         }
     }
 }
-
-/// Everything Maple says. Kept in one place so the voice stays consistent.
-enum Lines {
-    static let idle = [
-        "Hi, I'm Maple. Pick one small thing and I'll sit with you.",
-        "My tail is extra fluffy today. Ready when you are.",
-        "Red pandas are experts at sitting still. Let me help.",
-        "One tiny step. I'll keep the cushion warm."
-    ]
-    static let focus = [
-        "Tail wrapped, book open. We've got this.",
-        "Just this step. I'm right here.",
-        "Quiet paws, busy brains."
-    ]
-    static let rest = [
-        "Bamboo break! Stretch and sip some water.",
-        "Munch munch... you rest too."
-    ]
-    static let happy = [
-        "You did it! Happy tail wiggles!",
-        "Look at us go!",
-        "That was a good one. Bamboo for everyone."
-    ]
-    /// `{s}` is replaced with the current step.
-    static let drift = [
-        "Wandered off? I do that all the time. Back to: {s}",
-        "Welcome back! I kept your spot warm.",
-        "No harm done. Next tiny thing: {s}"
-    ]
-    static let finds = [
-        "Maple found a crunchy bamboo leaf.",
-        "Maple found a ripe berry.",
-        "Maple found a smooth acorn."
-    ]
-}

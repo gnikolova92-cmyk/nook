@@ -10,6 +10,7 @@ struct RoomScene: View {
         // Read model values here so SwiftUI tracks them, not inside the Canvas closure.
         let shown = model.shownDecorations
         let mode = model.mode
+        let companion = model.companion
         let dark = scheme == .dark
         let still = reduceMotion
 
@@ -19,13 +20,13 @@ struct RoomScene: View {
                 let scale = size.width / RoomDrawer.size.width
                 ctx.scaleBy(x: scale, y: scale)
                 let t = still ? 0 : timeline.date.timeIntervalSinceReferenceDate
-                RoomDrawer.draw(in: ctx, shown: shown, mode: mode, time: t, dark: dark)
+                RoomDrawer.draw(in: ctx, shown: shown, companion: companion, mode: mode, time: t, dark: dark)
             }
         }
         .aspectRatio(RoomDrawer.size.width / RoomDrawer.size.height, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement()
-        .accessibilityLabel("Maple the red panda sitting on a cushion in a cozy room")
+        .accessibilityLabel("\(companion.name) the \(companion.kind) sitting on a cushion in a cozy room")
     }
 }
 
@@ -48,6 +49,24 @@ struct MapleView: View {
                 let t = still ? 0 : timeline.date.timeIntervalSinceReferenceDate
                 MapleDrawer.draw(in: ctx, mode: mode, time: t, dark: dark)
             }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// A companion on its own, for lists. Still, so long lists stay light.
+struct CompanionPortrait: View {
+    let companion: Companion
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let dark = scheme == .dark
+        Canvas { context, size in
+            let s = min(size.width / 144, size.height / 136)
+            var ctx = context
+            ctx.translateBy(x: size.width / 2, y: size.height / 2 + 58 * s)
+            ctx.scaleBy(x: s, y: s)
+            CompanionDrawer.draw(companion, in: ctx, mode: .idle, time: 0, dark: dark)
         }
         .accessibilityHidden(true)
     }

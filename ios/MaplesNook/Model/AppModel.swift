@@ -27,6 +27,8 @@ struct SavedState: Codable, Equatable {
     var introSeen = false
     /// Debug builds only: one minute lasts one second.
     var demoSpeed = false
+    /// The friend in the nook; nil means Maple. Optional so older saves still load.
+    var chosenCompanion: Companion?
 }
 
 enum RunKind: Equatable {
@@ -57,6 +59,7 @@ struct Reward: Identifiable {
     let found: String
     let drifts: Int
     let tag: FocusTag
+    let companion: Companion
 
     var treats: Int { minutes + bonus }
 }
@@ -80,7 +83,7 @@ final class AppModel {
     var state: SavedState
     var run: ActiveRun?
     var mode: CompanionMode = .idle
-    var speech: String = Lines.idle[0]
+    var speech: String = Companion.maple.lines.idle[0]
     var reward: Reward?
     var tab: AppTab = .focus
     /// Updated a few times a second while a round runs, so the timer redraws.
@@ -140,14 +143,25 @@ final class AppModel {
 
     func chatter() {
         guard run == nil, reward == nil, mode == .idle, state.introSeen else { return }
-        say(Lines.idle.randomElement()!)
+        say(companion.lines.idle.randomElement()!)
     }
 
     func finishIntro() {
         state.introSeen = true
         tab = .focus
         if !Self.isUITesting { Notifier.requestPermission() }
-        say(Lines.idle[0])
+        say(companion.lines.idle[0])
+    }
+
+    // MARK: - Companions
+
+    var companion: Companion { state.chosenCompanion ?? .maple }
+
+    /// Moves a friend into the nook. The caller checks that it's unlocked.
+    func choose(_ c: Companion) {
+        state.chosenCompanion = c == .maple ? nil : c
+        if run == nil { flashHappy() }
+        say(c.lines.greet)
     }
 
     // MARK: - Tasks and steps
@@ -189,14 +203,14 @@ final class AppModel {
         }
         begin(.focus, minutes: state.minutes)
         mode = .focus
-        say(Lines.focus.randomElement()!)
+        say(companion.lines.focus.randomElement()!)
     }
 
     func startBreak() {
         reward = nil
         begin(.rest, minutes: 5)
         mode = .rest
-        say(Lines.rest.randomElement()!)
+        say(companion.lines.rest.randomElement()!)
     }
 
     private func begin(_ kind: RunKind, minutes: Int) {
@@ -210,7 +224,7 @@ final class AppModel {
         let newRun = ActiveRun(kind: kind, minutes: minutes, totalSeconds: total,
                                endDate: now.addingTimeInterval(total), demo: demo)
         run = newRun
-        Notifier.schedule(kind, after: total)
+        Notifier.schedule(kind, after: total, lines: companion.lines)
         FocusLiveActivity.start(task: state.task, state: liveState(newRun))
         startTicker()
     }
@@ -234,7 +248,7 @@ final class AppModel {
             run = r
             mode = r.kind == .focus ? .focus : .rest
             say("Okay, back to it.")
-            Notifier.schedule(r.kind, after: left)
+            Notifier.schedule(r.kind, after: left, lines: companion.lines)
         } else {
             r.pausedRemaining = r.remaining(at: .now)
             run = r
@@ -249,7 +263,7 @@ final class AppModel {
         guard run != nil else { return }
         run?.drifts += 1
         let step = currentStep?.text.lowercased() ?? "the next thing"
-        say(Lines.drift.randomElement()!.replacingOccurrences(of: "{s}", with: step))
+        say(companion.lines.drift.randomElement()!.replacingOccurrences(of: "{s}", with: step))
     }
 
     func endEarly() {
@@ -293,10 +307,10 @@ final class AppModel {
             let bonus = Int.random(in: 3...8)
             state.treats += r.minutes + bonus
             state.sessions.append(FocusSession(minutes: r.minutes, tag: state.tag, date: .now))
-            reward = Reward(minutes: r.minutes, bonus: bonus, found: Lines.finds.randomElement()!,
-                            drifts: r.drifts, tag: state.tag)
+            reward = Reward(minutes: r.minutes, bonus: bonus, found: companion.lines.finds.randomElement()!,
+                            drifts: r.drifts, tag: state.tag, companion: companion)
             flashHappy(for: 2.4)
-            say(Lines.happy.randomElement()!)
+            say(companion.lines.happy.randomElement()!)
         }
     }
 

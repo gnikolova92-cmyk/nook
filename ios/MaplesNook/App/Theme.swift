@@ -52,6 +52,12 @@ enum Tones {
     static let panda = Tone(light: 0xCF5B2C, dark: 0xC9582D)
     static let pandaDark = Tone(light: 0x5B2B1E, dark: 0x3E1E15)
     static let pandaWhite = Tone(light: 0xFFF5E8, dark: 0xF3E3CF)
+    static let cat = Tone(light: 0xF0A35E, dark: 0xE59852)
+    static let catStripe = Tone(light: 0xD27D38, dark: 0xB6682B)
+    static let catBelly = Tone(light: 0xFCE6CC, dark: 0xF2D3B0)
+    static let hog = Tone(light: 0x8C6649, dark: 0x86624A)
+    static let hogDark = Tone(light: 0x664833, dark: 0x5A3F2D)
+    static let hogFace = Tone(light: 0xF3DDBB, dark: 0xE9CFA9)
 }
 
 enum Theme {

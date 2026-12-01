@@ -9,17 +9,17 @@ enum Notifier {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    static func schedule(_ kind: RunKind, after seconds: Double) {
+    static func schedule(_ kind: RunKind, after seconds: Double, lines: CompanionLines) {
         cancel()
         guard seconds > 0 else { return }
         let content = UNMutableNotificationContent()
         switch kind {
         case .focus:
             content.title = "Round complete!"
-            content.body = "Maple is doing happy hops. Come collect your treats."
+            content.body = lines.roundDone
         case .rest:
             content.title = "Break's over"
-            content.body = "Maple is ready when you are."
+            content.body = lines.breakDone
         }
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)

@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Draws Maple's nook in a 360 x 250 space, with Maple on the cushion.
+/// Draws the nook in a 360 x 250 space, with the chosen companion on the cushion.
 enum RoomDrawer {
     static let size = CGSize(width: 360, height: 250)
 
-    static func draw(in ctx: GraphicsContext, shown: Set<Decoration>, mode: CompanionMode, time t: Double, dark: Bool) {
+    static func draw(in ctx: GraphicsContext, shown: Set<Decoration>, companion: Companion = .maple,
+                     mode: CompanionMode, time t: Double, dark: Bool) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
 
         // Wall with a dotted pattern, floor with planks.
@@ -44,9 +45,9 @@ enum RoomDrawer {
         ctx.fill(Draw.ellipse(180, 224, 48, 12), with: .color(col(Tones.accent)))
         ctx.fill(Draw.ellipse(180, 219, 43, 9), with: .color(col(Tones.surface).opacity(0.18)))
 
-        var maple = ctx
-        maple.translateBy(x: 180, y: 222)
-        MapleDrawer.draw(in: maple, mode: mode, time: t, dark: dark)
+        var friend = ctx
+        friend.translateBy(x: 180, y: 222)
+        CompanionDrawer.draw(companion, in: friend, mode: mode, time: t, dark: dark)
     }
 
     private static func drawLights(_ ctx: GraphicsContext, t: Double, dark: Bool) {

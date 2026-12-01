@@ -146,7 +146,7 @@ enum MapleDrawer {
         }
     }
 
-    private static func drawBook(in ctx: GraphicsContext, dark: Bool) {
+    static func drawBook(in ctx: GraphicsContext, dark: Bool, paw: Tone = Tones.pandaDark) {
         let accent = Tones.accent.on(dark: dark)
         let cover = Draw.polygon([(-22, -24), (0, -20), (22, -24), (22, -2), (0, 2), (-22, -2)])
         ctx.fill(cover, with: .color(Tones.surface.on(dark: dark)))
@@ -159,7 +159,7 @@ enum MapleDrawer {
         }
         ctx.stroke(text, with: .color(Tones.line.on(dark: dark)), lineWidth: 1.6)
         for s in [-1.0, 1.0] {
-            ctx.fill(Draw.ellipse(s * 14, 0, 7, 4.5), with: .color(Tones.pandaDark.on(dark: dark)))
+            ctx.fill(Draw.ellipse(s * 14, 0, 7, 4.5), with: .color(paw.on(dark: dark)))
         }
     }
 
@@ -177,7 +177,7 @@ enum MapleDrawer {
         ctx.fill(Draw.ellipse(3, -6, 8, 5), with: .color(Tones.pandaDark.on(dark: dark)))
     }
 
-    private static func drawHearts(in base: GraphicsContext, t: Double, dark: Bool) {
+    static func drawHearts(in base: GraphicsContext, t: Double, dark: Bool) {
         for (i, pos) in [(-38.0, -96.0), (38.0, -104.0)].enumerated() {
             let phase = ((t + Double(i) * 0.5) / 1.6).truncatingRemainder(dividingBy: 1)
             var ctx = base

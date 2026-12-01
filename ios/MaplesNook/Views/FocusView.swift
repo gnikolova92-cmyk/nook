@@ -102,7 +102,7 @@ private struct SetupPanel: View {
                 .tint(Theme.accent)
             #endif
 
-            Button("Start focusing with Maple") { model.startFocus() }
+            Button("Start focusing with \(model.companion.name)") { model.startFocus() }
                 .buttonStyle(PrimaryButtonStyle())
         }
     }
@@ -193,7 +193,7 @@ private struct RunningPanel: View {
             .buttonStyle(SecondaryButtonStyle())
 
             if run.kind == .focus {
-                Text("Drifting off is normal. Tap the button and Maple helps you back in, with no penalty.")
+                Text("Drifting off is normal. Tap the button and \(model.companion.name) helps you back in, with no penalty.")
                     .font(.caption)
                     .foregroundStyle(Theme.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)

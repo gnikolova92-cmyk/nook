@@ -35,7 +35,7 @@ struct CompleteSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Eyebrow("Round complete · \(reward.tag.rawValue)")
-            Text("You and Maple focused for \(reward.minutes) minutes!")
+            Text("You and \(reward.companion.name) focused for \(reward.minutes) minutes!")
                 .font(.display(28))
                 .foregroundStyle(Theme.ink)
             HStack(spacing: 10) {

@@ -72,6 +72,7 @@ struct ChipButton<Label: View>: View {
 
 struct SpeechBubble: View {
     let text: String
+    var speaker = "Maple"
 
     var body: some View {
         Text(text)
@@ -86,7 +87,7 @@ struct SpeechBubble: View {
             .frame(maxWidth: 200, alignment: .trailing)
             .id(text)
             .transition(.opacity.combined(with: .offset(y: -4)))
-            .accessibilityLabel("Maple says: \(text)")
+            .accessibilityLabel("\(speaker) says: \(text)")
     }
 }
 
@@ -98,7 +99,7 @@ struct HeaderBar: View {
             MapleIcon().frame(width: 36, height: 36)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Maple's Nook").font(.display(22)).foregroundStyle(Theme.ink)
-                Eyebrow("Focus with Maple")
+                Eyebrow("Focus with \(model.companion.name)")
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {

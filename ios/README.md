@@ -33,6 +33,18 @@ brew install xcodegen
 xcodegen generate
 ```
 
+### In-app purchases
+
+Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookUITests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run.
+
+To sell them for real:
+
+1. In App Store Connect, create the app, then add two **Non-Consumable** in-app purchases with the product IDs from `Companion.productID` in `MaplesNook/Model/Companion.swift`. Change `com.example.maplesnook` to your own bundle ID in both places, and in `MaplesNook.storekit`.
+2. Set their prices and add a display name, description and review screenshot for each.
+3. Submit them for review together with the app version that sells them.
+
+The Room tab has a **Restore purchases** button, which Apple requires for non-consumable purchases.
+
 ### Widgets on a real iPhone
 
 The widgets get their numbers from the app through an App Group. App Groups need a paid Apple Developer Program membership. With a free Apple ID, the app and Lock Screen timer run, but the Home Screen widgets show zeros.
@@ -70,11 +82,10 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 - Lock Screen timer (Live Activity) and Dynamic Island: countdown, Maple, the current step, and a progress bar; it shows paused rounds and "Round complete!" when time is up
 - Home Screen widgets: small (Maple, minutes today, streak) and medium (adds this week's bars)
 - Lock Screen widgets: round (minutes today), rectangular (minutes and streak) and one-line
+- Pip the hedgehog and Miso the cat as one-time in-app purchases, each with their own look and lines, plus Restore purchases
 - A notification when a round ends while the app is in the background
 - Light and dark mode
 
 ## Not built yet
 
-- Pip and Miso as unlockable companions (shown as "coming soon")
 - AI task steps, Apple Watch, focus with a friend
-- In-app purchases

@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Walks through a full focus round the way a person would.
@@ -110,6 +111,50 @@ final class FocusRoundUITests: XCTestCase {
         XCTAssertTrue(gallery.staticTexts["5"].exists, "Widgets do not show 5 minutes today")
         XCTAssertTrue(gallery.staticTexts["1 round with Maple"].exists, "Widgets do not show 1 round")
         snap(gallery, "9-widgets")
+    }
+
+    /// Buys Pip with a test App Store (no real money), checks Pip moves in, then switches back to Maple.
+    @MainActor
+    func testBuyingPipUnlocksIt() throws {
+        let config = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "MaplesNook", withExtension: "storekit"),
+                                   "MaplesNook.storekit is missing from the test bundle")
+        let session = try SKTestSession(contentsOf: config)
+        session.resetToDefaultState()
+        session.disableDialogs = true
+        session.clearTransactions()
+
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+
+        let roomTab = app.tabBars.buttons["Room"].exists ? app.tabBars.buttons["Room"] : app.buttons["Room"].firstMatch
+        roomTab.tap()
+        let buyPip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Pip")).firstMatch
+        XCTAssertTrue(buyPip.waitForExistence(timeout: 15), "Pip's price did not load")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Miso")).firstMatch.exists,
+                      "Miso's price did not load")
+        snap(app, "10-shop")
+
+        buyPip.tap()
+        let pipWithYou = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Pip is with you")).firstMatch
+        XCTAssertTrue(pipWithYou.waitForExistence(timeout: 15), "Buying Pip did not unlock it")
+        let header = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label ==[c] %@", "Focus with Pip")).firstMatch
+        XCTAssertTrue(header.exists, "Header does not say Focus with Pip")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Miso")).firstMatch.exists,
+                      "Miso should still be for sale")
+        sleep(2)
+        snap(app, "11-pip")
+
+        app.buttons["Choose Maple"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Maple is with you")).firstMatch
+            .waitForExistence(timeout: 5), "Could not switch back to Maple")
+        XCTAssertTrue(app.buttons["Choose Pip"].exists, "Pip should stay unlocked after switching")
     }
 
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.
