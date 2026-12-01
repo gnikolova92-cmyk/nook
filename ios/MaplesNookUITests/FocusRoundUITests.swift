@@ -62,10 +62,34 @@ final class FocusRoundUITests: XCTestCase {
         snap(app, "7-journey")
     }
 
+    /// Starts a round, leaves the app and captures the Lock Screen timer in the Dynamic Island.
+    @MainActor
+    func testLockScreenTimerShowsDuringRound() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+        app.buttons["Break it into tiny steps"].tap()
+        app.buttons["45 minutes"].tap()
+        app.buttons["Start focusing with Maple"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5), "Round did not start")
+
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        snap(XCUIScreen.main, "8-dynamic-island")
+
+        app.activate()
+        XCTAssertTrue(app.buttons["End"].waitForExistence(timeout: 5))
+        app.buttons["End"].tap()
+    }
+
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.
     @MainActor
-    private func snap(_ app: XCUIApplication, _ name: String) {
-        let shot = app.screenshot()
+    private func snap(_ source: XCUIScreenshotProviding, _ name: String) {
+        let shot = source.screenshot()
         let attachment = XCTAttachment(screenshot: shot)
         attachment.name = name
         attachment.lifetime = .keepAlways

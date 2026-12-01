@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct MaplesNookApp: App {
@@ -15,6 +16,7 @@ struct MaplesNookApp: App {
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @State private var keyboardVisible = false
 
     var body: some View {
         @Bindable var model = model
@@ -25,13 +27,17 @@ struct RootView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 10)
 
-            ZStack(alignment: .topTrailing) {
-                RoomScene()
-                SpeechBubble(text: model.speech)
-                    .padding(10)
+            // The room steps aside while you type, so the task card stays in view.
+            if !keyboardVisible {
+                ZStack(alignment: .topTrailing) {
+                    RoomScene()
+                    SpeechBubble(text: model.speech)
+                        .padding(10)
+                }
+                .animation(.easeInOut(duration: 0.25), value: model.speech)
+                .padding(.horizontal, 12)
+                .transition(.move(edge: .top).combined(with: .opacity))
             }
-            .animation(.easeInOut(duration: 0.25), value: model.speech)
-            .padding(.horizontal, 12)
 
             TabView(selection: $model.tab) {
                 FocusView()
@@ -47,6 +53,13 @@ struct RootView: View {
             .tint(Theme.accent)
         }
         .background(Theme.surface)
+        .animation(.easeInOut(duration: 0.25), value: keyboardVisible)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            keyboardVisible = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            keyboardVisible = false
+        }
         .sheet(item: $model.reward) { reward in
             CompleteSheet(reward: reward)
         }

@@ -20,7 +20,8 @@ In debug builds, the Focus tab has a **Demo speed** switch so each minute lasts 
 1. Select the **MaplesNook** target, then open **Signing & Capabilities**.
 2. Choose your Apple ID under **Team** (a free account works for testing).
 3. Change **Bundle Identifier** from `com.example.maplesnook` to something unique, for example `com.yourname.maplesnook`.
-4. Plug in your iPhone, select it at the top of the window and press **Run**.
+4. Select the **MaplesNookWidgets** target and do the same: same Team, and a bundle identifier that starts with the app's, for example `com.yourname.maplesnook.widgets`.
+5. Plug in your iPhone, select it at the top of the window and press **Run**.
 
 ### If the project doesn't open
 
@@ -31,6 +32,14 @@ brew install xcodegen
 xcodegen generate
 ```
 
+## Tests
+
+Run the UI tests with **Cmd + U** in Xcode, or from the project folder:
+
+```
+xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
 ## What's in it
 
 | Folder | Contents |
@@ -39,6 +48,9 @@ xcodegen generate
 | `Model/` | Saved state, focus timer, rewards, streak, Maple's lines, notifications |
 | `Art/` | Maple and the room, drawn with `Canvas` |
 | `Views/` | Focus, Room and Journey tabs, intro, reward sheet, shared components |
+| `../Shared/` | Data for the Lock Screen timer, used by the app and the widget extension |
+| `../MaplesNookWidgets/` | Widget extension: the Lock Screen timer and Dynamic Island |
+| `../MaplesNookUITests/` | UI tests that walk through a focus round |
 
 ## Features
 
@@ -48,11 +60,12 @@ xcodegen generate
 - Maple's moods: reading with a wrapped tail while you focus, bamboo snack on breaks, ear twitch when idle, happy hops when you finish
 - Treats for finished rounds, spent on room decorations
 - Journey tab: today's totals, this week's chart, focus by tag, gentle streak with a cozy pass
+- Lock Screen timer (Live Activity) and Dynamic Island: countdown, Maple, the current step, and a progress bar; it shows paused rounds and "Round complete!" when time is up
 - A notification when a round ends while the app is in the background
 - Light and dark mode
 
 ## Not built yet
 
 - Pip and Miso as unlockable companions (shown as "coming soon")
-- AI task steps, Live Activities, widgets, Apple Watch, focus with a friend
+- AI task steps, Home Screen widgets, Apple Watch, focus with a friend
 - In-app purchases

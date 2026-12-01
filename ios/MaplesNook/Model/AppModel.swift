@@ -100,6 +100,8 @@ final class AppModel {
     }
 
     init() {
+        // A round never survives a relaunch, so clear any Lock Screen timer left behind.
+        FocusLiveActivity.endAll()
         if Self.isUITesting {
             UserDefaults.standard.removeObject(forKey: Self.storeKey)
             var fresh = SavedState()
@@ -162,6 +164,7 @@ final class AppModel {
     func completeCurrentStep() {
         guard let i = state.steps.firstIndex(where: { !$0.done }) else { return }
         state.steps[i].done = true
+        if let r = run { FocusLiveActivity.update(liveState(r)) }
         flashHappy()
         say(currentStep == nil ? "Every step done!" : "Nice! Next tiny step.")
     }
@@ -193,10 +196,23 @@ final class AppModel {
         #endif
         let total = Double(minutes) * (demo ? 1 : 60)
         now = .now
-        run = ActiveRun(kind: kind, minutes: minutes, totalSeconds: total,
-                        endDate: now.addingTimeInterval(total), demo: demo)
+        let newRun = ActiveRun(kind: kind, minutes: minutes, totalSeconds: total,
+                               endDate: now.addingTimeInterval(total), demo: demo)
+        run = newRun
         Notifier.schedule(kind, after: total)
+        FocusLiveActivity.start(task: state.task, state: liveState(newRun))
         startTicker()
+    }
+
+    /// What the Lock Screen timer shows for a round or break.
+    private func liveState(_ r: ActiveRun) -> FocusActivityAttributes.ContentState {
+        FocusActivityAttributes.ContentState(
+            kind: r.kind == .focus ? .focus : .rest,
+            endDate: r.endDate,
+            totalSeconds: r.totalSeconds,
+            pausedRemaining: r.pausedRemaining,
+            step: r.kind == .focus ? currentStep?.text : nil
+        )
     }
 
     func togglePause() {
@@ -215,6 +231,7 @@ final class AppModel {
             say("Paused. I'll wait right here.")
             Notifier.cancel()
         }
+        FocusLiveActivity.update(liveState(r))
     }
 
     func drifted() {
@@ -252,6 +269,7 @@ final class AppModel {
         ticker?.cancel()
         ticker = nil
         Notifier.cancel()
+        FocusLiveActivity.endAll()
     }
 
     private func finish(_ r: ActiveRun) {

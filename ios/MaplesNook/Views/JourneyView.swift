@@ -14,7 +14,8 @@ struct JourneyView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 8) {
                     StatTile(value: model.todayMinutes, label: "min today")
-                    StatTile(value: model.todaySessions.count, label: "rounds today")
+                    StatTile(value: model.todaySessions.count,
+                             label: model.todaySessions.count == 1 ? "round today" : "rounds today")
                     StatTile(value: streak.days, label: "day streak")
                 }
 
