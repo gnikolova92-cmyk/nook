@@ -1,11 +1,11 @@
 import ActivityKit
 import SwiftUI
-import UIKit
 import WidgetKit
 
 @main
 struct MaplesNookWidgetsBundle: WidgetBundle {
     var body: some Widget {
+        MapleTodayWidget()
         FocusLiveActivityWidget()
     }
 }
@@ -15,8 +15,8 @@ struct FocusLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: FocusActivityAttributes.self) { context in
             LockScreenView(context: context)
-                .activityBackgroundTint(Palette.background)
-                .activitySystemActionForegroundColor(Palette.accent)
+                .activityBackgroundTint(WidgetPalette.background)
+                .activitySystemActionForegroundColor(WidgetPalette.accent)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -26,7 +26,7 @@ struct FocusLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     TimerText(state: context.state, isStale: context.isStale)
                         .font(.system(size: 28, weight: .heavy, design: .rounded).monospacedDigit())
-                        .foregroundStyle(Palette.tint(context.state.kind))
+                        .foregroundStyle(WidgetPalette.tint(context.state.kind))
                         .frame(maxWidth: 96, alignment: .trailing)
                         .padding(.trailing, 4)
                 }
@@ -50,12 +50,12 @@ struct FocusLiveActivityWidget: Widget {
             } compactTrailing: {
                 TimerText(state: context.state, isStale: context.isStale)
                     .font(.system(size: 14, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Palette.tint(context.state.kind))
+                    .foregroundStyle(WidgetPalette.tint(context.state.kind))
                     .frame(maxWidth: 48)
             } minimal: {
                 MapleFace(size: 24)
             }
-            .keylineTint(Palette.accent)
+            .keylineTint(WidgetPalette.accent)
         }
     }
 }
@@ -71,16 +71,16 @@ private struct LockScreenView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Copy.title(state, isStale: context.isStale))
                         .font(.system(size: 17, weight: .heavy, design: .rounded))
-                        .foregroundStyle(Palette.ink)
+                        .foregroundStyle(WidgetPalette.ink)
                     Text(Copy.detail(state, task: context.attributes.task, isStale: context.isStale))
                         .font(.subheadline)
-                        .foregroundStyle(Palette.muted)
+                        .foregroundStyle(WidgetPalette.muted)
                         .lineLimit(2)
                 }
                 Spacer(minLength: 8)
                 TimerText(state: state, isStale: context.isStale)
                     .font(.system(size: 34, weight: .heavy, design: .rounded).monospacedDigit())
-                    .foregroundStyle(Palette.tint(state.kind))
+                    .foregroundStyle(WidgetPalette.tint(state.kind))
                     .frame(maxWidth: 110, alignment: .trailing)
             }
             RoundProgress(state: state, isStale: context.isStale)
@@ -125,21 +125,7 @@ private struct RoundProgress: View {
             }
         }
         .progressViewStyle(.linear)
-        .tint(Palette.tint(state.kind))
-    }
-}
-
-private struct MapleFace: View {
-    let size: CGFloat
-
-    var body: some View {
-        Image("MapleFace")
-            .resizable()
-            .scaledToFit()
-            .frame(width: size, height: size)
-            .background(Palette.accent.opacity(0.18), in: Circle())
-            .clipShape(Circle())
-            .accessibilityLabel("Maple")
+        .tint(WidgetPalette.tint(state.kind))
     }
 }
 
@@ -164,26 +150,5 @@ private enum Copy {
     static func clock(_ seconds: Double) -> String {
         let s = Int(seconds.rounded(.up))
         return String(format: "%d:%02d", s / 60, s % 60)
-    }
-}
-
-/// Colors matching the app. Live Activities follow the system light or dark appearance.
-private enum Palette {
-    static let accent = dynamic(light: 0x6B4BA8, dark: 0xB49DF2)
-    static let leaf = dynamic(light: 0x5C9E69, dark: 0x6FB57B)
-    static let ink = dynamic(light: 0x29243F, dark: 0xECEAF7)
-    static let muted = dynamic(light: 0x6B6688, dark: 0xA39FBD)
-    static let background = dynamic(light: 0xF3F2FB, dark: 0x1F1C2C)
-
-    static func tint(_ kind: FocusActivityAttributes.Kind) -> Color { kind == .focus ? accent : leaf }
-
-    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
-        Color(uiColor: UIColor { traits in
-            let hex = traits.userInterfaceStyle == .dark ? dark : light
-            return UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255,
-                           green: CGFloat((hex >> 8) & 0xFF) / 255,
-                           blue: CGFloat(hex & 0xFF) / 255,
-                           alpha: 1)
-        })
     }
 }

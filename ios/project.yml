@@ -15,6 +15,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.maplesnook
+        CODE_SIGN_ENTITLEMENTS: MaplesNook.entitlements
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Maple's Nook"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
@@ -36,6 +37,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.maplesnook.widgets
+        CODE_SIGN_ENTITLEMENTS: MaplesNookWidgets.entitlements
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: MaplesNookWidgets-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: "Maple's Nook"

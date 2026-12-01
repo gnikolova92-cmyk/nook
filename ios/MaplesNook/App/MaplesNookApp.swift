@@ -7,8 +7,15 @@ struct MaplesNookApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-widgetGallery") {
+                WidgetGalleryView()
+            } else {
+                RootView().environment(model)
+            }
+            #else
+            RootView().environment(model)
+            #endif
         }
     }
 }
@@ -73,7 +80,10 @@ struct RootView: View {
             model.save()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.tick() }
+            if phase == .active {
+                model.tick()
+                model.refreshWidgets()
+            }
         }
         .task {
             // Maple says something now and then while idle.

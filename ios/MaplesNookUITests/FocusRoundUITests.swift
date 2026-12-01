@@ -86,6 +86,32 @@ final class FocusRoundUITests: XCTestCase {
         app.buttons["End"].tap()
     }
 
+    /// Finishes a round, then checks the widgets show it, using the app's debug widget gallery.
+    @MainActor
+    func testWidgetsShowTodaysFocus() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+        app.buttons["5 minutes"].tap()
+        app.buttons["Start focusing with Maple"].tap()
+        XCTAssertTrue(app.buttons["Take a 5-minute break"].waitForExistence(timeout: 20), "Round did not finish")
+        app.terminate()
+
+        let gallery = XCUIApplication()
+        gallery.launchArguments = ["-widgetGallery"]
+        gallery.launch()
+        XCTAssertTrue(gallery.staticTexts["Widget gallery"].waitForExistence(timeout: 10), "Widget gallery did not open")
+        XCTAssertTrue(gallery.staticTexts["Showing the data the app saved for widgets."].exists,
+                      "The app did not save data for the widgets")
+        XCTAssertTrue(gallery.staticTexts["5"].exists, "Widgets do not show 5 minutes today")
+        XCTAssertTrue(gallery.staticTexts["1 round with Maple"].exists, "Widgets do not show 1 round")
+        snap(gallery, "9-widgets")
+    }
+
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.
     @MainActor
     private func snap(_ source: XCUIScreenshotProviding, _ name: String) {

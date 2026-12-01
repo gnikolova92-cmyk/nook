@@ -104,6 +104,7 @@ final class AppModel {
         FocusLiveActivity.endAll()
         if Self.isUITesting {
             UserDefaults.standard.removeObject(forKey: Self.storeKey)
+            WidgetSnapshot.clear()
             var fresh = SavedState()
             fresh.demoSpeed = true
             state = fresh
@@ -121,6 +122,16 @@ final class AppModel {
         if let data = try? JSONEncoder().encode(state) {
             UserDefaults.standard.set(data, forKey: Self.storeKey)
         }
+        refreshWidgets()
+    }
+
+    /// Shares today's numbers with the Home Screen and Lock Screen widgets.
+    func refreshWidgets() {
+        WidgetSync.publish(WidgetSnapshot(generatedAt: .now,
+                                          week: weekTotals.map(\.minutes),
+                                          todayRounds: todaySessions.count,
+                                          streak: streak.days,
+                                          treats: state.treats))
     }
 
     // MARK: - Speech

@@ -21,7 +21,8 @@ In debug builds, the Focus tab has a **Demo speed** switch so each minute lasts 
 2. Choose your Apple ID under **Team** (a free account works for testing).
 3. Change **Bundle Identifier** from `com.example.maplesnook` to something unique, for example `com.yourname.maplesnook`.
 4. Select the **MaplesNookWidgets** target and do the same: same Team, and a bundle identifier that starts with the app's, for example `com.yourname.maplesnook.widgets`.
-5. Plug in your iPhone, select it at the top of the window and press **Run**.
+5. Change the App Group `group.com.example.maplesnook` to your own, for example `group.com.yourname.maplesnook`, in three places: `MaplesNook.entitlements`, `MaplesNookWidgets.entitlements` and `AppGroup.id` in `Shared/WidgetSnapshot.swift`.
+6. Plug in your iPhone, select it at the top of the window and press **Run**.
 
 ### If the project doesn't open
 
@@ -31,6 +32,12 @@ Install XcodeGen and generate a fresh project from `project.yml`. Run these in T
 brew install xcodegen
 xcodegen generate
 ```
+
+### Widgets on a real iPhone
+
+The widgets get their numbers from the app through an App Group. App Groups need a paid Apple Developer Program membership. With a free Apple ID, the app and Lock Screen timer run, but the Home Screen widgets show zeros.
+
+In debug builds, launch the app with the `-widgetGallery` argument (Product → Scheme → Edit Scheme → Run → Arguments) to see every widget size inside the app.
 
 ## Tests
 
@@ -48,8 +55,8 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 | `Model/` | Saved state, focus timer, rewards, streak, Maple's lines, notifications |
 | `Art/` | Maple and the room, drawn with `Canvas` |
 | `Views/` | Focus, Room and Journey tabs, intro, reward sheet, shared components |
-| `../Shared/` | Data for the Lock Screen timer, used by the app and the widget extension |
-| `../MaplesNookWidgets/` | Widget extension: the Lock Screen timer and Dynamic Island |
+| `../Shared/` | Shared by the app and the widget extension: Lock Screen timer data, widget data and widget views, Maple's face |
+| `../MaplesNookWidgets/` | Widget extension: Home Screen and Lock Screen widgets, Lock Screen timer and Dynamic Island |
 | `../MaplesNookUITests/` | UI tests that walk through a focus round |
 
 ## Features
@@ -61,11 +68,13 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 - Treats for finished rounds, spent on room decorations
 - Journey tab: today's totals, this week's chart, focus by tag, gentle streak with a cozy pass
 - Lock Screen timer (Live Activity) and Dynamic Island: countdown, Maple, the current step, and a progress bar; it shows paused rounds and "Round complete!" when time is up
+- Home Screen widgets: small (Maple, minutes today, streak) and medium (adds this week's bars)
+- Lock Screen widgets: round (minutes today), rectangular (minutes and streak) and one-line
 - A notification when a round ends while the app is in the background
 - Light and dark mode
 
 ## Not built yet
 
 - Pip and Miso as unlockable companions (shown as "coming soon")
-- AI task steps, Home Screen widgets, Apple Watch, focus with a friend
+- AI task steps, Apple Watch, focus with a friend
 - In-app purchases
