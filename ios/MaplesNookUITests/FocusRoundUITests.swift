@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Walks through a full focus round the way a person would.
@@ -130,6 +131,66 @@ final class FocusRoundUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Maple is with you"].exists, "Maple should be the companion at first")
         XCTAssertTrue(app.buttons["Restore purchases"].exists, "Restore purchases is missing")
         snap(app, "10-room")
+    }
+
+    /// Buys Pip from the test App Store (no real money) by tapping the purchase sheet,
+    /// checks Pip moves in and Miso stays for sale, then switches back to Maple.
+    @MainActor
+    func testBuyingPipUnlocksIt() throws {
+        let config = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "MaplesNook", withExtension: "storekit"),
+                                   "MaplesNook.storekit is missing from the UI test bundle")
+        let session = try SKTestSession(contentsOf: config)
+        session.resetToDefaultState()
+        session.clearTransactions()
+
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+
+        let roomTab = app.tabBars.buttons["Room"].exists ? app.tabBars.buttons["Room"] : app.buttons["Room"].firstMatch
+        roomTab.tap()
+        let buyPip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Pip")).firstMatch
+        XCTAssertTrue(buyPip.waitForExistence(timeout: 30), "Pip's price did not load")
+        snap(app, "11-shop")
+        buyPip.tap()
+
+        // The test App Store asks to confirm, like the real one does.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let confirm = [app.buttons["Purchase"], springboard.buttons["Purchase"]]
+        let deadline = Date().addingTimeInterval(20)
+        var confirmed = false
+        while !confirmed && Date() < deadline {
+            for button in confirm where button.exists {
+                snap(XCUIScreen.main, "12-purchase-sheet")
+                button.tap()
+                confirmed = true
+                break
+            }
+            if !confirmed { usleep(500_000) }
+        }
+        XCTAssertTrue(confirmed, "The purchase sheet did not appear")
+        // Some versions follow up with a "You're all set" message.
+        for ok in [app.buttons["OK"], springboard.buttons["OK"]] where ok.waitForExistence(timeout: 3) {
+            ok.tap()
+            break
+        }
+
+        let pipWithYou = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Pip is with you")).firstMatch
+        XCTAssertTrue(pipWithYou.waitForExistence(timeout: 20), "Buying Pip did not unlock it")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Buy Miso")).firstMatch.exists,
+                      "Miso should still be for sale")
+        sleep(2)
+        snap(app, "13-pip")
+
+        app.buttons["Choose Maple"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Maple is with you")).firstMatch
+            .waitForExistence(timeout: 5), "Could not switch back to Maple")
+        XCTAssertTrue(app.buttons["Choose Pip"].exists, "Pip should stay unlocked after switching")
     }
 
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.

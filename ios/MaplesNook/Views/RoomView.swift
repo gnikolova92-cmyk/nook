@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RoomView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
 
     var body: some View {
         ScrollView {
@@ -28,6 +29,10 @@ struct RoomView: View {
             .padding(16)
         }
         .background(Theme.surface)
+        .task {
+            // Try again for prices that didn't load at launch, e.g. offline then.
+            if store.isReady && store.products.isEmpty { await store.loadProducts() }
+        }
     }
 }
 

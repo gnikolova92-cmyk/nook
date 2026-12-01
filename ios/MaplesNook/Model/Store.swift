@@ -35,13 +35,18 @@ final class Store {
         isReady = true
     }
 
-    func loadProducts() async {
+    /// Loads prices, trying a few times: the App Store can come back empty right
+    /// after launch or on a flaky connection.
+    func loadProducts(attempts: Int = 4) async {
         let ids = Companion.allCases.compactMap(\.productID)
-        do {
-            let list = try await Product.products(for: ids)
-            products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
-        } catch {
-            products = [:]
+        for attempt in 1...max(attempts, 1) {
+            if let list = try? await Product.products(for: ids), !list.isEmpty {
+                products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+                return
+            }
+            if attempt < attempts {
+                try? await Task.sleep(for: .seconds(Double(attempt)))
+            }
         }
     }
 

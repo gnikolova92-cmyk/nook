@@ -1,0 +1,50 @@
+{
+  "identifier" : "5C1E7A42",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Pip the hedgehog moves into your nook as a focus companion.",
+          "displayName" : "Pip the hedgehog",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.example.maplesnook.pip",
+      "referenceName" : "Pip the hedgehog",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "Miso the cat moves into your nook as a focus companion.",
+          "displayName" : "Miso the cat",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.example.maplesnook.miso",
+      "referenceName" : "Miso the cat",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

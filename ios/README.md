@@ -35,7 +35,9 @@ xcodegen generate
 
 ### In-app purchases
 
-Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookTests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run.
+Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookTests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run. The UI tests keep an identical copy in `MaplesNookUITests/MaplesNook.storekit`; change both together.
+
+The first StoreKit test run on a brand-new simulator can come back without prices while the test App Store starts up. The app retries, so this is rarely visible; if a test still fails on a new simulator, run it again.
 
 To sell them for real:
 
