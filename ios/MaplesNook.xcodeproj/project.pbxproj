@@ -25,6 +25,13 @@
 			remoteGlobalIDString = 0A1B2C3D4E5F600000000026;
 			remoteInfo = MaplesNookWidgets;
 		};
+		0A1B2C3D4E5F600000000035 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A1B2C3D4E5F600000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A1B2C3D4E5F600000000006;
+			remoteInfo = MaplesNook;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -45,6 +52,7 @@
 		0A1B2C3D4E5F600000000001 /* MaplesNook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MaplesNook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A1B2C3D4E5F600000000010 /* MaplesNookUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MaplesNookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A1B2C3D4E5F600000000020 /* MaplesNookWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MaplesNookWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A1B2C3D4E5F600000000030 /* MaplesNookTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MaplesNookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -66,6 +74,11 @@
 		0A1B2C3D4E5F600000000022 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		0A1B2C3D4E5F600000000031 /* MaplesNookTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MaplesNookTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -92,6 +105,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0A1B2C3D4E5F600000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -101,6 +121,7 @@
 				0A1B2C3D4E5F600000000002 /* MaplesNook */,
 				0A1B2C3D4E5F600000000022 /* Shared */,
 				0A1B2C3D4E5F600000000021 /* MaplesNookWidgets */,
+				0A1B2C3D4E5F600000000031 /* MaplesNookTests */,
 				0A1B2C3D4E5F600000000011 /* MaplesNookUITests */,
 				0A1B2C3D4E5F600000000005 /* Products */,
 			);
@@ -112,6 +133,7 @@
 				0A1B2C3D4E5F600000000001 /* MaplesNook.app */,
 				0A1B2C3D4E5F600000000010 /* MaplesNookUITests.xctest */,
 				0A1B2C3D4E5F600000000020 /* MaplesNookWidgets.appex */,
+				0A1B2C3D4E5F600000000030 /* MaplesNookTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -190,6 +212,29 @@
 			productReference = 0A1B2C3D4E5F600000000020 /* MaplesNookWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		0A1B2C3D4E5F600000000036 /* MaplesNookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A1B2C3D4E5F600000000038 /* Build configuration list for PBXNativeTarget "MaplesNookTests" */;
+			buildPhases = (
+				0A1B2C3D4E5F600000000033 /* Sources */,
+				0A1B2C3D4E5F600000000032 /* Frameworks */,
+				0A1B2C3D4E5F600000000034 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0A1B2C3D4E5F600000000037 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0A1B2C3D4E5F600000000031 /* MaplesNookTests */,
+			);
+			name = MaplesNookTests;
+			packageProductDependencies = (
+			);
+			productName = MaplesNookTests;
+			productReference = 0A1B2C3D4E5F600000000030 /* MaplesNookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -210,6 +255,10 @@
 					0A1B2C3D4E5F600000000026 = {
 						CreatedOnToolsVersion = 16.0;
 					};
+					0A1B2C3D4E5F600000000036 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 0A1B2C3D4E5F600000000006;
+					};
 				};
 			};
 			buildConfigurationList = 0A1B2C3D4E5F60000000000A /* Build configuration list for PBXProject "MaplesNook" */;
@@ -229,6 +278,7 @@
 				0A1B2C3D4E5F600000000006 /* MaplesNook */,
 				0A1B2C3D4E5F600000000016 /* MaplesNookUITests */,
 				0A1B2C3D4E5F600000000026 /* MaplesNookWidgets */,
+				0A1B2C3D4E5F600000000036 /* MaplesNookTests */,
 			);
 		};
 /* End PBXProject section */
@@ -249,6 +299,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A1B2C3D4E5F600000000025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A1B2C3D4E5F600000000034 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -279,6 +336,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0A1B2C3D4E5F600000000033 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -291,6 +355,11 @@
 			isa = PBXTargetDependency;
 			target = 0A1B2C3D4E5F600000000026 /* MaplesNookWidgets */;
 			targetProxy = 0A1B2C3D4E5F600000000027 /* PBXContainerItemProxy */;
+		};
+		0A1B2C3D4E5F600000000037 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A1B2C3D4E5F600000000006 /* MaplesNook */;
+			targetProxy = 0A1B2C3D4E5F600000000035 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -494,6 +563,40 @@
 			};
 			name = Release;
 		};
+		0A1B2C3D4E5F600000000039 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.maplesnook.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MaplesNook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MaplesNook";
+			};
+			name = Debug;
+		};
+		0A1B2C3D4E5F60000000003A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.maplesnook.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MaplesNook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MaplesNook";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -529,6 +632,15 @@
 			buildConfigurations = (
 				0A1B2C3D4E5F60000000002C /* Debug */,
 				0A1B2C3D4E5F60000000002D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0A1B2C3D4E5F600000000038 /* Build configuration list for PBXNativeTarget "MaplesNookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A1B2C3D4E5F600000000039 /* Debug */,
+				0A1B2C3D4E5F60000000003A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

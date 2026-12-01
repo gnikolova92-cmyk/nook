@@ -34,6 +34,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0A1B2C3D4E5F600000000036"
+               BuildableName = "MaplesNookTests.xctest"
+               BlueprintName = "MaplesNookTests"
+               ReferencedContainer = "container:MaplesNook.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "0A1B2C3D4E5F600000000016"
                BuildableName = "MaplesNookUITests.xctest"
                BlueprintName = "MaplesNookUITests"
@@ -63,7 +74,7 @@
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../../MaplesNookUITests/MaplesNook.storekit">
+         identifier = "../../MaplesNookTests/MaplesNook.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction

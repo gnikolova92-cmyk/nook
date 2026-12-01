@@ -35,7 +35,7 @@ xcodegen generate
 
 ### In-app purchases
 
-Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookUITests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run.
+Pip and Miso are one-time purchases (non-consumable in-app purchases). In the simulator they're sold by a test App Store set up in `MaplesNookTests/MaplesNook.storekit`, so no real money is involved. The shared scheme uses that file when you press Run.
 
 To sell them for real:
 
@@ -69,7 +69,8 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 | `Views/` | Focus, Room and Journey tabs, intro, reward sheet, shared components |
 | `../Shared/` | Shared by the app and the widget extension: Lock Screen timer data, widget data and widget views, Maple's face |
 | `../MaplesNookWidgets/` | Widget extension: Home Screen and Lock Screen widgets, Lock Screen timer and Dynamic Island |
-| `../MaplesNookUITests/` | UI tests that walk through a focus round |
+| `../MaplesNookTests/` | Unit tests for buying, restoring and refunding friends, with the test App Store |
+| `../MaplesNookUITests/` | UI tests that walk through a focus round, the Lock Screen timer, widgets and the Room tab |
 
 ## Features
 
