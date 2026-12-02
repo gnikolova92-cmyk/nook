@@ -98,7 +98,7 @@ enum Decoration: String, CaseIterable, Codable, Identifiable {
 
 /// Optional calm music that plays during focus rounds.
 enum FocusMusic: String, CaseIterable, Codable, Identifiable {
-    case cozyKeys, rainyWindow
+    case cozyKeys, rainyWindow, fireplace, oceanWaves
 
     var id: String { rawValue }
 
@@ -106,6 +106,8 @@ enum FocusMusic: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .cozyKeys: return "Cozy keys"
         case .rainyWindow: return "Rainy window"
+        case .fireplace: return "Fireplace"
+        case .oceanWaves: return "Ocean waves"
         }
     }
 
@@ -113,6 +115,63 @@ enum FocusMusic: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .cozyKeys: return "cozy-keys"
         case .rainyWindow: return "rainy-window"
+        case .fireplace: return "fireplace"
+        case .oceanWaves: return "ocean-waves"
         }
     }
+
+    /// Included with Nook Plus.
+    var isPlus: Bool { self == .fireplace || self == .oceanWaves }
+}
+
+/// The room the companion sits in.
+enum RoomTheme: String, CaseIterable, Codable, Identifiable {
+    case nook, snowyCabin
+
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .nook: return "Cozy nook"
+        case .snowyCabin: return "Snowy cabin"
+        }
+    }
+
+    var blurb: String {
+        switch self {
+        case .nook: return "Lavender walls and a sunny window."
+        case .snowyCabin: return "Log walls, a crackling fire and snow outside."
+        }
+    }
+
+    var isPlus: Bool { self == .snowyCabin }
+}
+
+/// Something Maple can wear.
+enum Outfit: String, CaseIterable, Codable, Identifiable {
+    case scarf
+
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .scarf: return "Cozy scarf"
+        }
+    }
+
+    var blurb: String {
+        switch self {
+        case .scarf: return "A striped knit scarf for chilly study days."
+        }
+    }
+
+    var isPlus: Bool { true }
+}
+
+/// The Nook Plus subscriptions. These must match App Store Connect.
+enum PlusPlan: String, CaseIterable {
+    case monthly = "com.gabby.maplesnook.plus.monthly"
+    case yearly = "com.gabby.maplesnook.plus.yearly"
+
+    static var productIDs: [String] { allCases.map(\.rawValue) }
 }

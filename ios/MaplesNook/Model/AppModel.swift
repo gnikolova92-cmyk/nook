@@ -33,6 +33,10 @@ struct SavedState: Codable, Equatable {
     var focusMusic: FocusMusic?
     /// True turns off the chimes; nil or false means they play.
     var chimeOff: Bool?
+    /// The room theme; nil means the free cozy nook.
+    var chosenRoom: RoomTheme?
+    /// What Maple is wearing; nil means nothing.
+    var chosenOutfit: Outfit?
 }
 
 enum RunKind: Equatable {
@@ -91,6 +95,8 @@ final class AppModel {
     var reward: Reward?
     /// Music muted for the current round only, from the speaker button.
     var musicMuted = false
+    /// Shows the Nook Plus paywall.
+    var showPlus = false
     var tab: AppTab = .focus
     /// Updated a few times a second while a round runs, so the timer redraws.
     var now: Date = .now
@@ -202,6 +208,27 @@ final class AppModel {
     // MARK: - Companions
 
     var companion: Companion { state.chosenCompanion ?? .maple }
+    var room: RoomTheme { state.chosenRoom ?? .nook }
+    var outfit: Outfit? { state.chosenOutfit }
+
+    func chooseRoom(_ theme: RoomTheme) {
+        state.chosenRoom = theme == .nook ? nil : theme
+        if run == nil { flashHappy() }
+        say(theme == .snowyCabin ? "Ooh, a fire! So cozy in here." : "Back home in the nook.")
+    }
+
+    func wear(_ outfit: Outfit?) {
+        state.chosenOutfit = outfit
+        if run == nil { flashHappy() }
+        say(outfit == nil ? "Feels breezy." : "Warm and snug. Thank you!")
+    }
+
+    /// When Nook Plus ends, Plus rooms, music and outfits quietly go back to the free ones.
+    func dropPlusContent() {
+        if room.isPlus { state.chosenRoom = nil }
+        if let track = state.focusMusic, track.isPlus { state.focusMusic = nil }
+        if outfit?.isPlus == true { state.chosenOutfit = nil }
+    }
 
     /// Moves a friend into the nook. The caller checks that it's unlocked.
     func choose(_ c: Companion) {

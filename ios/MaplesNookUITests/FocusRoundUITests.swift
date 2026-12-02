@@ -236,6 +236,34 @@ final class FocusRoundUITests: XCTestCase {
         app.buttons["End"].tap()
     }
 
+    /// The Room tab offers Nook Plus, and a locked Plus room opens the Nook Plus screen.
+    @MainActor
+    func testNookPlusScreenOpens() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+
+        let roomTab = app.tabBars.buttons["Room"].exists ? app.tabBars.buttons["Room"] : app.buttons["Room"].firstMatch
+        roomTab.tap()
+        XCTAssertTrue(app.staticTexts["Cozy nook is in use"].waitForExistence(timeout: 5)
+                      || app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Cozy nook is in use")).firstMatch.exists,
+                      "The free room should be in use")
+        let cabinLock = app.buttons["Snowy cabin needs Nook Plus"]
+        XCTAssertTrue(cabinLock.waitForExistence(timeout: 5), "The Snowy cabin should be locked without Plus")
+        XCTAssertTrue(app.buttons["Cozy scarf needs Nook Plus"].exists, "The scarf should be locked without Plus")
+        snap(app, "15-room-plus")
+
+        app.buttons["Try Nook Plus"].tap()
+        let title = app.staticTexts["Nook Plus"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "The Nook Plus screen did not open")
+        XCTAssertTrue(app.staticTexts["The Snowy cabin, with a crackling fire"].exists)
+        sleep(3)
+        snap(app, "16-plus-paywall")
+    }
+
     /// App Store screenshots. Skipped in normal runs; run with
     /// TEST_RUNNER_APPSTORE_SCREENSHOTS=1 and TEST_RUNNER_SCREENSHOT_DIR set.
     @MainActor
@@ -272,6 +300,14 @@ final class FocusRoundUITests: XCTestCase {
         journeyTab.tap()
         sleep(2)
         snap(app, "appstore-5-journey")
+
+        // 6: the Sounds card on the Focus screen.
+        let focusTab = app.tabBars.buttons["Focus"].exists ? app.tabBars.buttons["Focus"] : app.buttons["Focus"].firstMatch
+        focusTab.tap()
+        sleep(1)
+        app.scrollViews.firstMatch.swipeUp()
+        sleep(2)
+        snap(app, "appstore-6-sounds")
     }
 
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.

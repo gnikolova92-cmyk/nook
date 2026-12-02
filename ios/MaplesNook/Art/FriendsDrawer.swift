@@ -2,9 +2,10 @@ import SwiftUI
 
 /// Draws whichever companion is in the nook. The origin is the bottom center, where they sit.
 enum CompanionDrawer {
-    static func draw(_ companion: Companion, in ctx: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool) {
+    static func draw(_ companion: Companion, in ctx: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool,
+                     outfit: Outfit? = nil) {
         switch companion {
-        case .maple: MapleDrawer.draw(in: ctx, mode: mode, time: t, dark: dark)
+        case .maple: MapleDrawer.draw(in: ctx, mode: mode, time: t, dark: dark, outfit: outfit)
         case .pip: FriendsDrawer.drawPip(in: ctx, mode: mode, time: t, dark: dark)
         case .miso: FriendsDrawer.drawMiso(in: ctx, mode: mode, time: t, dark: dark)
         }

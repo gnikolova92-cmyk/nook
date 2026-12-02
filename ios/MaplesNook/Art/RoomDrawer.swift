@@ -5,10 +5,42 @@ enum RoomDrawer {
     static let size = CGSize(width: 360, height: 250)
 
     static func draw(in ctx: GraphicsContext, shown: Set<Decoration>, companion: Companion = .maple,
+                     theme: RoomTheme = .nook, outfit: Outfit? = nil,
                      mode: CompanionMode, time t: Double, dark: Bool) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
 
-        // Wall with a dotted pattern, floor with planks.
+        if theme == .snowyCabin {
+            drawCabinShell(ctx, dark: dark)
+        } else {
+            drawNookShell(ctx, dark: dark)
+        }
+
+        if shown.contains(.lights) { drawLights(ctx, t: t, dark: dark) }
+        if shown.contains(.window) { drawWindow(ctx, dark: dark, snowing: theme == .snowyCabin, t: t) }
+        if shown.contains(.art) { drawArt(ctx, dark: dark) }
+        if theme == .snowyCabin { drawFireplace(ctx, t: t, dark: dark) }
+        if shown.contains(.shelf) { drawShelf(ctx, dark: dark) }
+        if shown.contains(.lamp) { drawLamp(ctx, t: t, dark: dark) }
+        if shown.contains(.plant) { drawBambooPot(ctx, t: t, dark: dark) }
+        if shown.contains(.rug) {
+            ctx.fill(Draw.ellipse(180, 230, 122, 17), with: .color(col(Tones.rug)))
+            ctx.stroke(Draw.ellipse(180, 230, 108, 12), with: .color(col(Tones.surface).opacity(0.55)),
+                       style: StrokeStyle(lineWidth: 2, dash: [5, 6]))
+        }
+        if shown.contains(.yarn) { drawYarn(ctx, dark: dark) }
+
+        // Cushion.
+        ctx.fill(Draw.ellipse(180, 224, 48, 12), with: .color(col(Tones.accent)))
+        ctx.fill(Draw.ellipse(180, 219, 43, 9), with: .color(col(Tones.surface).opacity(0.18)))
+
+        var friend = ctx
+        friend.translateBy(x: 180, y: 222)
+        CompanionDrawer.draw(companion, in: friend, mode: mode, time: t, dark: dark, outfit: outfit)
+    }
+
+    /// The cozy nook: lavender wall with dots and a light plank floor.
+    private static func drawNookShell(_ ctx: GraphicsContext, dark: Bool) {
+        func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
         ctx.fill(Draw.rect(0, 0, 360, 186), with: .color(col(Tones.wall)))
         var dots = Path()
         for x in stride(from: 4.0, to: 360, by: 16) {
@@ -27,27 +59,63 @@ enum RoomDrawer {
         }
         ctx.stroke(planks, with: .color(col(Tones.floorLine)), lineWidth: 1.5)
         ctx.fill(Draw.rect(0, 180, 360, 6), with: .color(col(Tones.wood).opacity(0.55)))
+    }
 
-        if shown.contains(.lights) { drawLights(ctx, t: t, dark: dark) }
-        if shown.contains(.window) { drawWindow(ctx, dark: dark) }
-        if shown.contains(.art) { drawArt(ctx, dark: dark) }
-        if shown.contains(.shelf) { drawShelf(ctx, dark: dark) }
-        if shown.contains(.lamp) { drawLamp(ctx, t: t, dark: dark) }
-        if shown.contains(.plant) { drawBambooPot(ctx, t: t, dark: dark) }
-        if shown.contains(.rug) {
-            ctx.fill(Draw.ellipse(180, 230, 122, 17), with: .color(col(Tones.rug)))
-            ctx.stroke(Draw.ellipse(180, 230, 108, 12), with: .color(col(Tones.surface).opacity(0.55)),
-                       style: StrokeStyle(lineWidth: 2, dash: [5, 6]))
+    /// The snowy cabin: log walls and a darker wooden floor.
+    private static func drawCabinShell(_ ctx: GraphicsContext, dark: Bool) {
+        func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
+        ctx.fill(Draw.rect(0, 0, 360, 186), with: .color(col(Tones.logWall)))
+        var logs = Path()
+        for y in stride(from: 18.0, to: 186, by: 20) { logs.addPath(Draw.line(0, y, 360, y)) }
+        ctx.stroke(logs, with: .color(col(Tones.logLine)), lineWidth: 2)
+        // A few knots in the wood.
+        for (x, y) in [(52.0, 148.0), (168.0, 28.0), (330.0, 108.0), (196.0, 128.0), (12.0, 68.0)] {
+            ctx.stroke(Draw.ellipse(x, y, 4, 2.5), with: .color(col(Tones.logLine)), lineWidth: 1.5)
         }
-        if shown.contains(.yarn) { drawYarn(ctx, dark: dark) }
+        ctx.fill(Draw.rect(0, 184, 360, 66), with: .color(col(Tones.cabinFloor)))
+        var planks = Path()
+        for (x1, y1, x2, y2) in [(0.0, 206.0, 360.0, 206.0), (0, 229, 360, 229),
+                                 (90, 184, 90, 206), (260, 184, 260, 206), (170, 206, 170, 229),
+                                 (20, 206, 20, 229), (110, 229, 110, 250), (300, 229, 300, 250)] {
+            planks.move(to: CGPoint(x1, y1))
+            planks.addLine(to: CGPoint(x2, y2))
+        }
+        ctx.stroke(planks, with: .color(col(Tones.cabinFloorLine)), lineWidth: 1.5)
+        ctx.fill(Draw.rect(0, 180, 360, 6), with: .color(col(Tones.logLine)))
+    }
 
-        // Cushion.
-        ctx.fill(Draw.ellipse(180, 224, 48, 12), with: .color(col(Tones.accent)))
-        ctx.fill(Draw.ellipse(180, 219, 43, 9), with: .color(col(Tones.surface).opacity(0.18)))
-
-        var friend = ctx
-        friend.translateBy(x: 180, y: 222)
-        CompanionDrawer.draw(companion, in: friend, mode: mode, time: t, dark: dark)
+    /// A stone fireplace with a flickering fire, under the shelf like a mantel.
+    private static func drawFireplace(_ ctx: GraphicsContext, t: Double, dark: Bool) {
+        func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
+        let flicker = 0.5 + 0.5 * sin(t * 7.3) * sin(t * 3.1 + 1)
+        var glow = ctx
+        glow.opacity = 0.55 + 0.25 * flicker
+        glow.fill(Draw.ellipse(266, 172, 80, 60),
+                  with: .radialGradient(Gradient(colors: [col(Tones.flame).opacity(0.45), col(Tones.flame).opacity(0)]),
+                                        center: CGPoint(266, 172), startRadius: 0, endRadius: 80))
+        ctx.fill(Draw.rect(218, 130, 96, 56, radius: 4), with: .color(col(Tones.stone)))
+        var joints = Path()
+        for y in [144.0, 158.0, 172.0] { joints.addPath(Draw.line(218, y, 314, y)) }
+        for (x, y1, y2) in [(240.0, 130.0, 144.0), (290, 130, 144), (228, 144, 158), (304, 144, 158),
+                            (232, 158, 172), (300, 158, 172), (236, 172, 186), (296, 172, 186)] {
+            joints.addPath(Draw.line(x, y1, x, y2))
+        }
+        ctx.stroke(joints, with: .color(col(Tones.stoneDark)), lineWidth: 1)
+        // Opening.
+        ctx.fill(Draw.rect(238, 146, 56, 40, radius: 16), with: .color(Color(white: 0.12)))
+        // Logs.
+        ctx.fill(Draw.rect(244, 178, 44, 6, radius: 3), with: .color(col(Tones.wood)))
+        ctx.fill(Draw.rect(250, 173, 32, 6, radius: 3).applying(Draw.rotation(-8, around: 266, 176)),
+                 with: .color(col(Tones.pandaDark)))
+        // Flames.
+        for (i, (x, h)) in [(256.0, 18.0), (266.0, 24.0), (276.0, 16.0)].enumerated() {
+            let wobble = sin(t * (6 + Double(i)) + Double(i) * 2)
+            let height = h * (0.85 + 0.15 * wobble)
+            ctx.fill(Draw.ellipse(x, 176 - height / 2, 6, height / 2), with: .color(col(Tones.ember)))
+            ctx.fill(Draw.ellipse(x, 177 - height / 3, 3.5, height / 3), with: .color(col(Tones.honey)))
+        }
+        // Mantel.
+        ctx.fill(Draw.rect(212, 126, 108, 6, radius: 2), with: .color(col(Tones.logLine)))
     }
 
     private static func drawLights(_ ctx: GraphicsContext, t: Double, dark: Bool) {
@@ -65,9 +133,42 @@ enum RoomDrawer {
         }
     }
 
-    private static func drawWindow(_ ctx: GraphicsContext, dark: Bool) {
+    private static func drawWindow(_ ctx: GraphicsContext, dark: Bool, snowing: Bool = false, t: Double = 0) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
         ctx.fill(Draw.rect(34, 40, 96, 84, radius: 6), with: .color(col(Tones.wood)))
+        if snowing {
+            drawSnowyView(ctx, dark: dark, t: t)
+        } else {
+            drawSkyView(ctx, dark: dark)
+        }
+        var mullions = Path()
+        mullions.addPath(Draw.line(82, 46, 82, 118))
+        mullions.addPath(Draw.line(40, 82, 124, 82))
+        ctx.stroke(mullions, with: .color(col(Tones.wood)), lineWidth: 3)
+        ctx.fill(Draw.rect(28, 122, 108, 6, radius: 2), with: .color(col(Tones.wood)))
+    }
+
+    /// Snow falling past the window, with a drift on the sill.
+    private static func drawSnowyView(_ ctx: GraphicsContext, dark: Bool, t: Double) {
+        func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
+        let pane = Draw.rect(40, 46, 84, 72)
+        ctx.fill(pane, with: .color(col(Tones.winterSky)))
+        var inside = ctx
+        inside.clip(to: pane)
+        let snow = col(Tones.snow)
+        for i in 0..<22 {
+            let seed = Double(i)
+            let speed = 6 + (seed * 7).truncatingRemainder(dividingBy: 5)
+            let y = 40 + (seed * 13 + t * speed).truncatingRemainder(dividingBy: 84)
+            let x = 40 + (seed * 37).truncatingRemainder(dividingBy: 84) + 3 * sin(t * 0.8 + seed)
+            let r = 1.0 + (seed * 3).truncatingRemainder(dividingBy: 1.2)
+            inside.fill(Draw.ellipse(x, y, r, r), with: .color(snow))
+        }
+        inside.fill(Draw.ellipse(82, 120, 50, 8), with: .color(snow))
+    }
+
+    private static func drawSkyView(_ ctx: GraphicsContext, dark: Bool) {
+        func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
         ctx.fill(Draw.rect(40, 46, 84, 72), with: .color(col(Tones.sky)))
         if dark {
             ctx.fill(Draw.ellipse(100, 64, 10, 10), with: .color(col(Tones.honey)))
@@ -80,11 +181,6 @@ enum RoomDrawer {
             ctx.fill(Draw.ellipse(62, 78, 14, 6), with: .color(col(Tones.surface).opacity(0.85)))
             ctx.fill(Draw.ellipse(72, 74, 9, 6), with: .color(col(Tones.surface).opacity(0.85)))
         }
-        var mullions = Path()
-        mullions.addPath(Draw.line(82, 46, 82, 118))
-        mullions.addPath(Draw.line(40, 82, 124, 82))
-        ctx.stroke(mullions, with: .color(col(Tones.wood)), lineWidth: 3)
-        ctx.fill(Draw.rect(28, 122, 108, 6, radius: 2), with: .color(col(Tones.wood)))
     }
 
     private static func drawArt(_ ctx: GraphicsContext, dark: Bool) {

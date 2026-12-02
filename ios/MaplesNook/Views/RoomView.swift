@@ -7,7 +7,21 @@ struct RoomView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
+                PlusBanner()
+
+                Eyebrow("Rooms")
+                ForEach(RoomTheme.allCases) { theme in
+                    RoomThemeRow(theme: theme)
+                }
+
+                Eyebrow("Maple's outfits")
+                    .padding(.top, 6)
+                ForEach(Outfit.allCases) { outfit in
+                    OutfitRow(outfit: outfit)
+                }
+
                 Eyebrow("Companions")
+                    .padding(.top, 6)
                 ForEach(Companion.allCases) { companion in
                     CompanionRow(companion: companion)
                 }
@@ -64,7 +78,9 @@ private struct CompanionRow: View {
                 Text("\(companion.name) the \(companion.kind)")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(Theme.ink)
-                Text(companion.blurb).font(.caption).foregroundStyle(Theme.muted)
+                Text(owned ? companion.blurb : companion.blurb + " Or included with Nook Plus.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 0)
             action(owned: owned, chosen: chosen)
@@ -121,6 +137,160 @@ private struct CompanionRow: View {
                 model.say("That purchase didn't go through. Please try again in a moment.")
             }
         }
+    }
+}
+
+/// Invites people to try Nook Plus, or shows that they have it.
+private struct PlusBanner: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
+    @State private var managing = false
+
+    var body: some View {
+        if store.hasPlus {
+            HStack {
+                Label("You have Nook Plus", systemImage: "sparkles")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Theme.accent)
+                Spacer()
+                Button("Manage") { managing = true }
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Theme.accent)
+            }
+            .card()
+            .manageSubscriptionsSheet(isPresented: $managing)
+        } else {
+            Button {
+                model.showPlus = true
+            } label: {
+                HStack(spacing: 14) {
+                    RoomThumbnail(theme: .snowyCabin, outfit: .scarf)
+                        .frame(width: 104)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Try Nook Plus")
+                            .font(.display(20))
+                            .foregroundStyle(Theme.ink)
+                        Text("A snowy cabin, new music, Pip and Miso, and Maple's scarf. Free trial for new subscribers.")
+                            .font(.caption)
+                            .foregroundStyle(Theme.muted)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Theme.accent)
+                }
+                .padding(12)
+                .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Try Nook Plus")
+            .accessibilityAddTraits(.isButton)
+        }
+    }
+}
+
+/// A row for a room theme: Use, In use, or Plus.
+private struct RoomThemeRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
+    let theme: RoomTheme
+
+    var body: some View {
+        HStack(spacing: 12) {
+            RoomThumbnail(theme: theme)
+                .frame(width: 72)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(theme.name).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.ink)
+                Text(theme.blurb).font(.caption).foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 0)
+            Group {
+                if model.room == theme {
+                    Text("In use")
+                        .foregroundStyle(Theme.accent)
+                        .frame(minWidth: 70)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityLabel("\(theme.name) is in use")
+                } else if store.canUse(theme) {
+                    Button("Use") { model.chooseRoom(theme) }
+                        .foregroundStyle(Theme.ink)
+                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+                        .buttonStyle(RowButtonStyle())
+                        .accessibilityLabel("Use \(theme.name)")
+                } else {
+                    PlusLockButton(label: "\(theme.name) needs Nook Plus")
+                }
+            }
+            .font(.system(size: 13, weight: .bold))
+        }
+        .padding(10)
+        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// A row for one of Maple's outfits: Wear, Take off, or Plus.
+private struct OutfitRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
+    let outfit: Outfit
+
+    var body: some View {
+        HStack(spacing: 12) {
+            CompanionPortrait(companion: .maple, outfit: outfit)
+                .frame(width: 44, height: 44)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(outfit.name).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.ink)
+                Text(outfit.blurb).font(.caption).foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 0)
+            Group {
+                if model.outfit == outfit {
+                    Button("Take off") { model.wear(nil) }
+                        .foregroundStyle(Theme.accent)
+                        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .buttonStyle(RowButtonStyle())
+                        .accessibilityLabel("Take off \(outfit.name)")
+                } else if store.canUse(outfit) {
+                    Button("Wear") { model.wear(outfit) }
+                        .foregroundStyle(Theme.ink)
+                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+                        .buttonStyle(RowButtonStyle())
+                        .accessibilityLabel("Wear \(outfit.name)")
+                } else {
+                    PlusLockButton(label: "\(outfit.name) needs Nook Plus")
+                }
+            }
+            .font(.system(size: 13, weight: .bold))
+        }
+        .padding(10)
+        .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// "Plus" with a lock; opens the Nook Plus screen.
+private struct PlusLockButton: View {
+    @Environment(AppModel.self) private var model
+    let label: String
+
+    var body: some View {
+        Button {
+            model.showPlus = true
+        } label: {
+            Label("Plus", systemImage: "lock.fill")
+                .labelStyle(.titleAndIcon)
+        }
+        .foregroundStyle(Theme.accent)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.accent, lineWidth: 1.5))
+        .buttonStyle(RowButtonStyle())
+        .accessibilityLabel(label)
     }
 }
 

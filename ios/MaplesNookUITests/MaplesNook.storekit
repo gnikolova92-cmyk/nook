@@ -1,50 +1,106 @@
 {
-  "identifier" : "5C1E7A42",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
+  "identifier": "5C1E7A42",
+  "nonRenewingSubscriptions": [],
+  "products": [
     {
-      "displayPrice" : "1.99",
-      "familyShareable" : true,
-      "internalID" : "6740000001",
-      "localizations" : [
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000001",
+      "localizations": [
         {
-          "description" : "Pip the hedgehog moves into your nook as a focus companion.",
-          "displayName" : "Pip the hedgehog",
-          "locale" : "en_US"
+          "description": "Pip the hedgehog moves into your nook as a focus companion.",
+          "displayName": "Pip the hedgehog",
+          "locale": "en_US"
         }
       ],
-      "productID" : "com.gabby.maplesnook.pip",
-      "referenceName" : "Pip the hedgehog",
-      "type" : "NonConsumable"
+      "productID": "com.gabby.maplesnook.pip",
+      "referenceName": "Pip the hedgehog",
+      "type": "NonConsumable"
     },
     {
-      "displayPrice" : "1.99",
-      "familyShareable" : true,
-      "internalID" : "6740000002",
-      "localizations" : [
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000002",
+      "localizations": [
         {
-          "description" : "Miso the cat moves into your nook as a focus companion.",
-          "displayName" : "Miso the cat",
-          "locale" : "en_US"
+          "description": "Miso the cat moves into your nook as a focus companion.",
+          "displayName": "Miso the cat",
+          "locale": "en_US"
         }
       ],
-      "productID" : "com.gabby.maplesnook.miso",
-      "referenceName" : "Miso the cat",
-      "type" : "NonConsumable"
+      "productID": "com.gabby.maplesnook.miso",
+      "referenceName": "Miso the cat",
+      "type": "NonConsumable"
     }
   ],
-  "settings" : {
-    "_failTransactionsEnabled" : false,
-    "_locale" : "en_US",
-    "_storefront" : "USA"
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
   },
-  "subscriptionGroups" : [
-
+  "subscriptionGroups": [
+    {
+      "id": "21482001",
+      "localizations": [],
+      "name": "Nook Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6740000003",
+          "introductoryOffer": {
+            "internalID": "6740000013",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Every room, focus track, companion and outfit.",
+              "displayName": "Nook Plus Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.gabby.maplesnook.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Nook Plus Monthly",
+          "subscriptionGroupID": "21482001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6740000004",
+          "introductoryOffer": {
+            "internalID": "6740000014",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Every room, focus track, companion and outfit.",
+              "displayName": "Nook Plus Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.gabby.maplesnook.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Nook Plus Yearly",
+          "subscriptionGroupID": "21482001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
   ],
-  "version" : {
-    "major" : 3,
-    "minor" : 0
+  "version": {
+    "major": 3,
+    "minor": 0
   }
 }

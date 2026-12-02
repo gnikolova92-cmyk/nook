@@ -20,7 +20,8 @@ Fill in the parts in [square brackets].
 
 - **Price:** Free
 - **Availability:** all countries or regions
-- **In-app purchases:** Pip the hedgehog and Miso the cat, $1.99 each (see the in-app purchase steps in our chat or `ios/README.md`)
+- **In-app purchases:** Pip the hedgehog and Miso the cat, $1.99 each (non-consumable)
+- **Subscription:** Nook Plus, monthly $2.99 or yearly $19.99, each with a 1-week free trial (see "Nook Plus" below)
 
 ## App Privacy (App Store Connect → App Privacy)
 
@@ -68,6 +69,14 @@ ALWAYS WITHIN REACH
 FRIENDS FOR THE NOOK
 Maple comes with the app. Pip the hedgehog and Miso the cat can move in as one-time purchases, each with their own look and lines.
 
+NOOK PLUS (OPTIONAL)
+Nook Plus adds the Snowy cabin room with a crackling fire, Fireplace and Ocean waves focus music, Maple's cozy scarf, and Pip and Miso, plus new rooms, music and outfits as they arrive. Everything else in Maple's Nook is free.
+
+Nook Plus is an auto-renewing subscription, monthly or yearly, with a free trial for new subscribers. Payment is charged to your Apple ID when you confirm (after the trial, if you have one). It renews automatically unless you turn off auto-renew at least 24 hours before the end of the current period. Manage or cancel it anytime in your Apple ID settings.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://claude.ai/artifact/73WzMoWzgai5dAoD6VQbsm
+
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Everything you enter stays on your iPhone.
 
@@ -111,6 +120,7 @@ Manually release this version (so you choose the launch moment after approval).
   > Maple's Nook is a focus timer. No account or sign-in is needed.
   > To try a full round quickly, choose 5 min on the Focus tab and press Start.
   > In-app purchases: open the Room tab. Pip the hedgehog and Miso the cat are one-time purchases that unlock extra companions. "Restore purchases" is in the same tab.
+  > Subscription: "Try Nook Plus" at the top of the Room tab opens the Nook Plus screen (monthly or yearly, 1-week free trial). Items marked Plus also open it.
   > The Lock Screen timer appears while a round runs, and widgets can be added from the Home Screen.
 
 - **In-app purchases:** add Pip and Miso to this version's submission (section "In-App Purchases and Subscriptions").
@@ -121,7 +131,33 @@ Already answered in the app: it uses no non-exempt encryption, so App Store Conn
 
 ## Terms of use
 
-Not needed. Apple's standard license agreement (EULA) applies to every app unless you provide your own, and one-time purchases don't require a terms link. (Auto-renewing subscriptions would.)
+Needed now that Nook Plus is a subscription. Maple's Nook uses **Apple's standard license agreement (EULA)** as its Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+It's linked in three places, which is what App Review checks for:
+1. The **app's paywall** (Terms of Service and Privacy Policy links under the plans)
+2. The **App Store description** (last lines above)
+3. The **privacy page**, which has a Terms of Use section
+
+In App Store Connect → App Information → **License Agreement**, leave Apple's standard agreement selected.
+
+## Nook Plus (App Store Connect → Monetization → Subscriptions)
+
+1. **Create a subscription group** named `Nook Plus`. Add an App Store localization: display name `Nook Plus`.
+2. **Add two subscriptions** to it:
+
+   | | Monthly | Yearly |
+   | --- | --- | --- |
+   | Reference name | Nook Plus Monthly | Nook Plus Yearly |
+   | Product ID (must match exactly) | `com.gabby.maplesnook.plus.monthly` | `com.gabby.maplesnook.plus.yearly` |
+   | Duration | 1 month | 1 year |
+   | Price | $2.99 | $19.99 |
+   | Display name | Nook Plus Monthly | Nook Plus Yearly |
+   | Description | Every room, focus track, companion and outfit. | Every room, focus track, companion and outfit. |
+
+3. For each, under **Subscription Prices → Introductory Offers**, add a **Free trial** of **1 week** for all countries.
+4. **Review information:** screenshot of the Nook Plus screen (open it from the Room tab) and the note:
+   > Nook Plus unlocks the Snowy cabin room, Fireplace and Ocean waves music, Maple's scarf, and Pip and Miso. Open the Room tab and tap "Try Nook Plus", or tap any item marked Plus.
+5. Add both subscriptions to the version you submit (section "In-App Purchases and Subscriptions"), together with Pip and Miso.
 
 ## Making screenshots
 

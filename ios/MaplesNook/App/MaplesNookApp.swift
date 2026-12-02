@@ -72,6 +72,9 @@ struct RootView: View {
         .sheet(item: $model.reward) { reward in
             CompleteSheet(reward: reward)
         }
+        .sheet(isPresented: $model.showPlus) {
+            PlusPaywall()
+        }
         .fullScreenCover(isPresented: Binding(
             get: { !model.state.introSeen },
             set: { presented in if !presented { model.state.introSeen = true } }
@@ -103,8 +106,12 @@ struct RootView: View {
     }
 
     private func keepChosenFriendOwned() {
-        if store.isReady && !store.owns(model.companion) {
+        guard store.isReady else { return }
+        if !store.owns(model.companion) {
             model.state.chosenCompanion = nil
+        }
+        if !store.hasPlus {
+            model.dropPlusContent()
         }
     }
 }

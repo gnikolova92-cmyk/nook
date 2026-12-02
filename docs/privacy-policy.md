@@ -23,6 +23,14 @@ This information is never sent to us or to anyone else. Deleting the app deletes
 
 Pip and Miso are optional in-app purchases. Purchases are handled entirely by Apple through the App Store. We do not receive or store your payment details, name or Apple ID. Apple's privacy policy applies to purchases: https://www.apple.com/legal/privacy/
 
+## Nook Plus subscription
+
+Nook Plus is an optional auto-renewing subscription sold through Apple. Apple handles billing, renewals and cancellations; we don't receive your payment details or Apple ID. You can manage or cancel it anytime in your Apple ID settings.
+
+## Terms of Use
+
+Maple's Nook is licensed under Apple's standard license agreement: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## Notifications
 
 If you allow notifications, the app schedules a local reminder on your device when a focus round or break ends. No information leaves your device for this.

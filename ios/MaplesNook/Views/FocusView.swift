@@ -112,6 +112,7 @@ private struct SetupPanel: View {
 /// Focus music and chime settings, under the session lengths.
 private struct SoundsCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(Store.self) private var store
 
     var body: some View {
         @Bindable var model = model
@@ -122,10 +123,20 @@ private struct SoundsCard: View {
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Picker("Focus music", selection: $model.state.focusMusic) {
+                Picker("Focus music", selection: Binding(
+                    get: { model.state.focusMusic },
+                    set: { track in
+                        // Plus tracks open the Nook Plus screen instead of playing.
+                        if let track, !store.canUse(track) {
+                            model.showPlus = true
+                        } else {
+                            model.state.focusMusic = track
+                        }
+                    }
+                )) {
                     Text("Off").tag(FocusMusic?.none)
                     ForEach(FocusMusic.allCases) { track in
-                        Text(track.name).tag(Optional(track))
+                        Text(store.canUse(track) ? track.name : "\(track.name) · Plus").tag(Optional(track))
                     }
                 }
                 .pickerStyle(.menu)

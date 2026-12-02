@@ -8,6 +8,8 @@ Writes:
   break-done.wav   softer chime when a break ends
   cozy-keys.m4a    focus music: soft piano over warm chords, 64 s seamless loop
   rainy-window.m4a focus music: gentle rain with a quiet pad, 60 s seamless loop
+  fireplace.m4a    focus music (Nook Plus): crackling fire with a warm hum, 60 s seamless loop
+  ocean-waves.m4a  focus music (Nook Plus): slow waves on a quiet beach, 64 s seamless loop
 """
 
 import os
@@ -235,6 +237,72 @@ def rainy_window():
     return normalize(mix, -7.0)
 
 
+def fireplace():
+    length = 60.0
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    # Low, warm rumble of the fire: brown-ish noise, circular so the loop is seamless.
+    white = rng.standard_normal((n, 2))
+    spec = np.fft.rfft(white, axis=0)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    freqs[0] = 1
+    spec *= (1 / freqs)[:, None]
+    rumble = lowpass(np.fft.irfft(spec, n=n, axis=0), 400)
+    rumble /= np.max(np.abs(rumble))
+    breathe = 0.85 + 0.15 * np.sin(2 * np.pi * t / length * 4)
+    rumble *= breathe[:, None] * 0.45
+    # Crackles: short bright pops, sometimes in little bursts.
+    crackle = np.zeros((n, 2))
+    for _ in range(int(length * 9)):
+        start = rng.uniform(0, length)
+        for burst in range(1 if rng.random() < 0.7 else int(rng.integers(2, 5))):
+            dn = int(rng.uniform(0.002, 0.012) * SR)
+            dt = np.arange(dn) / SR
+            pop = rng.standard_normal(dn) * np.exp(-dt / rng.uniform(0.0008, 0.003))
+            place_looped(crackle, start + burst * rng.uniform(0.01, 0.05), pop,
+                         rng.uniform(0.05, 0.25), pan=rng.uniform(-0.6, 0.6))
+    crackle = lowpass(crackle, 6000)
+    # A soft, low drone so it feels warm rather than empty.
+    pad = np.zeros((n, 2))
+    for i, chord in enumerate([[43, 50, 55, 59], [40, 47, 52, 55]] * 2):
+        for note in chord:
+            place_looped(pad, i * 15, pad_note(hz(note), 17, 4, 4), 0.035, pan=rng.uniform(-0.3, 0.3))
+    pad = lowpass(pad, 900)
+    mix = rumble + crackle + reverb(pad, 3.0, 0.4, circular=True)
+    return normalize(mix, -7.0)
+
+
+def ocean_waves():
+    length = 64.0
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    white = rng.standard_normal((n, 2))
+    spec = np.fft.rfft(white, axis=0)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    freqs[0] = 1
+    spec *= (1 / np.sqrt(freqs))[:, None]
+    surf = np.fft.irfft(spec, n=n, axis=0)
+    surf = lowpass(surf, 1800)
+    surf /= np.max(np.abs(surf))
+    # Eight waves per loop (8 s each): a slow swell, a soft crash, then a long hiss back out.
+    phase = (t / 8.0) % 1.0
+    wave_env = np.where(phase < 0.55, (phase / 0.55) ** 2, ((1 - phase) / 0.45) ** 1.5)
+    # The two ears hear the waves slightly apart, like a real beach.
+    left = 0.15 + 0.85 * wave_env
+    right = 0.15 + 0.85 * np.roll(wave_env, int(0.35 * SR))
+    surf[:, 0] *= left
+    surf[:, 1] *= right
+    surf *= 0.5
+    # Gentle low pad underneath: Dmaj9 then Bm11.
+    pad = np.zeros((n, 2))
+    for i, chord in enumerate([[50, 57, 61, 64, 66], [47, 54, 57, 61, 64]] * 2):
+        for note in chord:
+            place_looped(pad, i * 16, pad_note(hz(note), 18, 5, 5), 0.03, pan=rng.uniform(-0.3, 0.3))
+    pad = lowpass(pad, 1200)
+    mix = surf + reverb(pad, 3.5, 0.45, circular=True)
+    return normalize(mix, -7.0)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(out, exist_ok=True)
@@ -242,6 +310,8 @@ def main():
     write_wav(os.path.join(out, "break-done.wav"), break_done())
     write_m4a(os.path.join(out, "cozy-keys.m4a"), cozy_keys())
     write_m4a(os.path.join(out, "rainy-window.m4a"), rainy_window())
+    write_m4a(os.path.join(out, "fireplace.m4a"), fireplace())
+    write_m4a(os.path.join(out, "ocean-waves.m4a"), ocean_waves())
     for name in sorted(os.listdir(out)):
         print(name, os.path.getsize(os.path.join(out, name)), "bytes")
 

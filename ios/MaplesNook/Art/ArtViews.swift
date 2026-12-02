@@ -11,6 +11,8 @@ struct RoomScene: View {
         let shown = model.shownDecorations
         let mode = model.mode
         let companion = model.companion
+        let theme = model.room
+        let outfit = model.outfit
         let dark = scheme == .dark
         let still = reduceMotion
 
@@ -20,7 +22,8 @@ struct RoomScene: View {
                 let scale = size.width / RoomDrawer.size.width
                 ctx.scaleBy(x: scale, y: scale)
                 let t = still ? 0 : timeline.date.timeIntervalSinceReferenceDate
-                RoomDrawer.draw(in: ctx, shown: shown, companion: companion, mode: mode, time: t, dark: dark)
+                RoomDrawer.draw(in: ctx, shown: shown, companion: companion, theme: theme, outfit: outfit,
+                                mode: mode, time: t, dark: dark)
             }
         }
         .aspectRatio(RoomDrawer.size.width / RoomDrawer.size.height, contentMode: .fit)
@@ -57,6 +60,7 @@ struct MapleView: View {
 /// A companion on its own, for lists. Still, so long lists stay light.
 struct CompanionPortrait: View {
     let companion: Companion
+    var outfit: Outfit? = nil
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -66,8 +70,29 @@ struct CompanionPortrait: View {
             var ctx = context
             ctx.translateBy(x: size.width / 2, y: size.height / 2 + 58 * s)
             ctx.scaleBy(x: s, y: s)
-            CompanionDrawer.draw(companion, in: ctx, mode: .idle, time: 0, dark: dark)
+            CompanionDrawer.draw(companion, in: ctx, mode: .idle, time: 0, dark: dark, outfit: outfit)
         }
+        .accessibilityHidden(true)
+    }
+}
+
+/// A small, still picture of a room theme, for the Room tab.
+struct RoomThumbnail: View {
+    let theme: RoomTheme
+    var outfit: Outfit? = nil
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let dark = scheme == .dark
+        Canvas { context, size in
+            var ctx = context
+            let s = size.width / RoomDrawer.size.width
+            ctx.scaleBy(x: s, y: s)
+            RoomDrawer.draw(in: ctx, shown: [.window, .rug, .plant], companion: .maple, theme: theme,
+                            outfit: outfit, mode: .idle, time: 2, dark: dark)
+        }
+        .aspectRatio(RoomDrawer.size.width / RoomDrawer.size.height, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         .accessibilityHidden(true)
     }
 }

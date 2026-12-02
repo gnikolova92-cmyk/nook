@@ -55,6 +55,52 @@ final class StoreTests: XCTestCase {
         XCTAssertFalse(store.owns(.miso))
     }
 
+    func testNookPlusUnlocksEverythingPlus() {
+        let store = Store()
+        store.simulatePurchases([PlusPlan.yearly.rawValue])
+        XCTAssertTrue(store.hasPlus)
+        XCTAssertTrue(store.owns(.pip))
+        XCTAssertTrue(store.owns(.miso))
+        XCTAssertTrue(store.canUse(RoomTheme.snowyCabin))
+        XCTAssertTrue(store.canUse(FocusMusic.fireplace))
+        XCTAssertTrue(store.canUse(Outfit.scarf))
+    }
+
+    func testWithoutPlusOnlyFreeThingsAreOpen() {
+        let store = Store()
+        store.simulatePurchases([])
+        XCTAssertFalse(store.hasPlus)
+        XCTAssertFalse(store.owns(.pip))
+        XCTAssertTrue(store.canUse(RoomTheme.nook))
+        XCTAssertFalse(store.canUse(RoomTheme.snowyCabin))
+        XCTAssertTrue(store.canUse(FocusMusic.cozyKeys))
+        XCTAssertFalse(store.canUse(FocusMusic.oceanWaves))
+        XCTAssertFalse(store.canUse(Outfit.scarf))
+    }
+
+    func testBuyingOnlyPipDoesNotUnlockPlus() {
+        let store = Store()
+        store.simulatePurchases(["com.gabby.maplesnook.pip"])
+        XCTAssertTrue(store.owns(.pip))
+        XCTAssertFalse(store.owns(.miso))
+        XCTAssertFalse(store.hasPlus)
+    }
+
+    func testEndingPlusGoesBackToFreeThings() {
+        let model = AppModel()
+        model.state.chosenRoom = .snowyCabin
+        model.state.focusMusic = .fireplace
+        model.state.chosenOutfit = .scarf
+        model.dropPlusContent()
+        XCTAssertEqual(model.room, .nook)
+        XCTAssertNil(model.state.focusMusic)
+        XCTAssertNil(model.outfit)
+
+        model.state.focusMusic = .cozyKeys
+        model.dropPlusContent()
+        XCTAssertEqual(model.state.focusMusic, .cozyKeys, "Free music should stay")
+    }
+
     func testChoosingAFriendMovesThemIn() {
         let model = AppModel()
         model.choose(.pip)

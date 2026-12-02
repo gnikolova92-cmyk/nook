@@ -5,7 +5,7 @@ import SwiftUI
 enum MapleDrawer {
     enum EyeStyle { case open, closed, happy }
 
-    static func draw(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool) {
+    static func draw(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool, outfit: Outfit? = nil) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
 
         var ctx = base
@@ -44,6 +44,7 @@ enum MapleDrawer {
         }
 
         drawHead(in: body, mode: mode, t: t, dark: dark)
+        if outfit == .scarf { drawScarf(in: body, t: t, dark: dark) }
 
         if mode == .focus { drawBook(in: body, dark: dark) }
         if mode == .rest { drawBamboo(in: body, dark: dark) }
@@ -144,6 +145,28 @@ enum MapleDrawer {
             }
             ctx.stroke(p, with: .color(ink), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
         }
+    }
+
+    /// A striped knit scarf around the neck, with one end hanging down.
+    private static func drawScarf(in ctx: GraphicsContext, t: Double, dark: Bool) {
+        let red = Tones.scarf.on(dark: dark)
+        let cream = Tones.pandaWhite.on(dark: dark)
+        // Hanging end, swaying a little.
+        var end = ctx
+        end.rotate(2 * sin(t * 2 * .pi / 4), around: 12, -34)
+        let tail = Draw.rect(8, -36, 10, 24, radius: 3)
+        end.fill(tail, with: .color(red))
+        var tailStripes = Path()
+        for y in [-28.0, -21.0] { tailStripes.addPath(Draw.line(8, y, 18, y)) }
+        end.stroke(tailStripes, with: .color(cream), lineWidth: 2.5)
+        // Wrap around the neck.
+        let wrap = Draw.rect(-25, -41, 50, 10, radius: 5)
+        ctx.fill(wrap, with: .color(red))
+        var stripes = Path()
+        for x in [-15.0, -3.0, 9.0, 20.0] { stripes.addPath(Draw.line(x, -41, x - 2, -31)) }
+        var striped = ctx
+        striped.clip(to: wrap)
+        striped.stroke(stripes, with: .color(cream), lineWidth: 3)
     }
 
     static func drawBook(in ctx: GraphicsContext, dark: Bool, paw: Tone = Tones.pandaDark) {

@@ -101,6 +101,7 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 - Home Screen widgets: small (Maple, minutes today, streak) and medium (adds this week's bars)
 - Lock Screen widgets: round (minutes today), rectangular (minutes and streak) and one-line
 - Pip the hedgehog and Miso the cat as one-time in-app purchases, each with their own look and lines, plus Restore purchases
+- Nook Plus subscription (monthly or yearly, 1-week free trial) through Apple's subscription screen: Snowy cabin room, Fireplace and Ocean waves music, Maple's scarf, and Pip and Miso. Plus items show a lock and open the paywall; if Plus ends, the app quietly goes back to the free room, music and outfit
 - Optional focus music (Cozy keys, Rainy window) during rounds, with a mute button; it keeps playing with the phone locked and mixes with other audio
 - A happy chime when a round ends (and a softer one after a break), also used as the notification sound; it can be turned off
 - A notification when a round ends while the app is in the background

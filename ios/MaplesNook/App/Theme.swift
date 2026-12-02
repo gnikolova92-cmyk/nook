@@ -58,6 +58,19 @@ enum Tones {
     static let hog = Tone(light: 0x8C6649, dark: 0x86624A)
     static let hogDark = Tone(light: 0x664833, dark: 0x5A3F2D)
     static let hogFace = Tone(light: 0xF3DDBB, dark: 0xE9CFA9)
+    // Snowy cabin
+    static let logWall = Tone(light: 0xC0946A, dark: 0x5C4030)
+    static let logLine = Tone(light: 0x9E7350, dark: 0x45301F)
+    static let cabinFloor = Tone(light: 0x8F6A4B, dark: 0x3E2B1F)
+    static let cabinFloorLine = Tone(light: 0x765639, dark: 0x302117)
+    static let winterSky = Tone(light: 0xC8D7EC, dark: 0x1A2348)
+    static let snow = Tone(light: 0xFFFFFF, dark: 0xE4E9F5)
+    static let stone = Tone(light: 0xA19FAB, dark: 0x5F5D6B)
+    static let stoneDark = Tone(light: 0x7C7A86, dark: 0x45434F)
+    static let flame = Tone(light: 0xF07A2A, dark: 0xF08A3A)
+    static let ember = Tone(light: 0xD8452B, dark: 0xD8553B)
+    // Maple's scarf
+    static let scarf = Tone(light: 0xC9443F, dark: 0xB94440)
 }
 
 enum Theme {
