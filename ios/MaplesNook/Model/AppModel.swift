@@ -135,6 +135,8 @@ final class AppModel {
     init() {
         // A round never survives a relaunch, so clear any Lock Screen timer left behind.
         FocusLiveActivity.endAll()
+        // Greet with the chosen companion's own line, not Maple's.
+        defer { speech = companion.lines.idle[0] }
         if Self.isScreenshotMode {
             state = Self.screenshotState()
             return
