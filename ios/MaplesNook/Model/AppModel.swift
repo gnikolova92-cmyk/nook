@@ -102,9 +102,22 @@ final class AppModel {
         #endif
     }
 
+    /// Debug builds launched with `-screenshots` get a lived-in nook for App Store screenshots.
+    static var isScreenshotMode: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-screenshots")
+        #else
+        return false
+        #endif
+    }
+
     init() {
         // A round never survives a relaunch, so clear any Lock Screen timer left behind.
         FocusLiveActivity.endAll()
+        if Self.isScreenshotMode {
+            state = Self.screenshotState()
+            return
+        }
         if Self.isUITesting {
             UserDefaults.standard.removeObject(forKey: Self.storeKey)
             WidgetSnapshot.clear()
@@ -121,7 +134,33 @@ final class AppModel {
         }
     }
 
+    /// A week of focus, a decorated room and a task broken into steps, for App Store screenshots.
+    private static func screenshotState() -> SavedState {
+        var s = SavedState()
+        s.introSeen = true
+        s.demoSpeed = true
+        s.treats = 245
+        s.owned = Set(Decoration.allCases)
+        s.task = "Finish history essay intro"
+        s.tag = .study
+        s.minutes = 25
+        s.steps = FocusTag.study.stepTemplates.map {
+            TaskStep(text: $0.replacingOccurrences(of: "{x}", with: "history essay intro"))
+        }
+        s.steps[0].done = true
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: .now)
+        let week: [(Int, Int, FocusTag)] = [(6, 45, .study), (5, 25, .work), (4, 75, .study), (3, 50, .creative),
+                                           (2, 30, .chores), (1, 60, .work), (0, 50, .study)]
+        for (daysAgo, minutes, tag) in week {
+            let day = cal.date(byAdding: .day, value: -daysAgo, to: today)!.addingTimeInterval(10 * 3600)
+            s.sessions.append(FocusSession(minutes: minutes, tag: tag, date: day))
+        }
+        return s
+    }
+
     func save() {
+        if Self.isScreenshotMode { return }
         if let data = try? JSONEncoder().encode(state) {
             UserDefaults.standard.set(data, forKey: Self.storeKey)
         }

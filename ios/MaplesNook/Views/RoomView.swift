@@ -100,7 +100,7 @@ private struct CompanionRow: View {
                 .disabled(store.isBusy)
                 .accessibilityLabel("Buy \(companion.name) for \(product.displayPrice)")
         } else {
-            Text(store.isReady ? "Unavailable" : "Loading…")
+            Text(store.isReady ? "Coming soon" : "Loading…")
                 .foregroundStyle(Theme.muted)
                 .frame(minWidth: 70)
                 .padding(.horizontal, 10)

@@ -205,6 +205,44 @@ final class FocusRoundUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Choose Pip"].exists, "Pip should stay unlocked after switching")
     }
 
+    /// App Store screenshots. Skipped in normal runs; run with
+    /// TEST_RUNNER_APPSTORE_SCREENSHOTS=1 and TEST_RUNNER_SCREENSHOT_DIR set.
+    @MainActor
+    func testAppStoreScreenshots() throws {
+        guard ProcessInfo.processInfo.environment["APPSTORE_SCREENSHOTS"] == "1" else {
+            throw XCTSkip("Only runs when making App Store screenshots.")
+        }
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshots"]
+        app.launch()
+
+        let start = app.buttons["Start focusing with Maple"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        sleep(2)
+        snap(app, "appstore-1-nook")
+
+        start.tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        sleep(3)
+        snap(app, "appstore-2-focusing")
+
+        let breakButton = app.buttons["Take a 5-minute break"]
+        XCTAssertTrue(breakButton.waitForExistence(timeout: 40))
+        sleep(1)
+        snap(app, "appstore-3-reward")
+
+        breakButton.tap()
+        XCTAssertTrue(app.buttons["End"].waitForExistence(timeout: 5))
+        sleep(1)
+        snap(app, "appstore-4-break")
+        app.buttons["End"].tap()
+
+        let journeyTab = app.tabBars.buttons["Journey"].exists ? app.tabBars.buttons["Journey"] : app.buttons["Journey"].firstMatch
+        journeyTab.tap()
+        sleep(2)
+        snap(app, "appstore-5-journey")
+    }
+
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.
     @MainActor
     private func snap(_ source: XCUIScreenshotProviding, _ name: String) {
