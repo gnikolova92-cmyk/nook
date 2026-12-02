@@ -150,6 +150,7 @@ final class AppModel {
         s.task = "Finish history essay intro"
         s.tag = .study
         s.minutes = 25
+        s.focusMusic = .cozyKeys
         s.steps = FocusTag.study.stepTemplates.map {
             TaskStep(text: $0.replacingOccurrences(of: "{x}", with: "history essay intro"))
         }
