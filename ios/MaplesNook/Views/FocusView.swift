@@ -72,9 +72,6 @@ private struct SetupPanel: View {
                     }
                 }
 
-                Text("Steps come from simple templates for now. Later, AI can tailor them to your task.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.muted)
             }
             .card()
 
