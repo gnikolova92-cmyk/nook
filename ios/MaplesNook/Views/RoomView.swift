@@ -184,9 +184,8 @@ private struct PlusBanner: View {
                 .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
             .buttonStyle(.plain)
-            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Try Nook Plus")
-            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("A snowy cabin, new music, Pip and Miso, and Maple's scarf.")
         }
     }
 }
