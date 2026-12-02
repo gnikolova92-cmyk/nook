@@ -103,12 +103,14 @@ Manually release this version (so you choose the launch moment after approval).
 ## Screenshots
 
 - **Required size:** iPhone 6.9" display, 1320 × 2868 pixels (portrait). App Store Connect scales them down for smaller iPhones.
-- **How many:** 3 to 10. We have 5, in this order:
+- **How many:** 3 to 10. We have 7, in this order:
   1. The nook with a task broken into tiny steps
   2. Focusing: Maple reading, the timer and the current step
   3. Round complete: treats earned
   4. Break: Maple snacking on bamboo
   5. Journey: the week's focus and where it went
+  6. Sounds: focus music (Cozy keys) and the happy chime
+  7. Nook Plus: focusing in the Snowy cabin, Maple in her scarf, Fireplace playing
 - **Where:** made on your Mac by the UI test `testAppStoreScreenshots` (see "Making screenshots" below).
 
 ## App Review Information

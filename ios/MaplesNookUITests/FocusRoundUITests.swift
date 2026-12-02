@@ -311,6 +311,19 @@ final class FocusRoundUITests: XCTestCase {
         app.scrollViews.firstMatch.swipeUp()
         sleep(2)
         snap(app, "appstore-6-sounds")
+        app.terminate()
+
+        // 7: Nook Plus: focusing in the Snowy cabin, Maple in her scarf, Fireplace playing.
+        let plus = XCUIApplication()
+        plus.launchArguments = ["-screenshots", "-screenshotsPlus"]
+        plus.launch()
+        let plusStart = plus.buttons["Start focusing with Maple"]
+        XCTAssertTrue(plusStart.waitForExistence(timeout: 10))
+        plusStart.tap()
+        XCTAssertTrue(plus.buttons["Pause"].waitForExistence(timeout: 5))
+        sleep(3)
+        snap(plus, "appstore-7-plus-cabin")
+        plus.buttons["End"].tap()
     }
 
     /// Saves a screenshot in the test results, and to SCREENSHOT_DIR when it is set.

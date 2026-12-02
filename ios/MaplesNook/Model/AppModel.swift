@@ -123,6 +123,15 @@ final class AppModel {
         #endif
     }
 
+    /// With `-screenshots -screenshotsPlus`: the Snowy cabin, the scarf and Fireplace music.
+    static var isScreenshotPlus: Bool {
+        #if DEBUG
+        return isScreenshotMode && ProcessInfo.processInfo.arguments.contains("-screenshotsPlus")
+        #else
+        return false
+        #endif
+    }
+
     init() {
         // A round never survives a relaunch, so clear any Lock Screen timer left behind.
         FocusLiveActivity.endAll()
@@ -157,6 +166,11 @@ final class AppModel {
         s.tag = .study
         s.minutes = 25
         s.focusMusic = .cozyKeys
+        if isScreenshotPlus {
+            s.chosenRoom = .snowyCabin
+            s.chosenOutfit = .scarf
+            s.focusMusic = .fireplace
+        }
         s.steps = FocusTag.study.stepTemplates.map {
             TaskStep(text: $0.replacingOccurrences(of: "{x}", with: "history essay intro"))
         }

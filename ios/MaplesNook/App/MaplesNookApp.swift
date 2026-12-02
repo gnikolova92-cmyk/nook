@@ -106,7 +106,8 @@ struct RootView: View {
     }
 
     private func keepChosenFriendOwned() {
-        guard store.isReady else { return }
+        // Screenshot mode shows Plus content without a subscription.
+        guard store.isReady, !AppModel.isScreenshotMode else { return }
         if !store.owns(model.companion) {
             model.state.chosenCompanion = nil
         }
