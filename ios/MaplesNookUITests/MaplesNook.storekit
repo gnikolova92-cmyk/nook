@@ -64,7 +64,7 @@
               "locale": "en_US"
             }
           ],
-          "productID": "com.gabby.maplesnook.plus.monthly",
+          "productID": "com.gabby.maplesnook.nookplus.monthly",
           "recurringSubscriptionPeriod": "P1M",
           "referenceName": "Nook Plus Monthly",
           "subscriptionGroupID": "21482001",
@@ -90,7 +90,7 @@
               "locale": "en_US"
             }
           ],
-          "productID": "com.gabby.maplesnook.plus.yearly",
+          "productID": "com.gabby.maplesnook.nookplus.yearly",
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Nook Plus Yearly",
           "subscriptionGroupID": "21482001",

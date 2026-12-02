@@ -170,8 +170,8 @@ enum Outfit: String, CaseIterable, Codable, Identifiable {
 
 /// The Nook Plus subscriptions. These must match App Store Connect.
 enum PlusPlan: String, CaseIterable {
-    case monthly = "com.gabby.maplesnook.plus.monthly"
-    case yearly = "com.gabby.maplesnook.plus.yearly"
+    case monthly = "com.gabby.maplesnook.nookplus.monthly"
+    case yearly = "com.gabby.maplesnook.nookplus.yearly"
 
     static var productIDs: [String] { allCases.map(\.rawValue) }
 }
