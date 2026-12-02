@@ -267,6 +267,37 @@ final class FocusRoundUITests: XCTestCase {
         snap(app, "16-plus-paywall")
     }
 
+    /// A paced walk-through for the App Store preview video, recorded with `simctl io recordVideo`.
+    /// Skipped in normal runs; run with TEST_RUNNER_APPSTORE_PREVIEW=1.
+    @MainActor
+    func testAppStorePreviewWalkthrough() throws {
+        guard ProcessInfo.processInfo.environment["APPSTORE_PREVIEW"] == "1" else {
+            throw XCTSkip("Only runs when recording the App Store preview.")
+        }
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshots"]
+        app.launch()
+        let start = app.buttons["Start focusing with Maple"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        // Marks where the video should begin; the recording script reads it from the log.
+        print("PREVIEW_START \(Date().timeIntervalSince1970)")
+        sleep(3)                                  // the nook and the task's tiny steps
+        app.buttons["5 minutes"].tap()
+        sleep(1)
+        start.tap()                               // focusing: Maple reads, timer runs
+        XCTAssertTrue(app.buttons["Take a 5-minute break"].waitForExistence(timeout: 15))
+        sleep(3)                                  // round complete, treats
+        app.buttons["Take a 5-minute break"].tap()
+        sleep(5)                                  // break: bamboo
+        let room = app.tabBars.buttons["Room"].exists ? app.tabBars.buttons["Room"] : app.buttons["Room"].firstMatch
+        room.tap()
+        sleep(3)                                  // the room and Nook Plus
+        let journey = app.tabBars.buttons["Journey"].exists ? app.tabBars.buttons["Journey"] : app.buttons["Journey"].firstMatch
+        journey.tap()
+        sleep(4)                                  // the week
+        print("PREVIEW_END \(Date().timeIntervalSince1970)")
+    }
+
     /// App Store screenshots. Skipped in normal runs; run with
     /// TEST_RUNNER_APPSTORE_SCREENSHOTS=1 and TEST_RUNNER_SCREENSHOT_DIR set.
     @MainActor
