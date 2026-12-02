@@ -14,7 +14,7 @@ Fill in the parts in [square brackets].
 | Secondary category | Education |
 | Content rights | No, it does not contain, show or access third-party content |
 | Age rating | Answer **None / No** to every question → **4+** |
-| Privacy Policy URL | [link to the hosted privacy policy, see `privacy-policy.md`] |
+| Privacy Policy URL | https://claude.ai/artifact/73WzMoWzgai5dAoD6VQbsm |
 
 ## Pricing and Availability
 
@@ -72,7 +72,7 @@ focus,pomodoro,timer,adhd,study,productivity,red panda,cozy,habit,tasks,widget,p
 
 ### Support URL (required)
 
-[a page where people can reach you, e.g. the same page as the privacy policy with your support email]
+https://claude.ai/artifact/73WzMoWzgai5dAoD6VQbsm (the privacy page ends with a support section: maplesnooksupport@gmail.com)
 
 ### Marketing URL (optional)
 
@@ -100,7 +100,7 @@ Manually release this version (so you choose the launch moment after approval).
 ## App Review Information
 
 - **Sign-in required:** No
-- **Contact:** [your name, phone and email]
+- **Contact:** [your name and phone], maplesnooksupport@gmail.com
 - **Notes:**
 
   > Maple's Nook is a focus timer. No account or sign-in is needed.
