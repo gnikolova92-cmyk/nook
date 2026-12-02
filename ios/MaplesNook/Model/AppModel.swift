@@ -29,6 +29,10 @@ struct SavedState: Codable, Equatable {
     var demoSpeed = false
     /// The friend in the nook; nil means Maple. Optional so older saves still load.
     var chosenCompanion: Companion?
+    /// Music during focus rounds; nil means off. Optional so older saves still load.
+    var focusMusic: FocusMusic?
+    /// True turns off the chimes; nil or false means they play.
+    var chimeOff: Bool?
 }
 
 enum RunKind: Equatable {
@@ -85,6 +89,8 @@ final class AppModel {
     var mode: CompanionMode = .idle
     var speech: String = Companion.maple.lines.idle[0]
     var reward: Reward?
+    /// Music muted for the current round only, from the speaker button.
+    var musicMuted = false
     var tab: AppTab = .focus
     /// Updated a few times a second while a round runs, so the timer redraws.
     var now: Date = .now
@@ -235,7 +241,22 @@ final class AppModel {
 
     // MARK: - Timer
 
+    var chimeOn: Bool { !(state.chimeOff ?? false) }
+
+    /// The speaker button during a round: mutes or brings back the focus music.
+    func toggleRoundMusic() {
+        guard let track = state.focusMusic, let r = run, r.kind == .focus else { return }
+        if musicMuted {
+            musicMuted = false
+            if !r.isPaused { Sound.shared.resumeMusic(track) }
+        } else {
+            musicMuted = true
+            Sound.shared.pauseMusic()
+        }
+    }
+
     func startFocus() {
+        musicMuted = false
         reward = nil
         if state.task.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             state.task = "Something small"
@@ -263,7 +284,12 @@ final class AppModel {
         let newRun = ActiveRun(kind: kind, minutes: minutes, totalSeconds: total,
                                endDate: now.addingTimeInterval(total), demo: demo)
         run = newRun
-        Notifier.schedule(kind, after: total, lines: companion.lines)
+        Notifier.schedule(kind, after: total, lines: companion.lines, chime: chimeOn)
+        if kind == .focus, let track = state.focusMusic, !musicMuted {
+            Sound.shared.startMusic(track)
+        } else {
+            Sound.shared.stopMusic()
+        }
         FocusLiveActivity.start(task: state.task, state: liveState(newRun))
         startTicker()
     }
@@ -287,13 +313,15 @@ final class AppModel {
             run = r
             mode = r.kind == .focus ? .focus : .rest
             say("Okay, back to it.")
-            Notifier.schedule(r.kind, after: left, lines: companion.lines)
+            Notifier.schedule(r.kind, after: left, lines: companion.lines, chime: chimeOn)
+            if r.kind == .focus, let track = state.focusMusic, !musicMuted { Sound.shared.resumeMusic(track) }
         } else {
             r.pausedRemaining = r.remaining(at: .now)
             run = r
             mode = .idle
             say("Paused. I'll wait right here.")
             Notifier.cancel()
+            Sound.shared.pauseMusic()
         }
         FocusLiveActivity.update(liveState(r))
     }
@@ -334,6 +362,7 @@ final class AppModel {
         ticker = nil
         Notifier.cancel()
         FocusLiveActivity.endAll()
+        Sound.shared.stopMusic()
     }
 
     private func finish(_ r: ActiveRun) {
@@ -341,6 +370,7 @@ final class AppModel {
         switch r.kind {
         case .rest:
             mode = .idle
+            if chimeOn { Sound.shared.playChime("break-done") }
             say("Break's over. Ready when you are.")
         case .focus:
             let bonus = Int.random(in: 3...8)
@@ -349,6 +379,7 @@ final class AppModel {
             reward = Reward(minutes: r.minutes, bonus: bonus, found: companion.lines.finds.randomElement()!,
                             drifts: r.drifts, tag: state.tag, companion: companion)
             flashHappy(for: 2.4)
+            if chimeOn { Sound.shared.playChime("round-done") }
             say(companion.lines.happy.randomElement()!)
         }
     }

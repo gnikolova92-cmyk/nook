@@ -95,15 +95,66 @@ private struct SetupPanel: View {
                 Spacer(minLength: 0)
             }
 
+            SoundsCard()
+
             #if DEBUG
-            Toggle("Demo speed (1 minute lasts 1 second)", isOn: $model.state.demoSpeed)
-                .font(.footnote)
-                .foregroundStyle(Theme.muted)
-                .tint(Theme.accent)
+            if !AppModel.isScreenshotMode {
+                Toggle("Demo speed (1 minute lasts 1 second)", isOn: $model.state.demoSpeed)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.muted)
+                    .tint(Theme.accent)
+            }
             #endif
 
             Button("Start focusing with \(model.companion.name)") { model.startFocus() }
                 .buttonStyle(PrimaryButtonStyle())
+        }
+    }
+}
+
+/// Focus music and chime settings, under the session lengths.
+private struct SoundsCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(alignment: .leading, spacing: 10) {
+            Eyebrow("Sounds")
+            HStack {
+                Label("Focus music", systemImage: "music.note")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                Picker("Focus music", selection: $model.state.focusMusic) {
+                    Text("Off").tag(FocusMusic?.none)
+                    ForEach(FocusMusic.allCases) { track in
+                        Text(track.name).tag(Optional(track))
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(Theme.accent)
+            }
+            Toggle(isOn: Binding(
+                get: { model.chimeOn },
+                set: { model.state.chimeOff = $0 ? nil : true }
+            )) {
+                Label("Happy chime when time's up", systemImage: "bell.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+            }
+            .tint(Theme.accent)
+            Text("Music plays only during focus rounds and mixes with your own music.")
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+        }
+        .card()
+        .onChange(of: model.state.focusMusic) { _, track in
+            // Let people hear a track while choosing.
+            guard model.run == nil else { return }
+            if let track { Sound.shared.preview(track) } else { Sound.shared.stopMusic() }
+        }
+        .onChange(of: model.state.chimeOff) { _, off in
+            if off == nil { Sound.shared.playChime("round-done") }
         }
     }
 }
@@ -191,6 +242,19 @@ private struct RunningPanel: View {
                 Button("End") { model.endEarly() }
             }
             .buttonStyle(SecondaryButtonStyle())
+
+            if run.kind == .focus, let track = model.state.focusMusic {
+                Button {
+                    model.toggleRoundMusic()
+                } label: {
+                    Label(model.musicMuted ? "\(track.name) is muted" : "Playing \(track.name)",
+                          systemImage: model.musicMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.accent)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.musicMuted ? "Unmute focus music" : "Mute focus music")
+            }
 
             if run.kind == .focus {
                 Text("Drifting off is normal. Tap the button and \(model.companion.name) helps you back in, with no penalty.")

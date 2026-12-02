@@ -95,3 +95,24 @@ enum Decoration: String, CaseIterable, Codable, Identifiable {
         }
     }
 }
+
+/// Optional calm music that plays during focus rounds.
+enum FocusMusic: String, CaseIterable, Codable, Identifiable {
+    case cozyKeys, rainyWindow
+
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .cozyKeys: return "Cozy keys"
+        case .rainyWindow: return "Rainy window"
+        }
+    }
+
+    var fileName: String {
+        switch self {
+        case .cozyKeys: return "cozy-keys"
+        case .rainyWindow: return "rainy-window"
+        }
+    }
+}

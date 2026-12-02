@@ -59,6 +59,15 @@ The widgets get their numbers from the app through an App Group. App Groups need
 
 In debug builds, launch the app with the `-widgetGallery` argument (Product → Scheme → Edit Scheme → Run → Arguments) to see every widget size inside the app.
 
+### Sounds
+
+Every sound is generated from scratch by `tools/make_sounds.py` (no outside music or samples). To change or regenerate them:
+
+```
+pip install numpy imageio-ffmpeg
+python tools/make_sounds.py ios/MaplesNook/Sounds
+```
+
 ## Tests
 
 Run the UI tests with **Cmd + U** in Xcode, or from the project folder:
@@ -92,6 +101,8 @@ xcodebuild test -project ios/MaplesNook.xcodeproj -scheme MaplesNook -destinatio
 - Home Screen widgets: small (Maple, minutes today, streak) and medium (adds this week's bars)
 - Lock Screen widgets: round (minutes today), rectangular (minutes and streak) and one-line
 - Pip the hedgehog and Miso the cat as one-time in-app purchases, each with their own look and lines, plus Restore purchases
+- Optional focus music (Cozy keys, Rainy window) during rounds, with a mute button; it keeps playing with the phone locked and mixes with other audio
+- A happy chime when a round ends (and a softer one after a break), also used as the notification sound; it can be turned off
 - A notification when a round ends while the app is in the background
 - Light and dark mode
 

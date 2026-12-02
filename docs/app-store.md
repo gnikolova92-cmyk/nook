@@ -55,6 +55,11 @@ A NOOK THAT GROWS WITH YOU
 • Spend them on a lavender rug, a bamboo pot, string lights, a little bookshelf and more
 • Watch your week fill up in Journey, and see where your focus went
 
+CALM SOUNDS, IF YOU WANT THEM
+• Optional focus music: Cozy keys (soft piano) or Rainy window (gentle rain)
+• It plays only while you focus, fades in and out, and mixes with your own music
+• A happy chime when your round is done
+
 ALWAYS WITHIN REACH
 • Lock Screen timer and Dynamic Island while a round runs
 • Home Screen and Lock Screen widgets with today's minutes and your streak

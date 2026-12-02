@@ -205,6 +205,37 @@ final class FocusRoundUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Choose Pip"].exists, "Pip should stay unlocked after switching")
     }
 
+    /// Picks focus music, checks it plays during a round and can be muted, and that the chime switch is there.
+    @MainActor
+    func testFocusMusicAndChimeSettings() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        let introButton = app.buttons["Let's focus together"]
+        XCTAssertTrue(introButton.waitForExistence(timeout: 10), "Intro screen did not appear")
+        introButton.tap()
+
+        let chime = app.switches.matching(NSPredicate(format: "label CONTAINS[c] %@", "Happy chime")).firstMatch
+        XCTAssertTrue(chime.waitForExistence(timeout: 5), "Chime switch is missing")
+        XCTAssertEqual(chime.value as? String, "1", "The chime should be on by default")
+
+        let musicPicker = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Focus music")).firstMatch
+        XCTAssertTrue(musicPicker.waitForExistence(timeout: 5), "Focus music picker is missing")
+        musicPicker.tap()
+        let cozy = app.buttons["Cozy keys"].firstMatch
+        XCTAssertTrue(cozy.waitForExistence(timeout: 5), "Cozy keys is not offered")
+        cozy.tap()
+        snap(app, "14-sounds")
+
+        app.buttons["5 minutes"].tap()
+        app.buttons["Start focusing with Maple"].tap()
+        let mute = app.buttons["Mute focus music"]
+        XCTAssertTrue(mute.waitForExistence(timeout: 5), "No music control during the round")
+        mute.tap()
+        XCTAssertTrue(app.buttons["Unmute focus music"].waitForExistence(timeout: 3), "Muting the music did not work")
+        app.buttons["End"].tap()
+    }
+
     /// App Store screenshots. Skipped in normal runs; run with
     /// TEST_RUNNER_APPSTORE_SCREENSHOTS=1 and TEST_RUNNER_SCREENSHOT_DIR set.
     @MainActor
