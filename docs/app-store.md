@@ -150,7 +150,7 @@ In App Store Connect → App Information → **License Agreement**, leave Apple'
    | | Monthly | Yearly |
    | --- | --- | --- |
    | Reference name | Nook Plus Monthly | Nook Plus Yearly |
-   | Product ID (must match exactly) | `com.gabby.maplesnook.nookplus.monthly` | `com.gabby.maplesnook.nookplus.yearly` |
+   | Product ID (must match exactly) | `com.gabby.maplesnook.nookplus.monthly` | `com.gabby.maplesnook.plus.yearly` |
    | Duration | 1 month | 1 year |
    | Price | $2.99 | $19.99 |
    | Display name | Nook Plus Monthly | Nook Plus Yearly |
