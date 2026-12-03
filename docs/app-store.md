@@ -70,7 +70,7 @@ FRIENDS FOR THE NOOK
 Maple comes with the app. Pip the hedgehog and Miso the cat can move in as one-time purchases, each with their own look and lines.
 
 NOOK PLUS (OPTIONAL)
-Nook Plus adds the Snowy cabin room with a crackling fire, Fireplace and Ocean waves focus music, Maple's cozy scarf, and Pip and Miso, plus new rooms, music and outfits as they arrive. Everything else in Maple's Nook is free.
+Nook Plus adds the Snowy cabin room with a crackling fire, Fireplace and Ocean waves focus music, a cozy scarf for every friend, and Pip and Miso, plus new rooms, music and outfits as they arrive. Everything else in Maple's Nook is free.
 
 Nook Plus is an auto-renewing subscription, monthly or yearly, with a free trial for new subscribers. Payment is charged to your Apple ID when you confirm (after the trial, if you have one). It renews automatically unless you turn off auto-renew at least 24 hours before the end of the current period. Manage or cancel it anytime in your Apple ID settings.
 
@@ -158,7 +158,7 @@ In App Store Connect → App Information → **License Agreement**, leave Apple'
 
 3. For each, under **Subscription Prices → Introductory Offers**, add a **Free trial** of **1 week** for all countries.
 4. **Review information:** screenshot of the Nook Plus screen (open it from the Room tab) and the note:
-   > Nook Plus unlocks the Snowy cabin room, Fireplace and Ocean waves music, Maple's scarf, and Pip and Miso. Open the Room tab and tap "Try Nook Plus", or tap any item marked Plus.
+   > Nook Plus unlocks the Snowy cabin room, Fireplace and Ocean waves music, a cozy scarf for every friend, and Pip and Miso. Open the Room tab and tap "Try Nook Plus", or tap any item marked Plus.
 5. Add both subscriptions to the version you submit (section "In-App Purchases and Subscriptions"), together with Pip and Miso.
 
 ## Making screenshots
