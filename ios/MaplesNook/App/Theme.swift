@@ -69,7 +69,7 @@ enum Tones {
     static let stoneDark = Tone(light: 0x7C7A86, dark: 0x45434F)
     static let flame = Tone(light: 0xF07A2A, dark: 0xF08A3A)
     static let ember = Tone(light: 0xD8452B, dark: 0xD8553B)
-    // Maple's scarf
+    // The cozy scarf
     static let scarf = Tone(light: 0xC9443F, dark: 0xB94440)
 }
 

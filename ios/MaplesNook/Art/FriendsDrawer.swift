@@ -6,8 +6,8 @@ enum CompanionDrawer {
                      outfit: Outfit? = nil) {
         switch companion {
         case .maple: MapleDrawer.draw(in: ctx, mode: mode, time: t, dark: dark, outfit: outfit)
-        case .pip: FriendsDrawer.drawPip(in: ctx, mode: mode, time: t, dark: dark)
-        case .miso: FriendsDrawer.drawMiso(in: ctx, mode: mode, time: t, dark: dark)
+        case .pip: FriendsDrawer.drawPip(in: ctx, mode: mode, time: t, dark: dark, outfit: outfit)
+        case .miso: FriendsDrawer.drawMiso(in: ctx, mode: mode, time: t, dark: dark, outfit: outfit)
         }
     }
 }
@@ -16,7 +16,7 @@ enum CompanionDrawer {
 enum FriendsDrawer {
     // MARK: Pip
 
-    static func drawPip(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool) {
+    static func drawPip(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool, outfit: Outfit? = nil) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
         let (ctx, body) = stage(base, mode: mode, t: t)
 
@@ -45,13 +45,14 @@ enum FriendsDrawer {
             mouth.addQuadCurve(to: CGPoint(s * 5, -43), control: CGPoint(s * 3, -41))
         }
         head.stroke(mouth, with: .color(col(Tones.ink)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+        if outfit == .scarf { MapleDrawer.drawScarf(in: body, t: t, dark: dark, top: mode == .focus ? -37 : -40, halfWidth: 21) }
 
         finish(ctx: ctx, body: body, mode: mode, t: t, dark: dark, paw: Tones.hogDark)
     }
 
     // MARK: Miso
 
-    static func drawMiso(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool) {
+    static func drawMiso(in base: GraphicsContext, mode: CompanionMode, time t: Double, dark: Bool, outfit: Outfit? = nil) {
         func col(_ tone: Tone) -> Color { tone.on(dark: dark) }
         let (ctx, body) = stage(base, mode: mode, t: t)
 
@@ -105,6 +106,7 @@ enum FriendsDrawer {
             whiskers.addPath(Draw.line(s * 14, -52, s * 30, -47))
         }
         head.stroke(whiskers, with: .color(col(Tones.ink).opacity(0.35)), lineWidth: 1.2)
+        if outfit == .scarf { MapleDrawer.drawScarf(in: body, t: t, dark: dark, top: -41, halfWidth: 23) }
 
         finish(ctx: ctx, body: body, mode: mode, t: t, dark: dark, paw: Tones.catBelly)
     }

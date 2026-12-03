@@ -14,7 +14,7 @@ struct RoomView: View {
                     RoomThemeRow(theme: theme)
                 }
 
-                Eyebrow("Maple's outfits")
+                Eyebrow("Outfits")
                     .padding(.top, 6)
                 ForEach(Outfit.allCases) { outfit in
                     OutfitRow(outfit: outfit)
@@ -170,7 +170,7 @@ private struct PlusBanner: View {
                         Text("Try Nook Plus")
                             .font(.display(20))
                             .foregroundStyle(Theme.ink)
-                        Text("A snowy cabin, new music, Pip and Miso, and Maple's scarf. Free trial for new subscribers.")
+                        Text("A snowy cabin, new music, Pip and Miso, and a cozy scarf. Free trial for new subscribers.")
                             .font(.caption)
                             .foregroundStyle(Theme.muted)
                             .multilineTextAlignment(.leading)
@@ -185,7 +185,7 @@ private struct PlusBanner: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Try Nook Plus")
-            .accessibilityHint("A snowy cabin, new music, Pip and Miso, and Maple's scarf.")
+            .accessibilityHint("A snowy cabin, new music, Pip and Miso, and a cozy scarf.")
         }
     }
 }
@@ -232,7 +232,7 @@ private struct RoomThemeRow: View {
     }
 }
 
-/// A row for one of Maple's outfits: Wear, Take off, or Plus.
+/// A row for an outfit, shown on whoever is on the cushion: Wear, Take off, or Plus.
 private struct OutfitRow: View {
     @Environment(AppModel.self) private var model
     @Environment(Store.self) private var store
@@ -240,7 +240,7 @@ private struct OutfitRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            CompanionPortrait(companion: .maple, outfit: outfit)
+            CompanionPortrait(companion: model.companion, outfit: outfit)
                 .frame(width: 44, height: 44)
                 .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {

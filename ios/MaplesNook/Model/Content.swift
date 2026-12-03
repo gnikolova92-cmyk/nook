@@ -147,7 +147,7 @@ enum RoomTheme: String, CaseIterable, Codable, Identifiable {
     var isPlus: Bool { self == .snowyCabin }
 }
 
-/// Something Maple can wear.
+/// Something the companion on the cushion can wear.
 enum Outfit: String, CaseIterable, Codable, Identifiable {
     case scarf
 

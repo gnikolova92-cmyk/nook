@@ -53,7 +53,7 @@ private struct PlusMarketing: View {
                 PlusPerk(icon: "house.fill", text: "The Snowy cabin, with a crackling fire")
                 PlusPerk(icon: "music.note", text: "Fireplace and Ocean waves focus music")
                 PlusPerk(icon: "pawprint.fill", text: "Pip and Miso move in")
-                PlusPerk(icon: "gift.fill", text: "Maple's cozy scarf")
+                PlusPerk(icon: "gift.fill", text: "A cozy scarf for Maple, Pip and Miso")
                 PlusPerk(icon: "sparkles", text: "New rooms, music and outfits as they arrive")
             }
             .padding(.top, 4)
