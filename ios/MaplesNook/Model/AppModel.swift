@@ -235,6 +235,10 @@ final class AppModel {
 
     func wear(_ outfit: Outfit?) {
         state.chosenOutfit = outfit
+        // Outfits are Maple's, so Maple comes back to the cushion to show it off.
+        if outfit != nil && companion != .maple {
+            state.chosenCompanion = nil
+        }
         if run == nil { flashHappy() }
         say(outfit == nil ? "Feels breezy." : "Warm and snug. Thank you!")
     }

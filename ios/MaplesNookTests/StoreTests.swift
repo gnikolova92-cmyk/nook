@@ -110,4 +110,15 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(model.companion, .maple)
         XCTAssertNil(model.state.chosenCompanion)
     }
+
+    func testWearingTheScarfBringsMapleBack() {
+        let model = AppModel()
+        model.choose(.miso)
+        model.wear(.scarf)
+        XCTAssertEqual(model.companion, .maple, "The scarf is Maple's, so Maple should be on the cushion to show it")
+        XCTAssertEqual(model.outfit, .scarf)
+        model.wear(nil)
+        XCTAssertNil(model.outfit)
+        XCTAssertEqual(model.companion, .maple)
+    }
 }

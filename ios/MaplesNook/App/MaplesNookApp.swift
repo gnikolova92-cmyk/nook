@@ -88,6 +88,10 @@ struct RootView: View {
             if phase == .active {
                 model.tick()
                 model.refreshWidgets()
+                // Purchases can change while the app is away (a restore, a trial ending).
+                if store.isReady {
+                    Task { await store.refreshPurchases() }
+                }
             }
         }
         .task {

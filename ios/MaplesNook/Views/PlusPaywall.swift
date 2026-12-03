@@ -29,6 +29,11 @@ struct PlusPaywall: View {
             model.say("Welcome to Nook Plus! Let's get cozy.")
             dismiss()
         }
+        // Apple's Restore button on this screen syncs with the App Store but doesn't tell
+        // the app, so check purchases again when the screen closes.
+        .onDisappear {
+            Task { await store.refreshPurchases() }
+        }
     }
 }
 

@@ -305,8 +305,16 @@ private struct RestoreRow: View {
             Spacer()
             Button("Restore purchases") {
                 Task {
-                    await store.restore()
-                    model.say("All set. Any friends you bought are back in the nook.")
+                    switch await store.restore() {
+                    case .restored:
+                        model.say(store.hasPlus
+                                  ? "All set. Nook Plus and your friends are back."
+                                  : "All set. Any friends you bought are back in the nook.")
+                    case .nothingFound:
+                        model.say("I looked, but this Apple ID has no purchases to restore.")
+                    case .failed:
+                        model.say("I couldn't reach the App Store. Check your connection and try again.")
+                    }
                 }
             }
             .font(.system(size: 13, weight: .bold))

@@ -108,12 +108,27 @@ final class Store {
         }
     }
 
+    enum RestoreResult: Equatable {
+        case restored, nothingFound, failed
+    }
+
     /// Asks the App Store for this Apple ID's purchases again, for a new phone or a reinstall.
-    func restore() async {
+    @discardableResult
+    func restore() async -> RestoreResult {
         isBusy = true
         defer { isBusy = false }
-        try? await AppStore.sync()
+        var synced = true
+        do {
+            try await AppStore.sync()
+        } catch {
+            synced = false
+        }
         await refreshPurchases()
+        // Prices may not have loaded at launch (no connection); try again now.
+        if products.isEmpty { await loadProducts(attempts: 2) }
+        isReady = true
+        if !purchasedIDs.isEmpty { return .restored }
+        return synced ? .nothingFound : .failed
     }
 
     /// Not refunded, and for subscriptions, not expired.
