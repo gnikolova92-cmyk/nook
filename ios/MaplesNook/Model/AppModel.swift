@@ -173,6 +173,11 @@ final class AppModel {
             s.chosenOutfit = .scarf
             s.focusMusic = .fireplace
         }
+        // `-companion pip` or `-companion miso` puts that friend on the cushion (for social videos).
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-companion"), i + 1 < args.count, let friend = Companion(rawValue: args[i + 1]) {
+            s.chosenCompanion = friend == .maple ? nil : friend
+        }
         s.steps = FocusTag.study.stepTemplates.map {
             TaskStep(text: $0.replacingOccurrences(of: "{x}", with: "history essay intro"))
         }

@@ -1,0 +1,11 @@
+{
+  "music": "ios/MaplesNook/Sounds/cozy-keys.m4a",
+  "icon": "ios/MaplesNook/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "segments": [
+    { "label": "maple", "caption": "pick your study buddy\n1. Maple the red panda" },
+    { "label": "pip", "caption": "pick your study buddy\n2. Pip the hedgehog" },
+    { "label": "miso", "caption": "pick your study buddy\n3. Miso the cat" }
+  ],
+  "endTitle": "1, 2 or 3?",
+  "endSubtitle": "Tell me in the comments\nMaple's Nook, free on the App Store"
+}

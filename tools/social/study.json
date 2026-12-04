@@ -1,0 +1,14 @@
+{
+  "music": "ios/MaplesNook/Sounds/cozy-keys.m4a",
+  "chime": "ios/MaplesNook/Sounds/round-done.wav",
+  "chimeAfter": "reward",
+  "icon": "ios/MaplesNook/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "segments": [
+    { "label": "nook", "caption": "POV: you finally start the thing" },
+    { "label": "focus", "caption": "a red panda studies with you", "speed": 3 },
+    { "label": "reward", "caption": "every round earns treats" },
+    { "label": "break", "caption": "breaks are for bamboo" }
+  ],
+  "endTitle": "Maple's Nook",
+  "endSubtitle": "Cozy focus timer\nFree on the App Store"
+}

@@ -1,0 +1,11 @@
+{
+  "music": "ios/MaplesNook/Sounds/cozy-keys.m4a",
+  "icon": "ios/MaplesNook/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "segments": [
+    { "label": "focus", "caption": "my ADHD brain 5 minutes into studying" },
+    { "label": "drift", "caption": "no guilt, no lost streak" },
+    { "label": "step", "caption": "just one tiny step back in" }
+  ],
+  "endTitle": "Maple's Nook",
+  "endSubtitle": "The focus timer that\ndoesn't yell at you"
+}

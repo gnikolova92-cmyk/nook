@@ -1,0 +1,11 @@
+{
+  "music": "ios/MaplesNook/Sounds/fireplace.m4a",
+  "musicVolume": 1.0,
+  "icon": "ios/MaplesNook/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "segments": [
+    { "label": "cabin", "caption": "cozy winter study session" },
+    { "label": "focus", "caption": "fire on. scarf on.\nphone down." }
+  ],
+  "endTitle": "Maple's Nook",
+  "endSubtitle": "Cozy focus timer\nFree on the App Store"
+}
